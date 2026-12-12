@@ -1195,7 +1195,6 @@
                     </div>
                     <div>
                         <h3 id="modalFormTitle" class="font-display font-bold text-base text-[#2B261C]">Input Data Pemeriksaan Kesehatan</h3>
-                        <p class="text-xs text-[#4A4435]">Tersimpan otomatis ke penyimpanan lokal &amp; sinkron Google Sheets</p>
                     </div>
                 </div>
                 <button onclick="Medika1App.ui.closeInputModal()" class="btn-3d p-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
@@ -1208,7 +1207,7 @@
                 <input type="hidden" id="editRecordId" value="">
                 <!-- Identitas Karyawan -->
                 <div>
-                    <h4 class="text-xs font-bold text-[#6B624C] uppercase tracking-wider mb-3">1. Identitas Karyawan &amp; Tanggal</h4>
+                    <h4 class="text-xs font-bold text-[#6B624C] uppercase tracking-wider mb-3">1. Data Karyawan</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-[#2B261C] mb-1">NIK Karyawan <span class="text-rose-600">*</span></label>
@@ -1219,8 +1218,9 @@
                             <input type="text" id="inputNama" required maxlength="100" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#2B261C] mb-1">Divisi / Departemen <span class="text-rose-600">*</span></label>
+                            <label class="block text-xs font-bold text-[#2B261C] mb-1">Bagian <span class="text-rose-600">*</span></label>
                             <select id="inputDivisi" required class="w-full px-3.5 py-2 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                                <option value="Administrasi">Manager</option>
                                 <option value="Administrasi">Administrasi</option>
                                 <option value="Receiving">Receiving</option>
                                 <option value="ISS Delivery">ISS Delivery</option>
@@ -1333,7 +1333,7 @@
                     </button>
                     <button type="submit" id="btnSubmitForm" class="btn-3d px-5 py-2.5 rounded-xl text-xs font-bold text-[#2B261C] bg-[#F4C44E] flex items-center gap-2">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                        <span>Simpan ke WKDC</span>
+                        <span>Simpan </span>
                     </button>
                 </div>
             </form>
@@ -1353,7 +1353,7 @@
                     </div>
                     <div>
                         <h3 class="font-display font-bold text-sm tracking-wide">KARTU HASIL PEMERIKSAAN KESEHATAN</h3>
-                        <p class="text-[11px] text-[#4A4435]">WKDC (Web Kesehatan DC)• Klik "Putar Kartu 3D" untuk analisis ambang batas</p>
+                        <p class="text-[11px] text-[#4A4435]">Kartu Hasil Pemeriksaan</p>
                     </div>
                 </div>
                 <button onclick="Medika1App.ui.closeDetailModal()" class="no-print btn-3d p-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
@@ -1401,7 +1401,7 @@
     <!-- =====================================================================
          MODAL 3: PENGATURAN IDENTITAS PETUGAS AKTIF (SESI LOKAL)
          ===================================================================== -->
-    <div id="officerModal" onclick="if(event.target===this) Medika1App.ui.closeOfficerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <!-- <div id="officerModal" onclick="if(event.target===this) Medika1App.ui.closeOfficerModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 fade-in-3d">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="font-display font-bold text-base text-slate-900">Identitas Petugas Pemeriksa Aktif</h3>
@@ -1424,7 +1424,7 @@
                 </div>
             </form>
         </div>
-    </div>
+    </div>-->
 
     <!-- =====================================================================
          MODAL 4: KONFIRMASI AKSI IN-PAGE (PENGGANTI confirm() BROWSER)
