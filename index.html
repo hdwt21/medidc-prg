@@ -325,11 +325,11 @@
             <!-- Form Login -->
             <form id="loginForm" onsubmit="Medika1App.auth.handleLoginSubmit(event)" class="p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Username Nakes / Dokter</label>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Username Nakes</label>
                     <input type="text" id="loginUsername" required autocomplete="username" placeholder="Contoh: rina atau admin" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#2B261C] mb-1">PIN / Kata Sandi</label>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Password</label>
                     <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan PIN (contoh: 1111)" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
                 </div>
 
@@ -369,7 +369,7 @@
                         </div>
                         <div>
                             <span class="font-display font-extrabold text-lg text-[#2B261C] tracking-tight leading-none block">WKDC</span>
-                            <span class="text-[10px] font-semibold text-[#6B624C] block leading-none mt-0.5">web  Kesehatan DC Parung</span>
+                            <span class="text-[10px] font-semibold text-[#6B624C] block leading-none mt-0.5">Web Kesehatan DC Parung</span>
                         </div>
                     </div>
                     <button onclick="Medika1App.ui.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#3D382B] hover:bg-[#F7E08B]">
@@ -978,7 +978,7 @@
 
                         <form id="addUserForm" onsubmit="Medika1App.auth.addUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-[#FFFDF2] p-4 rounded-2xl border-[1.5px] border-[#3D382B]">
                             <div class="sm:col-span-3">
-                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Nama Lengkap &amp; Gelar</label>
+                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Nama Lengkap</label>
                                 <input type="text" id="newUserName" required maxlength="80" placeholder="Ns. Dewi Anggraini" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
                             </div>
                             <div class="sm:col-span-2">
@@ -3016,7 +3016,7 @@ function doPost(e) {
 
                         Medika1App.state.Database.connected = true;
                         this.updateBadge('Terhubung (Sinkron Realtime)', 'emerald');
-                        Medika1App.ui.setSyncStatus('Tersinkron (Realtime)', 'led-green');
+                        Medika1App.ui.setSyncStatus('Tersinkron', 'led-green');
 
                         if (changed) {
                             Medika1App.ui.refreshAll();
