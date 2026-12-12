@@ -389,7 +389,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#2B261C] mb-1">Password</label>
-                    <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan PIN (contoh: 1111)" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan Password / PIN" class="w-full pl-3.5 pr-11 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                        <button type="button" id="btnToggleLoginPassword" onclick="Medika1App.auth.toggleLoginPassword()" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#4A4435] hover:bg-[#FCEFB4] transition-colors" title="Lihat / Sembunyikan Password" aria-label="Lihat atau sembunyikan password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-[#FDE4DA] border-[1.5px] border-[#3D382B] text-xs font-semibold text-rose-800"></div>
@@ -1810,7 +1815,22 @@
                                 Medika1App.state.users = parsed.map(u => {
                                     if (String(u.username || '').toLowerCase() === 'admin' && (!u.pinHash || u.pinHash === 'sha256:b467b7e63d63e1448793da84d3484bfa42240680b574857a5ee1340cd207189a')) {
                                         migrated = true;
-                                        return { ...u, role: 'Admin', pinHash: adminDefault.pinHash };
+                                        const cleaned = { ...u, role: 'Admin', pinHash: adminDefault.pinHash };
+                                        delete cleaned.pin;
+                                        return cleaned;
+                                    }
+                                    if (u.pin && !u.pinHash) {
+                                        migrated = true;
+                                        const salted = 'WKDC_SALT_v1:' + String(u.pin).trim();
+                                        const cleaned = { ...u, pinHash: 'sha256:' + this.sha256Fallback(unescape(encodeURIComponent(salted))) };
+                                        delete cleaned.pin;
+                                        return cleaned;
+                                    }
+                                    if (u.pin) {
+                                        migrated = true;
+                                        const cleaned = { ...u };
+                                        delete cleaned.pin;
+                                        return cleaned;
                                     }
                                     return u;
                                 });
@@ -1870,6 +1890,19 @@
                     }
                 },
 
+                toggleLoginPassword() {
+                    const pwEl = document.getElementById('loginPassword');
+                    const btn = document.getElementById('btnToggleLoginPassword');
+                    if (!pwEl || !btn) return;
+                    const show = pwEl.type === 'password';
+                    pwEl.type = show ? 'text' : 'password';
+                    btn.innerHTML = show
+                        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+                        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+                    btn.title = show ? 'Sembunyikan Password' : 'Lihat Password';
+                    lucide.createIcons();
+                },
+
                 handleLoginSubmit(e) {
                     e.preventDefault();
                     const uname = String(document.getElementById('loginUsername').value || '').trim().toLowerCase();
@@ -1883,14 +1916,74 @@
                     this.loginWithCredentials(uname, pin);
                 },
 
+                sha256Fallback(ascii) {
+                    const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+                    const mathPow = Math.pow;
+                    const maxWord = mathPow(2, 32);
+                    let result = '';
+                    const words = [];
+                    const asciiBitLength = ascii.length * 8;
+                    let hash = this._sha256H = this._sha256H || [];
+                    let k = this._sha256K = this._sha256K || [];
+                    let primeCounter = k.length;
+                    const isComposite = {};
+                    for (let candidate = 2; primeCounter < 64; candidate++) {
+                        if (!isComposite[candidate]) {
+                            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+                            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                        }
+                    }
+                    ascii += '\x80';
+                    while (ascii.length % 64 - 56) ascii += '\x00';
+                    for (let i = 0; i < ascii.length; i++) {
+                        const j = ascii.charCodeAt(i);
+                        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+                    }
+                    words[words.length] = ((asciiBitLength / maxWord) | 0);
+                    words[words.length] = (asciiBitLength | 0);
+                    for (let j = 0; j < words.length;) {
+                        const w = words.slice(j, j += 16);
+                        const oldHash = hash.slice(0);
+                        hash = hash.slice(0, 8);
+                        for (let i = 0; i < 64; i++) {
+                            const w15 = w[i - 15], w2 = w[i - 2];
+                            const a = hash[0], e = hash[4];
+                            const temp1 = hash[7]
+                                + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                                + ((e & hash[5]) ^ ((~e) & hash[6]))
+                                + k[i]
+                                + (w[i] = (i < 16) ? w[i] : (
+                                    w[i - 16]
+                                    + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                    + w[i - 7]
+                                    + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                                ) | 0);
+                            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                                + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                            hash = [(temp1 + temp2) | 0].concat(hash);
+                            hash[4] = (hash[4] + temp1) | 0;
+                        }
+                        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+                    }
+                    for (let i = 0; i < 8; i++) {
+                        for (let j = 3; j + 1; j--) {
+                            const b = (hash[i] >> (j * 8)) & 255;
+                            result += ((b < 16) ? 0 : '') + b.toString(16);
+                        }
+                    }
+                    return result;
+                },
+
                 async hashPinClient(pin) {
-                    const msgBuffer = new TextEncoder().encode('WKDC_SALT_v1:' + String(pin || '').trim());
+                    const salted = 'WKDC_SALT_v1:' + String(pin || '').trim();
                     if (window.crypto && window.crypto.subtle) {
+                        const msgBuffer = new TextEncoder().encode(salted);
                         const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
                         const hashArray = Array.from(new Uint8Array(hashBuffer));
                         return 'sha256:' + hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
                     }
-                    return String(pin || '').trim();
+                    return 'sha256:' + this.sha256Fallback(unescape(encodeURIComponent(salted)));
                 },
 
                 isAdmin() {
@@ -1916,7 +2009,11 @@
                                 verifiedVia = 'Google Sheets (Token Sesi)';
                             } else if (remoteRes && remoteRes.ok === false) {
                                 if (errBox) {
-                                    errBox.textContent = remoteRes.error || 'Username atau PIN tidak cocok di Google Spreadsheet.';
+                                    let msg = remoteRes.error || 'Username atau PIN tidak cocok di Google Spreadsheet.';
+                                    if (uname === 'admin') {
+                                        msg += ' (Jika baru mengubah password admin, pastikan kolom PIN baris admin di sheet Medika1_Users Google Spreadsheet sudah diisi MediAdminG107).';
+                                    }
+                                    errBox.textContent = msg;
                                     errBox.classList.remove('hidden');
                                 }
                                 Medika1App.ui.setLoginLoading(false);
@@ -1988,7 +2085,16 @@
                         try { localStorage.removeItem(STORAGE_KEYS.RECORDS); } catch (e) {}
                     }
                     const pwEl = document.getElementById('loginPassword');
-                    if (pwEl) pwEl.value = '';
+                    if (pwEl) {
+                        pwEl.value = '';
+                        pwEl.type = 'password';
+                    }
+                    const toggleBtn = document.getElementById('btnToggleLoginPassword');
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = '<i data-lucide="eye" class="w-4 h-4"></i>';
+                        toggleBtn.title = 'Lihat / Sembunyikan Password';
+                        lucide.createIcons();
+                    }
                     const errBox = document.getElementById('loginErrorBox');
                     if (errBox) {
                         if (expiredMsg) {
@@ -2514,6 +2620,25 @@ function getOrCreateSheet_() {
   return sheet;
 }
 
+function normalizeAllUserPins_(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return;
+  const range = sheet.getRange(2, 3, lastRow - 1, 1);
+  const vals = range.getValues();
+  let changed = false;
+  for (let i = 0; i < vals.length; i++) {
+    const raw = String(vals[i][0] || '').replace(/^'+/, '').trim();
+    if (raw && raw.indexOf('sha256:') !== 0) {
+      vals[i][0] = hashPin_(raw);
+      changed = true;
+    }
+  }
+  if (changed) {
+    range.setValues(vals);
+    SpreadsheetApp.flush();
+  }
+}
+
 function getOrCreateUsersSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(USERS_SHEET_NAME);
@@ -2525,6 +2650,7 @@ function getOrCreateUsersSheet_() {
   } else if (sheet.getLastRow() === 0) {
     sheet.appendRow(USER_HEADERS);
   }
+  normalizeAllUserPins_(sheet);
   return sheet;
 }
 
