@@ -2011,7 +2011,7 @@
                                 if (errBox) {
                                     let msg = remoteRes.error || 'Username atau PIN tidak cocok di Google Spreadsheet.';
                                     if (uname === 'admin') {
-                                        msg += ' (Jika baru mengubah password admin, pastikan kolom PIN baris admin di sheet Medika1_Users Google Spreadsheet sudah diisi MediAdminG107).';
+                                        msg += ' (Jika baru mengubah password admin, pastikan kolom PIN sesuai dengan DB update).';
                                     }
                                     errBox.textContent = msg;
                                     errBox.classList.remove('hidden');
