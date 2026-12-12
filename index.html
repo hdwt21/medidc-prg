@@ -339,6 +339,198 @@
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
+
+        /* Kunci scroll saat halaman login aktif */
+        html.login-locked,
+        body.login-locked {
+            overflow: hidden !important;
+            height: 100dvh !important;
+            overscroll-behavior: none;
+        }
+
+        /* Animasi Pulse Pressure Estetik di Latar Belakang Login */
+        .pulse-pressure-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 340px;
+            height: 340px;
+            border-radius: 9999px;
+            transform: translate(-50%, -50%) scale(0.55);
+            pointer-events: none;
+            animation: pulsePressureExpand 4.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+        }
+        .pulse-pressure-ring.ring-1 {
+            border: 2px solid rgba(13, 148, 136, 0.34);
+            background: radial-gradient(circle, rgba(126, 212, 204, 0.14) 0%, rgba(126, 212, 204, 0) 70%);
+            animation-delay: 0s;
+        }
+        .pulse-pressure-ring.ring-2 {
+            border: 2px solid rgba(244, 196, 78, 0.38);
+            background: radial-gradient(circle, rgba(252, 239, 180, 0.16) 0%, rgba(252, 239, 180, 0) 70%);
+            animation-delay: 1.4s;
+        }
+        .pulse-pressure-ring.ring-3 {
+            border: 2px solid rgba(246, 176, 157, 0.36);
+            background: radial-gradient(circle, rgba(250, 210, 200, 0.14) 0%, rgba(250, 210, 200, 0) 70%);
+            animation-delay: 2.8s;
+        }
+        @keyframes pulsePressureExpand {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.55);
+            }
+            18% {
+                opacity: 0.9;
+            }
+            75% {
+                opacity: 0.35;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(2.55);
+            }
+        }
+        .pulse-pressure-wave {
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            animation: pulseWaveFlow 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        .pulse-pressure-wave-secondary {
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            animation: pulseWaveFlow 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            animation-delay: 1.2s;
+        }
+        @keyframes pulseWaveFlow {
+            0% { stroke-dashoffset: 1200; opacity: 0.12; }
+            45% { stroke-dashoffset: 0; opacity: 0.45; }
+            85% { stroke-dashoffset: -1200; opacity: 0.22; }
+            100% { stroke-dashoffset: -1200; opacity: 0.1; }
+        }
+
+        /* Animasi Latar Halaman Utama (Selain Login) - Dinamis & Responsif */
+        #appBgLayer {
+            transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        .app-ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(36px);
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        .app-orb-1 {
+            width: 400px;
+            height: 400px;
+            top: -90px;
+            right: -60px;
+            background: rgba(252, 239, 180, 0.68);
+            animation: appOrbFloat1 11s ease-in-out infinite;
+        }
+        .app-orb-2 {
+            width: 350px;
+            height: 350px;
+            bottom: -80px;
+            left: -40px;
+            background: rgba(126, 212, 204, 0.36);
+            animation: appOrbFloat2 13s ease-in-out infinite;
+        }
+        .app-orb-3 {
+            width: 290px;
+            height: 290px;
+            top: 38%;
+            left: 52%;
+            background: rgba(250, 210, 200, 0.44);
+            animation: appOrbFloat3 9.5s ease-in-out infinite;
+        }
+        .app-orb-4 {
+            width: 240px;
+            height: 240px;
+            top: 14%;
+            left: 16%;
+            background: rgba(244, 196, 78, 0.28);
+            animation: appOrbFloat4 12s ease-in-out infinite;
+        }
+        @keyframes appOrbFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.62; }
+            33% { transform: translate(-90px, 60px) scale(1.16); opacity: 0.85; }
+            66% { transform: translate(-35px, 110px) scale(0.96); opacity: 0.7; }
+        }
+        @keyframes appOrbFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+            35% { transform: translate(95px, -55px) scale(1.18); opacity: 0.82; }
+            70% { transform: translate(40px, -95px) scale(1.04); opacity: 0.65; }
+        }
+        @keyframes appOrbFloat3 {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.48; }
+            50% { transform: translate(calc(-50% + 75px), calc(-50% - 55px)) scale(1.22); opacity: 0.78; }
+        }
+        @keyframes appOrbFloat4 {
+            0%, 100% { transform: translate(0, 0) scale(0.95); opacity: 0.4; }
+            50% { transform: translate(70px, 65px) scale(1.18); opacity: 0.72; }
+        }
+        .app-bg-pulse-ring {
+            position: absolute;
+            right: 7%;
+            bottom: 8%;
+            width: 260px;
+            height: 260px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(13, 148, 136, 0.24);
+            background: radial-gradient(circle, rgba(126, 212, 204, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            animation: appBgPulse 4.5s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+        }
+        .app-bg-pulse-ring.ring-b {
+            border-color: rgba(244, 196, 78, 0.28);
+            animation-delay: 1.5s;
+        }
+        .app-bg-pulse-ring.ring-c {
+            border-color: rgba(246, 176, 157, 0.26);
+            animation-delay: 3s;
+        }
+        .app-bg-pulse-ring.ring-tl {
+            right: auto;
+            bottom: auto;
+            left: 5%;
+            top: 6%;
+            width: 210px;
+            height: 210px;
+            border-color: rgba(244, 196, 78, 0.22);
+            animation-duration: 5.2s;
+        }
+        .app-bg-pulse-ring.ring-tl-b {
+            right: auto;
+            bottom: auto;
+            left: 5%;
+            top: 6%;
+            width: 210px;
+            height: 210px;
+            border-color: rgba(13, 148, 136, 0.2);
+            animation-duration: 5.2s;
+            animation-delay: 2.6s;
+        }
+        @keyframes appBgPulse {
+            0% { transform: scale(0.55); opacity: 0; }
+            22% { opacity: 0.85; }
+            100% { transform: scale(2.35); opacity: 0; }
+        }
+        .app-bg-particle {
+            position: absolute;
+            border-radius: 9999px;
+            border: 1px solid rgba(61, 56, 43, 0.25);
+            pointer-events: none;
+            animation: appParticleRise linear infinite;
+        }
+        @keyframes appParticleRise {
+            0% { transform: translateY(25px) translateX(0) scale(0.7); opacity: 0; }
+            20% { opacity: 0.65; }
+            80% { opacity: 0.45; }
+            100% { transform: translateY(-160px) translateX(28px) scale(1.15); opacity: 0; }
+        }
     </style>
 </head>
 <body class="text-[#2B261C] antialiased selection:bg-[#FCEFB4] selection:text-[#2B261C] overflow-x-clip">
@@ -368,8 +560,20 @@
     <!-- =====================================================================
          LAYAR LOGIN TIM MEDIS (WELLNESSTY THEME)
          ===================================================================== -->
-    <div id="loginScreen" class="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-[#FFFDF2] overflow-y-auto" style="background-image: radial-gradient(at 18% 8%, rgba(252, 239, 180, 0.45) 0px, transparent 50%), radial-gradient(at 88% 85%, rgba(227, 246, 245, 0.55) 0px, transparent 48%);">
-        <div class="w-full max-w-md bg-[#FFFDF7] rounded-3xl border-[1.5px] border-[#3D382B] shadow-[0_8px_0_#3D382B] overflow-hidden fade-in-3d my-auto">
+    <div id="loginScreen" class="fixed inset-0 z-[65] h-dvh w-screen flex items-center justify-center p-4 bg-[#FFFDF2] overflow-hidden" style="background-image: radial-gradient(at 18% 8%, rgba(252, 239, 180, 0.45) 0px, transparent 50%), radial-gradient(at 88% 85%, rgba(227, 246, 245, 0.55) 0px, transparent 48%);">
+        <!-- Latar Belakang Animasi Pulse Pressure Estetik -->
+        <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <div class="pulse-pressure-ring ring-1"></div>
+            <div class="pulse-pressure-ring ring-2"></div>
+            <div class="pulse-pressure-ring ring-3"></div>
+            <svg viewBox="0 0 1200 220" preserveAspectRatio="none" class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-48 opacity-80">
+                <path d="M0 120 L180 120 L215 120 L238 92 L262 152 L288 42 L316 172 L344 104 L368 120 L560 120 L595 120 L618 92 L642 152 L668 42 L696 172 L724 104 L748 120 L940 120 L975 120 L998 92 L1022 152 L1048 42 L1076 172 L1104 104 L1128 120 L1200 120" fill="none" stroke="rgba(13, 148, 136, 0.14)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M0 120 L180 120 L215 120 L238 92 L262 152 L288 42 L316 172 L344 104 L368 120 L560 120 L595 120 L618 92 L642 152 L668 42 L696 172 L724 104 L748 120 L940 120 L975 120 L998 92 L1022 152 L1048 42 L1076 172 L1104 104 L1128 120 L1200 120" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="pulse-pressure-wave" />
+                <path d="M0 132 L140 132 L175 132 L196 112 L216 148 L240 68 L266 164 L290 116 L312 132 L520 132 L555 132 L576 112 L596 148 L620 68 L646 164 L670 116 L692 132 L900 132 L935 132 L956 112 L976 148 L1000 68 L1026 164 L1050 116 L1072 132 L1200 132" fill="none" stroke="#F4C44E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse-pressure-wave-secondary" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 w-full max-w-md bg-[#FFFDF7] rounded-3xl border-[1.5px] border-[#3D382B] shadow-[0_8px_0_#3D382B] overflow-hidden fade-in-3d">
             <!-- Header Login -->
             <div class="px-6 py-5 bg-[#FCEFB4] border-b-[1.5px] border-[#3D382B] flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-full bg-[#FAD2C8] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C] shrink-0">
@@ -411,12 +615,17 @@
                     <i data-lucide="log-in" class="w-4 h-4"></i>
                     <span>Masuk ke Dashboard</span>
                 </button>
+
+                <button type="button" id="btnDemoLogin" onclick="Medika1App.auth.loginAsDemo()" class="btn-3d w-full py-2.5 px-4 rounded-xl bg-[#E3F6F5] text-[#2B261C] text-xs font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                    <span>Masuk Akun Demo (Tester Web)</span>
+                </button>
             </form>
         </div>
     </div>
 
     <!-- Layout Utama: Sidebar Butter-Yellow (Wellnessty) + Main Canvas Warm Cream -->
-    <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
 
         <!-- Overlay Mobile Sidebar -->
         <div id="sidebarOverlay" onclick="Medika1App.ui.toggleSidebar()" class="fixed inset-0 bg-[#2B261C]/40 z-40 hidden lg:hidden backdrop-blur-xs"></div>
@@ -496,9 +705,33 @@
         </aside>
 
         <!-- Konten Utama -->
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+            <!-- Animasi Latar Halaman Utama -->
+            <div id="appBgLayer" class="fixed inset-0 lg:left-64 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
+                <div class="app-ambient-orb app-orb-1"></div>
+                <div class="app-ambient-orb app-orb-2"></div>
+                <div class="app-ambient-orb app-orb-3"></div>
+                <div class="app-ambient-orb app-orb-4"></div>
+                <div class="app-bg-pulse-ring"></div>
+                <div class="app-bg-pulse-ring ring-b"></div>
+                <div class="app-bg-pulse-ring ring-c"></div>
+                <div class="app-bg-pulse-ring ring-tl"></div>
+                <div class="app-bg-pulse-ring ring-tl-b"></div>
+                <span class="app-bg-particle w-2.5 h-2.5 bg-[#7ED4CC]/55" style="left: 14%; top: 76%; animation-duration: 9s; animation-delay: 0s;"></span>
+                <span class="app-bg-particle w-2 h-2 bg-[#F4C44E]/65" style="left: 32%; top: 84%; animation-duration: 11s; animation-delay: 2s;"></span>
+                <span class="app-bg-particle w-3 h-3 bg-[#FAD2C8]/65" style="left: 54%; top: 78%; animation-duration: 10s; animation-delay: 1s;"></span>
+                <span class="app-bg-particle w-2 h-2 bg-[#7ED4CC]/55" style="left: 72%; top: 86%; animation-duration: 12s; animation-delay: 3.5s;"></span>
+                <span class="app-bg-particle w-2.5 h-2.5 bg-[#F4C44E]/60" style="left: 88%; top: 72%; animation-duration: 8.5s; animation-delay: 1.8s;"></span>
+                <svg viewBox="0 0 1200 180" preserveAspectRatio="none" class="absolute top-12 left-0 w-full h-28 opacity-35">
+                    <path d="M0 95 L160 95 L188 95 L208 75 L228 118 L250 40 L274 134 L298 82 L318 95 L620 95 L648 95 L668 75 L688 118 L710 40 L734 134 L758 82 L778 95 L1200 95" fill="none" stroke="#F4C44E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pulse-pressure-wave-secondary" />
+                </svg>
+                <svg viewBox="0 0 1200 180" preserveAspectRatio="none" class="absolute bottom-4 left-0 w-full h-36 opacity-55">
+                    <path d="M0 100 L220 100 L248 100 L268 78 L288 126 L310 42 L334 142 L358 86 L378 100 L640 100 L668 100 L688 78 L708 126 L730 42 L754 142 L778 86 L798 100 L1200 100" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="pulse-pressure-wave" />
+                </svg>
+            </div>
+
             <!-- Top Header Bar (Wellnessty Greeting & Quick Search) -->
-            <header class="px-4 sm:px-7 pt-5 pb-2">
+            <header class="relative z-10 px-4 sm:px-7 pt-5 pb-2">
                 <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-center justify-between gap-3">
                         <div>
@@ -529,10 +762,6 @@
                             <span id="headerAlertDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-[#3D382B]"></span>
                         </button>
 
-                        <button onclick="Medika1App.export.toJSON()" title="Unduh Backup JSON" class="btn-3d p-2 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
-                            <i data-lucide="file-json" class="w-4 h-4"></i>
-                        </button>
-
                         <button onclick="Medika1App.export.toCSV()" title="Unduh Laporan CSV" class="btn-3d p-2 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
                             <i data-lucide="download" class="w-4 h-4"></i>
                         </button>
@@ -540,7 +769,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1600px] w-full mx-auto space-y-6 min-w-0">
+            <main class="relative z-10 flex-1 p-4 sm:p-6 lg:p-7 max-w-[1600px] w-full mx-auto space-y-6 min-w-0">
 
                 <!-- TAB 1: DASHBOARD BENTO (WELLNESSTY STYLE + EFEK 3D INTERAKTIF) -->
                 <div id="view-dashboard" class="space-y-6 fade-in-3d">
@@ -708,7 +937,7 @@
                                             </svg>
                                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                                                 <span id="fitnessScoreText" class="tilt-depth-lg font-display font-extrabold text-2xl text-[#2B261C] leading-none">0%</span>
-                                                <span id="fitnessRingSubLabel" class="text-[10px] font-semibold text-[#6B624C] mt-1">Indeks Sehat DC </span>
+                                                <span id="fitnessRingSubLabel" class="text-[10px] font-semibold text-[#6B624C] mt-1">Indeks Sehat DC</span>
                                             </div>
                                         </div>
 
@@ -1501,6 +1730,52 @@
     </div>
 
     <!-- =====================================================================
+         MODAL 5: VERIFIKASI PASSWORD ADMIN UNTUK AKSES BACKUP & DATABASE
+         ===================================================================== -->
+    <div id="adminAccessModal" onclick="if(event.target===this) Medika1App.ui.closeAdminAccessModal()" class="fixed inset-0 z-[62] hidden items-center justify-center p-4 bg-[#2B261C]/50 backdrop-blur-xs">
+        <div class="bg-[#FFFDF7] rounded-3xl max-w-md w-full border-[1.5px] border-[#3D382B] shadow-[0_8px_0_#3D382B] overflow-hidden fade-in-3d">
+            <div class="px-6 py-4 bg-[#FCEFB4] border-b-[1.5px] border-[#3D382B] flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#FAD2C8] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-[#2B261C]">Akses Terbatas: Backup &amp; Database</h3>
+                        <p class="text-[11px] text-[#4A4435]">Diperlukan password Admin untuk membuka menu ini</p>
+                    </div>
+                </div>
+                <button type="button" onclick="Medika1App.ui.closeAdminAccessModal()" class="btn-3d p-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="adminAccessForm" onsubmit="Medika1App.ui.handleAdminAccessSubmit(event)" class="p-6 space-y-4">
+                <p class="text-xs text-[#4A4435] leading-relaxed">
+                    Anda login sebagai <strong id="adminAccessRoleLabel" class="text-[#2B261C]">Nakes</strong>. Masukkan <strong>Password Admin</strong> untuk mengakses pengaturan Backup &amp; Database.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Password Admin</label>
+                    <div class="relative">
+                        <input type="password" id="adminAccessPassword" required autocomplete="off" placeholder="Masukkan Password Admin" class="w-full pl-3.5 pr-11 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                        <button type="button" id="btnToggleAdminAccessPw" onclick="Medika1App.ui.toggleAdminAccessPassword()" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#4A4435] hover:bg-[#FCEFB4] transition-colors" title="Lihat / Sembunyikan Password">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="adminAccessErrorBox" class="hidden p-3 rounded-xl bg-[#FDE4DA] border-[1.5px] border-[#3D382B] text-xs font-semibold text-rose-800"></div>
+                <div class="pt-1 flex items-center justify-end gap-2">
+                    <button type="button" onclick="Medika1App.ui.closeAdminAccessModal()" class="btn-3d px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#FFFDF7]">
+                        Batal
+                    </button>
+                    <button type="submit" id="btnAdminAccessSubmit" class="btn-3d px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#F4C44E] inline-flex items-center gap-1.5">
+                        <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+                        <span>Buka Menu</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          APLIKASI MEDIKA1 — PENYIMPANAN LOKAL, KEAMANAN & ENGINE 3D INTERAKTIF
          ===================================================================== -->
     <script>
@@ -1516,14 +1791,20 @@
             RECORDS: 'medika1_local_records_v1',
             SESSION: 'medika1_local_session_v1',
             Database: 'medika1_Database_config_v1',
-            USERS: 'medika1_medical_users_v1'
+            USERS: 'medika1_medical_users_v1',
+            LOGIN_GUARD: 'medika1_login_guard_v1'
         };
+        const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 menit idle timeout
+        const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;    // 6 jam maks sesi (sesuai batas CacheService GAS)
+        const MAX_CLIENT_LOGIN_FAILS = 5;
+        const CLIENT_LOCKOUT_MS = 5 * 60 * 1000;          // 5 menit kunci lokal
 
         const INITIAL_MEDICAL_USERS = [
             { id: 'usr_admin', username: 'admin', pinHash: 'sha256:970aba061abd6c925f12dce3222cbc3d8b13a35959cf8ea153c5d0510b650da2', name: 'dr. Hendro Wijaya', shift: 'Dokter Penanggung Jawab', role: 'Admin' },
             { id: 'usr_rina', username: 'rina', pinHash: 'sha256:9820d15d27ecbca7e21fee198209a995d694f104f587b8f176ca48d032ffe12f', name: 'Ns. Rina Kartika, S.Kep', shift: 'Tim Medis • Shift Pagi', role: 'Nakes' },
             { id: 'usr_budi', username: 'budi', pinHash: 'sha256:e1adc9669563cc386af1f419346c555778a7d49a7f9ca577605fabd321b0335a', name: 'Ns. Budi Santoso, S.Kep', shift: 'Tim Medis • Shift Siang', role: 'Nakes' },
-            { id: 'usr_sari', username: 'sari', pinHash: 'sha256:21ebd2dd48f3cda68bfe8b9ffd2e57743181f33be1f45c5eba7d149dcf84c4de', name: 'dr. Sari Wulandari', shift: 'Dokter Umum • Shift Pagi', role: 'Nakes' }
+            { id: 'usr_sari', username: 'sari', pinHash: 'sha256:21ebd2dd48f3cda68bfe8b9ffd2e57743181f33be1f45c5eba7d149dcf84c4de', name: 'dr. Sari Wulandari', shift: 'Dokter Umum • Shift Pagi', role: 'Nakes' },
+            { id: 'usr_demo', username: 'demo', pinHash: 'sha256:65340286709b5f2d63a0e0decebf76cdc90598b6035a471336548bf0be5bdb52', name: 'Tester Demo WKDC', shift: 'Akun Demo • QA Tester', role: 'Nakes' }
         ];
 
         const ALLOWED_DIVISIONS = [
@@ -1789,7 +2070,8 @@
                     username: '',
                     role: 'Nakes',
                     officerName: "Ns. Rina Kartika, S.Kep",
-                    officerShift: "Tim Medis • Shift Pagi"
+                    officerShift: "Tim Medis • Shift Pagi",
+                    backupUnlocked: false
                 },
                 currentRiskFilter: 'ALL',
                 chartMode: 'parameter',
@@ -1838,6 +2120,11 @@
                                     Medika1App.state.users.unshift(adminDefault);
                                     migrated = true;
                                 }
+                                const demoDefault = INITIAL_MEDICAL_USERS.find(u => u.username === 'demo');
+                                if (demoDefault && !Medika1App.state.users.some(u => String(u.username || '').toLowerCase() === 'demo')) {
+                                    Medika1App.state.users.push(demoDefault);
+                                    migrated = true;
+                                }
                                 if (migrated) this.persistUsers();
                             } else {
                                 Medika1App.state.users = [...INITIAL_MEDICAL_USERS];
@@ -1851,16 +2138,35 @@
                         const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION);
                         if (rawSess) {
                             const sess = JSON.parse(rawSess);
-                            if (sess && sess.loggedIn && sess.officerName) {
+                            const now = Date.now();
+                            const loginAt = Number(sess && sess.loginAt) || 0;
+                            const lastActivity = Number(sess && sess.lastActivity) || 0;
+                            const isExpired = !loginAt || !lastActivity || (now - loginAt > SESSION_MAX_AGE_MS) || (now - lastActivity > SESSION_IDLE_TIMEOUT_MS);
+                            const hasRemoteDb = Medika1App.Database.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL) || Boolean((() => {
+                                try {
+                                    const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.Database) || '{}');
+                                    return cfg && cfg.url;
+                                } catch (e) { return ''; }
+                            })());
+                            const isDemoSession = Boolean(sess && sess.isDemo);
+                            const missingRemoteToken = !isDemoSession && hasRemoteDb && !String((sess && sess.token) || '').trim();
+
+                            if (sess && sess.loggedIn && sess.officerName && !isExpired && !missingRemoteToken) {
                                 Medika1App.state.session = {
                                     loggedIn: true,
+                                    isDemo: isDemoSession,
                                     token: String(sess.token || ''),
                                     userId: sess.userId || '',
                                     username: sess.username || '',
                                     role: sess.role || 'Nakes',
                                     officerName: String(sess.officerName).trim().slice(0, 80),
-                                    officerShift: String(sess.officerShift || 'Tim Medis').trim().slice(0, 80)
+                                    officerShift: String(sess.officerShift || 'Tim Medis').trim().slice(0, 80),
+                                    loginAt,
+                                    lastActivity: now
                                 };
+                                Medika1App.storage.persistSession();
+                            } else {
+                                try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
                             }
                         }
                     } catch (err) {
@@ -1880,13 +2186,27 @@
 
                 updateLoginVisibility() {
                     const screen = document.getElementById('loginScreen');
+                    const appShell = document.getElementById('appShell');
                     if (!screen) return;
                     if (Medika1App.state.session.loggedIn) {
                         screen.classList.add('hidden');
                         screen.classList.remove('flex');
+                        if (appShell) {
+                            appShell.classList.remove('hidden');
+                            appShell.classList.add('flex');
+                        }
+                        document.documentElement.classList.remove('login-locked');
+                        document.body.classList.remove('login-locked');
                     } else {
                         screen.classList.remove('hidden');
                         screen.classList.add('flex');
+                        if (appShell) {
+                            appShell.classList.add('hidden');
+                            appShell.classList.remove('flex');
+                        }
+                        document.documentElement.classList.add('login-locked');
+                        document.body.classList.add('login-locked');
+                        window.scrollTo(0, 0);
                     }
                 },
 
@@ -1914,6 +2234,10 @@
                     document.getElementById('loginUsername').value = uname;
                     document.getElementById('loginPassword').value = pin;
                     this.loginWithCredentials(uname, pin);
+                },
+
+                loginAsDemo() {
+                    this.quickLogin('demo', 'demo123');
                 },
 
                 sha256Fallback(ascii) {
@@ -1990,30 +2314,143 @@
                     return String(Medika1App.state.session.role || '').toLowerCase() === 'admin';
                 },
 
+                async verifyAdminPassword(pin) {
+                    const cleanPin = String(pin || '').trim();
+                    if (!cleanPin) return { ok: false, error: 'Password Admin wajib diisi.' };
+                    if (this.isAdmin()) return { ok: true };
+
+                    const hasRemoteDb = Boolean(Medika1App.state.Database.url && Medika1App.Database.isValidAppsScriptUrl(Medika1App.state.Database.url));
+                    if (hasRemoteDb) {
+                        try {
+                            const res = await Medika1App.Database.fetchPostAction(Medika1App.state.Database.url, 'verifyAdminAccess', { pin: cleanPin });
+                            if (res && res.ok) return { ok: true };
+                            if (res && res.error === 'Unknown action') {
+                                const adminUsers = Medika1App.state.users.filter(u => String(u.role || '').toLowerCase() === 'admin');
+                                const targets = adminUsers.length > 0 ? adminUsers.map(u => u.username) : ['admin'];
+                                for (const uname of targets) {
+                                    const loginRes = await Medika1App.Database.verifyRemoteLogin(uname, cleanPin);
+                                    if (loginRes && loginRes.ok) {
+                                        if (loginRes.token) {
+                                            Medika1App.Database.syncAction('logout', { token: loginRes.token }, false);
+                                        }
+                                        return { ok: true };
+                                    }
+                                }
+                                return { ok: false, error: 'Password Admin tidak cocok.' };
+                            }
+                            return { ok: false, error: (res && res.error) || 'Password Admin tidak cocok.' };
+                        } catch (err) {
+                            console.warn('Verifikasi Password Admin gagal:', err);
+                            return { ok: false, error: 'Gagal memverifikasi Password Admin ke server.' };
+                        }
+                    }
+
+                    const hashedInput = await this.hashPinClient(cleanPin);
+                    const matchedAdmin = Medika1App.state.users.find(u => {
+                        if (String(u.role || '').toLowerCase() !== 'admin') return false;
+                        if (u.pinHash) return u.pinHash === hashedInput;
+                        return String(u.pin || '') === cleanPin;
+                    });
+                    return matchedAdmin
+                        ? { ok: true }
+                        : { ok: false, error: 'Password Admin tidak cocok.' };
+                },
+
+                getLoginGuard(uname) {
+                    try {
+                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
+                        const map = raw ? JSON.parse(raw) : {};
+                        return map[uname] || { fails: 0, lockedUntil: 0 };
+                    } catch (e) {
+                        return { fails: 0, lockedUntil: 0 };
+                    }
+                },
+
+                recordLoginFailure(uname) {
+                    try {
+                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
+                        const map = raw ? JSON.parse(raw) : {};
+                        const entry = map[uname] || { fails: 0, lockedUntil: 0 };
+                        entry.fails = (Number(entry.fails) || 0) + 1;
+                        if (entry.fails >= MAX_CLIENT_LOGIN_FAILS) {
+                            entry.lockedUntil = Date.now() + CLIENT_LOCKOUT_MS;
+                        }
+                        map[uname] = entry;
+                        localStorage.setItem(STORAGE_KEYS.LOGIN_GUARD, JSON.stringify(map));
+                    } catch (e) {}
+                },
+
+                clearLoginGuard(uname) {
+                    try {
+                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
+                        if (!raw) return;
+                        const map = JSON.parse(raw);
+                        delete map[uname];
+                        localStorage.setItem(STORAGE_KEYS.LOGIN_GUARD, JSON.stringify(map));
+                    } catch (e) {}
+                },
+
+                startIdleMonitor() {
+                    if (this._idleMonitorBound) return;
+                    this._idleMonitorBound = true;
+                    let lastTouch = 0;
+                    const touch = () => {
+                        if (!Medika1App.state.session.loggedIn) return;
+                        const now = Date.now();
+                        if (now - lastTouch < 15000) return;
+                        lastTouch = now;
+                        Medika1App.state.session.lastActivity = now;
+                        Medika1App.storage.persistSession();
+                    };
+                    ['mousemove', 'keydown', 'click', 'touchstart'].forEach(ev => {
+                        window.addEventListener(ev, touch, { passive: true });
+                    });
+                    setInterval(() => {
+                        if (!Medika1App.state.session.loggedIn) return;
+                        const now = Date.now();
+                        const loginAt = Number(Medika1App.state.session.loginAt) || 0;
+                        const lastActivity = Number(Medika1App.state.session.lastActivity) || 0;
+                        if (loginAt && (now - loginAt > SESSION_MAX_AGE_MS)) {
+                            this.logout('Batas waktu sesi 6 jam telah berakhir. Silakan login kembali.');
+                        } else if (lastActivity && (now - lastActivity > SESSION_IDLE_TIMEOUT_MS)) {
+                            this.logout('Sesi otomatis terkunci karena tidak ada aktivitas selama 30 menit.');
+                        }
+                    }, 30000);
+                },
+
                 async loginWithCredentials(uname, pin) {
                     const errBox = document.getElementById('loginErrorBox');
-                    const submitBtn = document.getElementById('btnLoginSubmit');
                     if (errBox) errBox.classList.add('hidden');
+
+                    const guard = this.getLoginGuard(uname);
+                    if (guard.lockedUntil && Date.now() < guard.lockedUntil) {
+                        const sisaMenit = Math.ceil((guard.lockedUntil - Date.now()) / 60000);
+                        if (errBox) {
+                            errBox.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisaMenit} menit.`;
+                            errBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
 
                     let verifiedUser = null;
                     let sessionToken = '';
                     let verifiedVia = 'lokal';
+                    let isDemoMode = false;
+                    const isDemoCredentials = (uname === 'demo' && pin === 'demo123');
+                    const hasRemoteDb = Boolean(Medika1App.state.Database.url && Medika1App.Database.isValidAppsScriptUrl(Medika1App.state.Database.url));
 
                     Medika1App.ui.setLoginLoading(true, 'Memverifikasi akun...');
-                    if (Medika1App.state.Database.url && Medika1App.Database.isValidAppsScriptUrl(Medika1App.state.Database.url)) {
+                    if (hasRemoteDb && !isDemoCredentials) {
                         try {
                             const remoteRes = await Medika1App.Database.verifyRemoteLogin(uname, pin);
                             if (remoteRes && remoteRes.ok && remoteRes.user) {
                                 verifiedUser = remoteRes.user;
                                 sessionToken = String(remoteRes.token || '');
                                 verifiedVia = 'Google Sheets (Token Sesi)';
-                            } else if (remoteRes && remoteRes.ok === false) {
+                            } else {
+                                this.recordLoginFailure(uname);
                                 if (errBox) {
-                                    let msg = remoteRes.error || 'Username atau PIN tidak cocok di Google Spreadsheet.';
-                                    if (uname === 'admin') {
-                                        msg += ' (Jika baru mengubah password admin, pastikan kolom PIN sesuai dengan DB update).';
-                                    }
-                                    errBox.textContent = msg;
+                                    errBox.textContent = (remoteRes && remoteRes.error) || 'Username atau Password tidak cocok di Google Spreadsheet.';
                                     errBox.classList.remove('hidden');
                                 }
                                 Medika1App.ui.setLoginLoading(false);
@@ -2021,40 +2458,54 @@
                                 return;
                             }
                         } catch (remoteErr) {
-                            console.warn('Verifikasi Google Sheets gagal, fallback ke cache lokal:', remoteErr);
+                            console.warn('Verifikasi Google Sheets gagal:', remoteErr);
+                            Medika1App.ui.setLoginLoading(false);
+                            if (errBox) {
+                                errBox.textContent = 'Gagal terhubung ke server autentikasi Google Sheets. Periksa koneksi internet Anda.';
+                                errBox.classList.remove('hidden');
+                            }
+                            return;
                         }
-                    }
-
-                    if (!verifiedUser) {
+                    } else {
                         const hashedInput = await this.hashPinClient(pin);
                         verifiedUser = Medika1App.state.users.find(u => {
                             if (String(u.username || '').toLowerCase() !== uname) return false;
                             if (u.pinHash) return u.pinHash === hashedInput;
                             return String(u.pin || '') === pin;
                         });
+                        if (verifiedUser && isDemoCredentials) {
+                            isDemoMode = true;
+                            verifiedVia = 'Mode Demo Tester (Sandbox Lokal)';
+                        }
                     }
 
                     if (!verifiedUser) {
+                        this.recordLoginFailure(uname);
                         Medika1App.ui.setLoginLoading(false);
                         if (errBox) {
-                            errBox.textContent = 'Username atau PIN tidak cocok. Periksa kembali akun tim medis Anda.';
+                            errBox.textContent = 'Username atau Password tidak cocok. Periksa kembali akun tim medis Anda.';
                             errBox.classList.remove('hidden');
                         }
                         return;
                     }
 
+                    this.clearLoginGuard(uname);
+                    const now = Date.now();
                     Medika1App.state.session = {
                         loggedIn: true,
+                        isDemo: isDemoMode,
                         token: sessionToken,
                         userId: verifiedUser.id,
                         username: verifiedUser.username,
                         role: verifiedUser.role || 'Nakes',
                         officerName: verifiedUser.name,
-                        officerShift: verifiedUser.shift
+                        officerShift: verifiedUser.shift,
+                        loginAt: now,
+                        lastActivity: now
                     };
                     Medika1App.storage.persistSession();
                     Medika1App.ui.renderOfficerSession();
-                    if (Medika1App.state.Database.url && sessionToken) {
+                    if (hasRemoteDb && sessionToken) {
                         Medika1App.ui.setLoginLoading(true, 'Menarik data Spreadsheet...');
                         await Medika1App.Database.syncFromSheetSilent(false);
                     }
@@ -2077,7 +2528,8 @@
                         username: '',
                         role: 'Nakes',
                         officerName: 'Ns. Rina Kartika, S.Kep',
-                        officerShift: 'Tim Medis • Shift Pagi'
+                        officerShift: 'Tim Medis • Shift Pagi',
+                        backupUnlocked: false
                     };
                     try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
                     if (Medika1App.state.Database.url) {
@@ -2104,6 +2556,7 @@
                             errBox.classList.add('hidden');
                         }
                     }
+                    Medika1App.ui.clearSensitiveDom();
                     this.updateLoginVisibility();
                     Medika1App.ui.showToast(expiredMsg || 'Anda telah keluar dari sesi petugas.', expiredMsg ? 'warning' : 'info');
                 },
@@ -2162,6 +2615,10 @@
 
                     if (!name || !username || !shift || (!editId && !pin)) {
                         Medika1App.ui.showToast('Lengkapi semua kolom akun tim medis.', 'warning');
+                        return;
+                    }
+                    if (pin && (pin.length < 6 || /^(0+|1+|123456|abcdef)$/i.test(pin))) {
+                        Medika1App.ui.showToast('Password minimal 6 karakter dan tidak boleh pola sederhana (mis. 123456).', 'warning');
                         return;
                     }
 
@@ -2412,12 +2869,18 @@
                         } else {
                             Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
                         }
-                        Medika1App.ui.refreshAll();
+                        if (Medika1App.state.session.loggedIn) {
+                            Medika1App.ui.refreshAll();
+                        } else {
+                            Medika1App.ui.clearSensitiveDom();
+                        }
                     } catch (err) {
                         console.error("Gagal memuat penyimpanan lokal:", err);
                         Medika1App.state.records = [...INITIAL_SEED_DATA];
                         Medika1App.ui.setSyncStatus('Mode Memori', 'bg-amber-400');
-                        Medika1App.ui.refreshAll();
+                        if (Medika1App.state.session.loggedIn) {
+                            Medika1App.ui.refreshAll();
+                        }
                     }
                 },
 
@@ -2570,7 +3033,7 @@
 const USERS_SHEET_NAME = 'Medika1_Users';
 const RECAP_SHEET_NAME = 'Medika1_Rekap_Tim_Medis';
 const PIN_SALT = 'WKDC_SALT_v1:';
-const SESSION_TTL_SEC = 28800; // 8 jam
+const SESSION_TTL_SEC = 21600; // 6 jam (maksimal batas CacheService Google Apps Script)
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_TTL_SEC = 600; // 10 menit
 const HEADERS = [
@@ -2647,6 +3110,7 @@ function getOrCreateUsersSheet_() {
     sheet.appendRow(USER_HEADERS);
     sheet.getRange(1, 1, 1, USER_HEADERS.length).setFontWeight('bold');
     sheet.appendRow(['usr_admin', 'admin', hashPin_('MediAdminG107'), 'dr. Hendro Wijaya', 'Dokter Penanggung Jawab', 'Admin', Date.now()]);
+    sheet.appendRow(['usr_demo', 'demo', hashPin_('demo123'), 'Tester Demo WKDC', 'Akun Demo • QA Tester', 'Nakes', Date.now()]);
   } else if (sheet.getLastRow() === 0) {
     sheet.appendRow(USER_HEADERS);
   }
@@ -2664,13 +3128,35 @@ function jsonOut_(obj, callback) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function sanitizeSheetCell_(val) {
+  if (typeof val === 'number') return val;
+  const s = String(val ?? '').trim();
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+}
+
+function validateRecord_(rec) {
+  const sys = Number(rec && rec.sistolik);
+  const dia = Number(rec && rec.diastolik);
+  const gula = Number(rec && rec.gula);
+  const chol = Number(rec && rec.kolesterol);
+  if (!rec || !rec.id || !rec.nik || !rec.nama) return false;
+  if (!Number.isFinite(sys) || sys < 60 || sys > 260) return false;
+  if (!Number.isFinite(dia) || dia < 40 || dia > 160) return false;
+  if (!Number.isFinite(gula) || gula < 40 || gula > 600) return false;
+  if (!Number.isFinite(chol) || chol < 80 || chol > 500) return false;
+  return true;
+}
+
 function upsertRecord_(sheet, rec) {
+  if (!validateRecord_(rec)) throw new Error('Data medis tidak valid');
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const rowData = HEADERS.map(h => {
       const val = rec[h] ?? '';
-      return (h === 'tanggal' || h === 'nik') ? "'" + String(val) : val;
+      if (h === 'tanggal' || h === 'nik') return "'" + String(val).replace(/^'+/, '');
+      if (h === 'usia' || h === 'sistolik' || h === 'diastolik' || h === 'gula' || h === 'kolesterol' || h === 'createdAt' || h === 'updatedAt') return Number(val) || 0;
+      return sanitizeSheetCell_(val);
     });
     const values = sheet.getDataRange().getValues();
     const idx = values.findIndex((r, i) => i > 0 && String(r[0]) === String(rec.id));
@@ -2703,12 +3189,12 @@ function upsertUser_(sheet, usr) {
   try {
     const hashed = usr.pin ? hashPin_(usr.pin) : (usr.pinHash || '');
     const rowData = [
-      usr.id || '',
-      String(usr.username || '').toLowerCase(),
+      sanitizeSheetCell_(usr.id || ''),
+      sanitizeSheetCell_(String(usr.username || '').toLowerCase()),
       hashed,
-      usr.name || '',
-      usr.shift || 'Tim Medis',
-      usr.role || 'Nakes',
+      sanitizeSheetCell_(usr.name || ''),
+      sanitizeSheetCell_(usr.shift || 'Tim Medis'),
+      sanitizeSheetCell_(usr.role || 'Nakes'),
       Date.now()
     ];
     const values = sheet.getDataRange().getValues();
@@ -2846,60 +3332,9 @@ function verifyLogin_(username, pin) {
 
 function doGet(e) {
   const params = (e && e.parameter) || {};
-  const action = params.action || 'list';
-  const cb = params.callback || '';
-  if (action === 'ping') return jsonOut_({ ok: true, project: 'wkdc', secure: true }, cb);
-  if (action === 'login') return jsonOut_({ ok: false, error: 'Gunakan metode POST untuk login demi keamanan.' }, cb);
-
-  const auth = requireAuth_(params.token, action === 'upsertUser' || action === 'deleteUser');
-  if (!auth.ok) return jsonOut_(auth, cb);
-
-  if (action === 'listUsers') {
-    const uSheet = getOrCreateUsersSheet_();
-    const uVals = uSheet.getDataRange().getValues();
-    const users = uVals.slice(1).filter(r => r[0] && r[1]).map(r => ({
-      id: String(r[0]), username: String(r[1]), name: String(r[3]), shift: String(r[4]), role: String(r[5] || 'Nakes')
-    }));
-    return jsonOut_({ ok: true, users }, cb);
-  }
-
-  if (action === 'upsertUser' && params.data) {
-    const usr = JSON.parse(params.data);
-    upsertUser_(getOrCreateUsersSheet_(), usr);
-    return jsonOut_({ ok: true, id: usr.id }, cb);
-  }
-
-  if (action === 'syncTeamRecap') {
-    rebuildTeamRecapSheet_();
-    return jsonOut_({ ok: true, recapUpdated: true }, cb);
-  }
-
-  if (action === 'deleteUser' && (params.id || params.username)) {
-    deleteUserRow_(getOrCreateUsersSheet_(), params.id, params.username);
-    return jsonOut_({ ok: true, deleted: params.id || params.username }, cb);
-  }
-
-  const sheet = getOrCreateSheet_();
-  if (action === 'upsert' && params.data) {
-    const rec = JSON.parse(params.data);
-    upsertRecord_(sheet, rec);
-    return jsonOut_({ ok: true, id: rec.id }, cb);
-  }
-  if (action === 'delete' && params.id) {
-    deleteRecord_(sheet, params.id);
-    return jsonOut_({ ok: true, deleted: params.id }, cb);
-  }
-
-  const values = sheet.getDataRange().getValues();
-  if (values.length <= 1) return jsonOut_({ ok: true, records: [] }, cb);
-
-  const headers = values[0];
-  const records = values.slice(1).filter(r => r[0]).map(row => {
-    const obj = {};
-    headers.forEach((h, i) => { obj[h] = row[i]; });
-    return obj;
-  });
-  return jsonOut_({ ok: true, records }, cb);
+  const action = params.action || 'ping';
+  if (action === 'ping') return jsonOut_({ ok: true, project: 'wkdc', secure: true });
+  return jsonOut_({ ok: false, error: 'Semua operasi data wajib menggunakan metode POST dengan token sesi di body.' });
 }
 
 function doPost(e) {
@@ -2918,6 +3353,54 @@ function doPost(e) {
   const adminOnly = (action === 'syncUsers' || action === 'upsertUser' || action === 'deleteUser' || action === 'syncAll');
   const auth = requireAuth_(payload.token, adminOnly);
   if (!auth.ok) return jsonOut_(auth);
+
+  if (action === 'verifyAdminAccess') {
+    const cache = CacheService.getScriptCache();
+    const attemptKey = 'admin_access_fail_' + String(auth.session.username || 'user');
+    const failCount = Number(cache.get(attemptKey) || '0');
+    if (failCount >= MAX_LOGIN_ATTEMPTS) {
+      return jsonOut_({ ok: false, error: 'Terlalu banyak percobaan gagal. Coba lagi dalam 10 menit.' });
+    }
+    const uSheet = getOrCreateUsersSheet_();
+    const uVals = uSheet.getDataRange().getValues();
+    const rawPin = String(payload.pin || '').trim();
+    const hashedPin = hashPin_(rawPin);
+    for (let i = 1; i < uVals.length; i++) {
+      const r = uVals[i];
+      if (String(r[5] || '').trim().toLowerCase() === 'admin') {
+        const storedPin = String(r[2] || '').replace(/^'+/, '').trim();
+        const isMatch = storedPin.indexOf('sha256:') === 0 ? (storedPin === hashedPin) : (storedPin === rawPin);
+        if (isMatch) {
+          cache.remove(attemptKey);
+          return jsonOut_({ ok: true });
+        }
+      }
+    }
+    cache.put(attemptKey, String(failCount + 1), LOCKOUT_TTL_SEC);
+    return jsonOut_({ ok: false, error: 'Password Admin tidak cocok.' });
+  }
+
+  if (action === 'list') {
+    const sheet = getOrCreateSheet_();
+    const values = sheet.getDataRange().getValues();
+    if (values.length <= 1) return jsonOut_({ ok: true, records: [] });
+    const headers = values[0];
+    const records = values.slice(1).filter(r => r[0]).map(row => {
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = row[i]; });
+      return obj;
+    });
+    return jsonOut_({ ok: true, records });
+  }
+
+  if (action === 'listUsers') {
+    const uSheet = getOrCreateUsersSheet_();
+    const uVals = uSheet.getDataRange().getValues();
+    const users = uVals.slice(1).filter(r => r[0] && r[1]).map(r => ({
+      id: String(r[0]), username: String(r[1]), name: String(r[3]), shift: String(r[4]), role: String(r[5] || 'Nakes')
+    }));
+    return jsonOut_({ ok: true, users });
+  }
 
   if (action === 'syncUsers' && Array.isArray(payload.users)) {
     const uSheet = getOrCreateUsersSheet_();
@@ -2965,9 +3448,11 @@ function doPost(e) {
     try {
       sheet.clearContents();
       sheet.appendRow(HEADERS);
-      const rows = payload.records.map(r => HEADERS.map(h => {
+      const rows = payload.records.filter(validateRecord_).map(r => HEADERS.map(h => {
         const val = r[h] ?? '';
-        return (h === 'tanggal' || h === 'nik') ? "'" + String(val) : val;
+        if (h === 'tanggal' || h === 'nik') return "'" + String(val).replace(/^'+/, '');
+        if (h === 'usia' || h === 'sistolik' || h === 'diastolik' || h === 'gula' || h === 'kolesterol' || h === 'createdAt' || h === 'updatedAt') return Number(val) || 0;
+        return sanitizeSheetCell_(val);
       }));
       if (rows.length > 0) sheet.getRange(2, 1, rows.length, HEADERS.length).setValues(rows);
       SpreadsheetApp.flush();
@@ -3056,7 +3541,7 @@ function doPost(e) {
                 },
 
                 isValidAppsScriptUrl(url) {
-                    return /^https:\/\/script\.(google|googleusercontent)\.com\/.+/i.test(String(url || '').trim());
+                    return /^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec(\?.*)?$/i.test(String(url || '').trim());
                 },
 
                 updateBadge(text, tone = 'slate') {
@@ -3164,51 +3649,29 @@ function doPost(e) {
                     }
                 },
 
-                jsonpRequest(url, action, extraParams = {}) {
-                    return new Promise((resolve, reject) => {
-                        const cbName = `medika1_cb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-                        const script = document.createElement('script');
-                        const timer = setTimeout(() => {
-                            cleanup();
-                            reject(new Error('JSONP timeout'));
-                        }, 8000);
-
-                        const cleanup = () => {
-                            clearTimeout(timer);
-                            delete window[cbName];
-                            if (script.parentNode) script.parentNode.removeChild(script);
-                        };
-
-                        window[cbName] = (data) => {
-                            cleanup();
-                            resolve(data);
-                        };
-
-                        script.onerror = () => {
-                            cleanup();
-                            reject(new Error('JSONP load failed'));
-                        };
-
-                        const qs = new URLSearchParams({ action, callback: cbName, token: Medika1App.state.session.token || '', ...extraParams });
-                        const sep = url.includes('?') ? '&' : '?';
-                        script.src = `${url}${sep}${qs.toString()}`;
-                        document.head.appendChild(script);
+                async fetchGetWithFallback(url, action) {
+                    if (action !== 'ping') {
+                        return await this.fetchPostAction(url, action, {});
+                    }
+                    const sep = url.includes('?') ? '&' : '?';
+                    const qs = new URLSearchParams({ action: 'ping', _ts: String(Date.now()) });
+                    const res = await fetch(`${url}${sep}${qs.toString()}`, {
+                        method: 'GET',
+                        redirect: 'follow'
                     });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
                 },
 
-                async fetchGetWithFallback(url, action, extraParams = {}) {
-                    const sep = url.includes('?') ? '&' : '?';
-                    const qs = new URLSearchParams({ action, _ts: String(Date.now()), token: Medika1App.state.session.token || '', ...extraParams });
-                    try {
-                        const res = await fetch(`${url}${sep}${qs.toString()}`, {
-                            method: 'GET',
-                            redirect: 'follow'
-                        });
-                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                        return await res.json();
-                    } catch (fetchErr) {
-                        return await this.jsonpRequest(url, action, extraParams);
-                    }
+                async fetchPostAction(url, action, payload = {}) {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action, token: Medika1App.state.session.token || '', ...payload })
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
                 },
 
                 async verifyRemoteLogin(username, pin) {
@@ -3360,6 +3823,7 @@ function doPost(e) {
                 },
 
                 async syncFromSheetSilent(showToastOnUpdate = false) {
+                    if (Medika1App.state.session.isDemo) return false;
                     const url = Medika1App.state.Database.url;
                     if (!this.isValidAppsScriptUrl(url) || Medika1App.state.Database._isPulling || !Medika1App.state.session.loggedIn) return false;
                     const inputModal = document.getElementById('inputModal');
@@ -3496,6 +3960,7 @@ function doPost(e) {
                 },
 
                 async syncAction(action, payload, showErrorToast = false) {
+                    if (Medika1App.state.session.isDemo) return false;
                     const url = Medika1App.state.Database.url;
                     if (!this.isValidAppsScriptUrl(url)) return false;
 
@@ -3509,81 +3974,22 @@ function doPost(e) {
                         });
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
                         const data = await res.json();
-                        if (!data || !data.ok) throw new Error('Gagal memproses di Apps Script');
+                        if (data && data.unauthorized) {
+                            Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
+                            return false;
+                        }
+                        if (!data || !data.ok) throw new Error((data && data.error) || 'Gagal memproses di Apps Script');
                         this.updateBadge('Terhubung (Tersinkron)', 'emerald');
                         Medika1App.ui.setSyncStatus('Data Tersinkron', 'bg-emerald-500');
                         return true;
                     } catch (err) {
-                        if (action === 'upsert' && payload.record) {
-                            try {
-                                const dataStr = JSON.stringify(payload.record);
-                                if (dataStr.length <= 1600) {
-                                    const jsonpRes = await this.jsonpRequest(url, 'upsert', { data: dataStr });
-                                    if (jsonpRes && jsonpRes.ok) {
-                                        this.updateBadge('Terhubung (Tersinkron)', 'emerald');
-                                        Medika1App.ui.setSyncStatus('Data Tersinkron', 'bg-emerald-500');
-                                        return true;
-                                    }
-                                }
-                            } catch (jsonpErr) {
-                                console.warn('JSONP upsert fallback gagal:', jsonpErr);
-                            }
-                        } else if (action === 'upsertUser' && payload.user) {
-                            try {
-                                const uStr = JSON.stringify(payload.user);
-                                if (uStr.length <= 1600) {
-                                    const jsonpRes = await this.jsonpRequest(url, 'upsertUser', { data: uStr });
-                                    if (jsonpRes && jsonpRes.ok) return true;
-                                }
-                            } catch (jsonpErr) {
-                                console.warn('JSONP upsertUser fallback gagal:', jsonpErr);
-                            }
-                        } else if (action === 'syncTeamRecap') {
-                            try {
-                                const jsonpRes = await this.jsonpRequest(url, 'syncTeamRecap');
-                                if (jsonpRes && jsonpRes.ok) return true;
-                            } catch (jsonpErr) {
-                                console.warn('JSONP syncTeamRecap fallback gagal:', jsonpErr);
-                            }
-                        } else if (action === 'deleteUser' && payload.id) {
-                            try {
-                                const jsonpRes = await this.jsonpRequest(url, 'deleteUser', { id: payload.id || '', username: payload.username || '' });
-                                if (jsonpRes && jsonpRes.ok) return true;
-                            } catch (jsonpErr) {
-                                console.warn('JSONP deleteUser fallback gagal:', jsonpErr);
-                            }
-                        } else if (action === 'delete' && payload.id) {
-                            try {
-                                const jsonpRes = await this.jsonpRequest(url, 'delete', { id: payload.id });
-                                if (jsonpRes && jsonpRes.ok) {
-                                    this.updateBadge('Terhubung (Tersinkron)', 'emerald');
-                                    Medika1App.ui.setSyncStatus('Data Tersinkron', 'bg-emerald-500');
-                                    return true;
-                                }
-                            } catch (jsonpErr) {
-                                console.warn('JSONP delete fallback gagal:', jsonpErr);
-                            }
+                        console.error('Sync Google Sheets gagal:', err);
+                        this.updateBadge('Gagal Sync', 'rose');
+                        this.showDiagnostic(this.diagnoseFailure(url));
+                        if (showErrorToast) {
+                            Medika1App.ui.showToast('Gagal sinkron ke Google Spreadsheet. Data tetap aman di penyimpanan lokal.', 'warning');
                         }
-
-                        try {
-                            await fetch(url, {
-                                method: 'POST',
-                                mode: 'no-cors',
-                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                body: bodyStr
-                            });
-                            this.updateBadge('Terkirim (Mode Terbatas)', 'sky');
-                            Medika1App.ui.setSyncStatus('Database Terkirim', 'bg-emerald-500');
-                            return true;
-                        } catch (fallbackErr) {
-                            console.error('Sync Google Sheets gagal:', err, fallbackErr);
-                            this.updateBadge('Gagal Sync', 'rose');
-                            this.showDiagnostic(this.diagnoseFailure(url));
-                            if (showErrorToast) {
-                                Medika1App.ui.showToast('Gagal sinkron ke Google Spreadsheet. Data tetap aman di penyimpanan lokal.', 'warning');
-                            }
-                            return false;
-                        }
+                        return false;
                     }
                 }
             },
@@ -3643,11 +4049,16 @@ function doPost(e) {
                             let count = 0;
 
                             for (const item of sliceList) {
+                                if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+                                const safeItem = { ...item };
+                                delete safeItem.__proto__;
+                                delete safeItem.constructor;
+                                delete safeItem.prototype;
                                 const freshId = `medika1_imp_${Date.now()}_${count}_${Math.random().toString(36).slice(2, 6)}`;
                                 const clean = Medika1App.storage.normalizeRecord({
-                                    ...item,
+                                    ...safeItem,
                                     id: freshId,
-                                    createdBy: item && item.createdBy ? item.createdBy : activeOfficer,
+                                    createdBy: safeItem.createdBy ? safeItem.createdBy : activeOfficer,
                                     updatedBy: activeOfficer,
                                     pemeriksa: activeOfficer,
                                     createdAt: Date.now() + count,
@@ -3730,6 +4141,25 @@ function doPost(e) {
             visual3D: {
                 init() {
                     this.initCardTilts();
+                    this.initAmbientParallax();
+                },
+
+                initAmbientParallax() {
+                    if (this._parallaxBound) return;
+                    this._parallaxBound = true;
+                    let rafId = 0;
+                    window.addEventListener('mousemove', (e) => {
+                        const layer = document.getElementById('appBgLayer');
+                        if (!layer || !Medika1App.state.session.loggedIn) return;
+                        if (rafId) return;
+                        rafId = requestAnimationFrame(() => {
+                            rafId = 0;
+                            const nx = (e.clientX / window.innerWidth - 0.5) * -18;
+                            const ny = (e.clientY / window.innerHeight - 0.5) * -14;
+                            layer.style.setProperty('--bg-px', `${nx.toFixed(1)}px`);
+                            layer.style.setProperty('--bg-py', `${ny.toFixed(1)}px`);
+                        });
+                    }, { passive: true });
                 },
 
                 initCardTilts() {
@@ -3845,6 +4275,29 @@ function doPost(e) {
                         if (urlInput) setTimeout(() => urlInput.focus(), 120);
                         this.showToast('Masukkan URL Web App Google Apps Script untuk menghubungkan.', 'info');
                     }
+                },
+
+                clearSensitiveDom() {
+                    ['employeeTableBody', 'activityFeedList', 'detailModalContent', 'detailModalBackContent', 'medicalTeamSummaryGrid', 'medicalUsersTableBody'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.innerHTML = '';
+                    });
+                    if (Medika1App.state.paramChartInstance) {
+                        Medika1App.state.paramChartInstance.destroy();
+                        Medika1App.state.paramChartInstance = null;
+                    }
+                    ['kpiTotal', 'kpiNormal', 'kpiWaspada', 'kpiTinggi', 'kpiRiskCombined', 'kpiBpRiskCount', 'kpiMetabolicRiskCount', 'badgeTotalNav', 'filteredCount', 'totalCountText'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = '0';
+                    });
+                    ['kpiNormalPct', 'kpiWaspadaPct', 'kpiTinggiPct', 'reportFitPct', 'kpiFitScorePct', 'fitnessScoreText', 'barBpNormalPct', 'barSugarNormalPct', 'barCholNormalPct'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = '0%';
+                    });
+                    this.closeConfirmModal();
+                    this.closeInputModal();
+                    this.closeDetailModal();
+                    this.closeAdminAccessModal();
                 },
 
                 renderOfficerSession() {
@@ -4721,7 +5174,92 @@ function doPost(e) {
                     }
                 },
 
+                openAdminAccessModal() {
+                    const modal = document.getElementById('adminAccessModal');
+                    const pwEl = document.getElementById('adminAccessPassword');
+                    const errBox = document.getElementById('adminAccessErrorBox');
+                    const roleLbl = document.getElementById('adminAccessRoleLabel');
+                    const toggleBtn = document.getElementById('btnToggleAdminAccessPw');
+                    if (!modal) return;
+                    if (roleLbl) roleLbl.textContent = Medika1App.state.session.role || 'Nakes';
+                    if (pwEl) {
+                        pwEl.value = '';
+                        pwEl.type = 'password';
+                    }
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = '<i data-lucide="eye" class="w-4 h-4"></i>';
+                    }
+                    if (errBox) {
+                        errBox.textContent = '';
+                        errBox.classList.add('hidden');
+                    }
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    lucide.createIcons();
+                    if (pwEl) setTimeout(() => pwEl.focus(), 80);
+                },
+
+                closeAdminAccessModal() {
+                    const modal = document.getElementById('adminAccessModal');
+                    const pwEl = document.getElementById('adminAccessPassword');
+                    if (pwEl) pwEl.value = '';
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
+                },
+
+                toggleAdminAccessPassword() {
+                    const pwEl = document.getElementById('adminAccessPassword');
+                    const btn = document.getElementById('btnToggleAdminAccessPw');
+                    if (!pwEl || !btn) return;
+                    const show = pwEl.type === 'password';
+                    pwEl.type = show ? 'text' : 'password';
+                    btn.innerHTML = show
+                        ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+                        : '<i data-lucide="eye" class="w-4 h-4"></i>';
+                    lucide.createIcons();
+                },
+
+                async handleAdminAccessSubmit(e) {
+                    e.preventDefault();
+                    const pwEl = document.getElementById('adminAccessPassword');
+                    const errBox = document.getElementById('adminAccessErrorBox');
+                    const btn = document.getElementById('btnAdminAccessSubmit');
+                    const pin = String((pwEl && pwEl.value) || '').trim();
+                    if (errBox) errBox.classList.add('hidden');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<span class="btn-spinner"></span><span>Memverifikasi...</span>';
+                    }
+
+                    const res = await Medika1App.auth.verifyAdminPassword(pin);
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5"></i><span>Buka Menu</span>';
+                        lucide.createIcons();
+                    }
+
+                    if (!res.ok) {
+                        if (errBox) {
+                            errBox.textContent = res.error || 'Password Admin tidak cocok.';
+                            errBox.classList.remove('hidden');
+                        }
+                        if (pwEl) pwEl.focus();
+                        return;
+                    }
+
+                    Medika1App.state.session.backupUnlocked = true;
+                    this.closeAdminAccessModal();
+                    this.switchTab('manajemen');
+                    this.showToast('Akses Backup & Database dibuka.', 'success');
+                },
+
                 switchTab(tabName) {
+                    if (tabName === 'manajemen' && !Medika1App.auth.isAdmin() && !Medika1App.state.session.backupUnlocked) {
+                        this.openAdminAccessModal();
+                        return;
+                    }
                     document.querySelectorAll('.nav-btn').forEach(btn => {
                         btn.className = 'nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all';
                     });
@@ -4876,10 +5414,11 @@ function doPost(e) {
                     if (usersTbody) {
                         usersTbody.innerHTML = Medika1App.state.users.map(u => {
                             const isActive = u.username === Medika1App.state.session.username;
+                            const safeUid = esc(Medika1App.utils.sanitizeId(u.id, 'usr'));
                             const actionHtml = canManage
                                 ? `<div class="inline-flex items-center gap-1.5">
-                                        <button type="button" onclick="Medika1App.auth.editUser('${esc(u.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#2B261C] bg-[#FCEFB4] border border-[#3D382B] hover:bg-[#F4C44E] transition-colors">Ubah</button>
-                                        ${!isActive ? `<button type="button" onclick="Medika1App.auth.deleteUser('${esc(u.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-rose-700 bg-[#FDE4DA] border border-[#3D382B] hover:bg-rose-200 transition-colors">Hapus</button>` : ''}
+                                        <button type="button" data-edit-user-id="${safeUid}" class="btn-edit-user px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#2B261C] bg-[#FCEFB4] border border-[#3D382B] hover:bg-[#F4C44E] transition-colors">Ubah</button>
+                                        ${!isActive ? `<button type="button" data-delete-user-id="${safeUid}" class="btn-delete-user px-2.5 py-1 rounded-lg text-[11px] font-bold text-rose-700 bg-[#FDE4DA] border border-[#3D382B] hover:bg-rose-200 transition-colors">Hapus</button>` : ''}
                                    </div>`
                                 : '<span class="text-[10px] font-semibold text-[#6B624C]">Khusus Admin</span>';
                             return `
@@ -4893,6 +5432,12 @@ function doPost(e) {
                                 </td>
                             </tr>`;
                         }).join('');
+                        usersTbody.querySelectorAll('.btn-edit-user').forEach(btn => {
+                            btn.addEventListener('click', () => Medika1App.auth.editUser(btn.dataset.editUserId));
+                        });
+                        usersTbody.querySelectorAll('.btn-delete-user').forEach(btn => {
+                            btn.addEventListener('click', () => Medika1App.auth.deleteUser(btn.dataset.deleteUserId));
+                        });
                     }
                     lucide.createIcons();
                 },
@@ -4914,6 +5459,7 @@ function doPost(e) {
                 Medika1App.ui.closeConfirmModal();
                 Medika1App.ui.closeInputModal();
                 Medika1App.ui.closeDetailModal();
+                Medika1App.ui.closeAdminAccessModal();
             }
         });
 
@@ -4921,6 +5467,7 @@ function doPost(e) {
             document.getElementById('currentDateDisplay').textContent = Medika1App.utils.getTodayDDMMYYYY();
             lucide.createIcons();
             Medika1App.storage.init();
+            Medika1App.auth.startIdleMonitor();
             Medika1App.visual3D.init();
             Medika1App.Database.startLiveSyncPolling();
         });
