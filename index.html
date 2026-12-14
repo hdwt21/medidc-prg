@@ -603,12 +603,20 @@
 
                 <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-[#FDE4DA] border-[1.5px] border-[#3D382B] text-xs font-semibold text-rose-800"></div>
 
-                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFDF2] border border-[#3D382B]/30 text-[11px]">
-                    <span class="flex items-center gap-2 font-semibold text-[#4A4435]">
+                <label class="flex items-center gap-2.5 text-xs text-[#4A4435] cursor-pointer select-none">
+                    <input type="checkbox" id="loginRememberDevice" class="w-4 h-4 rounded border-[#3D382B] text-[#0d9488] focus:ring-[#F4C44E]">
+                    <span>Tetap masuk di perangkat ini <span class="text-[10px] text-[#6B624C]">(maks. 6 jam, jangan centang di PC bersama)</span></span>
+                </label>
+
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FFFDF2] border border-[#3D382B]/30 text-[11px]">
+                    <span class="flex items-center gap-2 font-semibold text-[#4A4435] min-w-0">
                         <span id="loginProtectionDot" class="led-lamp led-red"></span>
-                        <span>Proteksi Login</span>
+                        <span class="truncate">Proteksi Login</span>
                     </span>
-                    <span id="loginProtectionText" class="font-bold text-[#2B261C]">Cache Lokal</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="loginProtectionText" class="font-bold text-[#2B261C]">Cache Lokal</span>
+                        <button type="button" onclick="Medika1App.Database.quickPing(true)" class="px-2 py-0.5 rounded-lg bg-[#FCEFB4] border border-[#3D382B] text-[10px] font-bold text-[#2B261C] hover:bg-[#F4C44E] transition-colors" title="Uji koneksi ke server autentikasi Google Sheets">Uji</button>
+                    </div>
                 </div>
 
                 <button type="submit" id="btnLoginSubmit" class="btn-3d w-full py-3 px-4 rounded-xl bg-[#F4C44E] text-[#2B261C] text-sm font-bold flex items-center justify-center gap-2">
@@ -697,6 +705,9 @@
                             <p id="officerShiftDisplay" class="text-[10px] text-[#6B624C] leading-tight truncate">Tim Medis</p>
                         </div>
                     </div>
+                    <button type="button" onclick="Medika1App.ui.openChangePasswordModal()" class="btn-3d p-2.5 rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Ganti Password Akun Saya">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </button>
                     <button type="button" onclick="Medika1App.auth.logout()" class="btn-3d p-2.5 rounded-xl bg-[#FDE4DA] text-rose-800 shrink-0" title="Keluar / Ganti Akun Petugas">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
@@ -1776,6 +1787,52 @@
     </div>
 
     <!-- =====================================================================
+         MODAL 6: GANTI PASSWORD AKUN SENDIRI (FLEKSIBEL LINTAS PERANGKAT)
+         ===================================================================== -->
+    <div id="changePasswordModal" onclick="if(event.target===this) Medika1App.ui.closeChangePasswordModal()" class="fixed inset-0 z-[63] hidden items-center justify-center p-4 bg-[#2B261C]/50 backdrop-blur-xs">
+        <div class="bg-[#FFFDF7] rounded-3xl max-w-md w-full border-[1.5px] border-[#3D382B] shadow-[0_8px_0_#3D382B] overflow-hidden fade-in-3d">
+            <div class="px-6 py-4 bg-[#FCEFB4] border-b-[1.5px] border-[#3D382B] flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#E3F6F5] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-[#2B261C]">Ganti Password Akun Saya</h3>
+                        <p class="text-[11px] text-[#4A4435]">Tersinkron ke Google Sheets untuk semua perangkat</p>
+                    </div>
+                </div>
+                <button type="button" onclick="Medika1App.ui.closeChangePasswordModal()" class="btn-3d p-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="changePasswordForm" onsubmit="Medika1App.auth.handleChangeMyPassword(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Password Lama</label>
+                    <input type="password" id="cpOldPassword" required autocomplete="current-password" placeholder="Masukkan password saat ini" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Password Baru</label>
+                    <input type="password" id="cpNewPassword" required minlength="6" maxlength="40" autocomplete="new-password" placeholder="Minimal 6 karakter (kombinasi huruf/angka)" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#2B261C] mb-1">Konfirmasi Password Baru</label>
+                    <input type="password" id="cpConfirmPassword" required minlength="6" maxlength="40" autocomplete="new-password" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                </div>
+                <div id="cpErrorBox" class="hidden p-3 rounded-xl bg-[#FDE4DA] border-[1.5px] border-[#3D382B] text-xs font-semibold text-rose-800"></div>
+                <div class="pt-1 flex items-center justify-end gap-2">
+                    <button type="button" onclick="Medika1App.ui.closeChangePasswordModal()" class="btn-3d px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#FFFDF7]">
+                        Batal
+                    </button>
+                    <button type="submit" id="btnCpSubmit" class="btn-3d px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#F4C44E] inline-flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        <span>Simpan Password</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
          APLIKASI MEDIKA1 — PENYIMPANAN LOKAL, KEAMANAN & ENGINE 3D INTERAKTIF
          ===================================================================== -->
     <script>
@@ -1790,9 +1847,11 @@
         const STORAGE_KEYS = {
             RECORDS: 'medika1_local_records_v1',
             SESSION: 'medika1_local_session_v1',
+            SESSION_PERSIST: 'medika1_persist_session_v1',
             Database: 'medika1_Database_config_v1',
             USERS: 'medika1_medical_users_v1',
-            LOGIN_GUARD: 'medika1_login_guard_v1'
+            LOGIN_GUARD: 'medika1_login_guard_v1',
+            CLIENT_ID: 'medika1_client_id_v1'
         };
         const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 menit idle timeout
         const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;    // 6 jam maks sesi (sesuai batas CacheService GAS)
@@ -2135,7 +2194,7 @@
                             this.persistUsers();
                         }
 
-                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION);
+                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION) || localStorage.getItem(STORAGE_KEYS.SESSION_PERSIST);
                         if (rawSess) {
                             const sess = JSON.parse(rawSess);
                             const now = Date.now();
@@ -2155,6 +2214,7 @@
                                 Medika1App.state.session = {
                                     loggedIn: true,
                                     isDemo: isDemoSession,
+                                    rememberDevice: Boolean(sess.rememberDevice),
                                     token: String(sess.token || ''),
                                     userId: sess.userId || '',
                                     username: sess.username || '',
@@ -2167,6 +2227,7 @@
                                 Medika1App.storage.persistSession();
                             } else {
                                 try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
+                                try { localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST); } catch (e) {}
                             }
                         }
                     } catch (err) {
@@ -2299,15 +2360,60 @@
                     return result;
                 },
 
+                getClientId() {
+                    try {
+                        let cid = localStorage.getItem(STORAGE_KEYS.CLIENT_ID);
+                        if (!cid || !/^[a-zA-Z0-9_-]{8,64}$/.test(cid)) {
+                            cid = 'cid_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+                            localStorage.setItem(STORAGE_KEYS.CLIENT_ID, cid);
+                        }
+                        return cid;
+                    } catch (e) {
+                        return 'cid_ephemeral';
+                    }
+                },
+
+                async sha256Hex(str) {
+                    if (window.crypto && window.crypto.subtle) {
+                        const msgBuffer = new TextEncoder().encode(str);
+                        const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+                        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+                    }
+                    return this.sha256Fallback(unescape(encodeURIComponent(str)));
+                },
+
                 async hashPinClient(pin) {
                     const salted = 'WKDC_SALT_v1:' + String(pin || '').trim();
-                    if (window.crypto && window.crypto.subtle) {
-                        const msgBuffer = new TextEncoder().encode(salted);
-                        const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
-                        const hashArray = Array.from(new Uint8Array(hashBuffer));
-                        return 'sha256:' + hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    return 'sha256:' + await this.sha256Hex(salted);
+                },
+
+                async hashPinV2(pin, salt = '') {
+                    const cleanSalt = salt || (Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10));
+                    let digest = 'WKDC_V2:' + cleanSalt + ':' + String(pin || '').trim();
+                    for (let i = 0; i < 200; i++) {
+                        digest = await this.sha256Hex(digest);
                     }
-                    return 'sha256:' + this.sha256Fallback(unescape(encodeURIComponent(salted)));
+                    return `s2$200$${cleanSalt}$${digest}`;
+                },
+
+                async verifyPinHashClient(pin, storedHash) {
+                    const raw = String(pin || '').trim();
+                    const stored = String(storedHash || '').trim();
+                    if (!stored) return false;
+                    if (stored.startsWith('s2$')) {
+                        const parts = stored.split('$');
+                        if (parts.length !== 4) return false;
+                        const iter = Math.min(2000, Math.max(1, parseInt(parts[1], 10) || 200));
+                        let digest = 'WKDC_V2:' + parts[2] + ':' + raw;
+                        for (let i = 0; i < iter; i++) {
+                            digest = await this.sha256Hex(digest);
+                        }
+                        return digest === parts[3];
+                    }
+                    if (stored.startsWith('sha256:')) {
+                        return (await this.hashPinClient(raw)) === stored;
+                    }
+                    return stored === raw;
                 },
 
                 isAdmin() {
@@ -2426,11 +2532,14 @@
                     if (guard.lockedUntil && Date.now() < guard.lockedUntil) {
                         const sisaMenit = Math.ceil((guard.lockedUntil - Date.now()) / 60000);
                         if (errBox) {
-                            errBox.textContent = `Terlalu banyak percobaan gagal. Coba lagi dalam ${sisaMenit} menit.`;
+                            errBox.textContent = `Terlalu banyak percobaan gagal di perangkat ini. Coba lagi dalam ${sisaMenit} menit.`;
                             errBox.classList.remove('hidden');
                         }
                         return;
                     }
+
+                    const rememberEl = document.getElementById('loginRememberDevice');
+                    const rememberDevice = Boolean(rememberEl && rememberEl.checked);
 
                     let verifiedUser = null;
                     let sessionToken = '';
@@ -2442,7 +2551,7 @@
                     Medika1App.ui.setLoginLoading(true, 'Memverifikasi akun...');
                     if (hasRemoteDb && !isDemoCredentials) {
                         try {
-                            const remoteRes = await Medika1App.Database.verifyRemoteLogin(uname, pin);
+                            const remoteRes = await Medika1App.Database.verifyRemoteLogin(uname, pin, this.getClientId());
                             if (remoteRes && remoteRes.ok && remoteRes.user) {
                                 verifiedUser = remoteRes.user;
                                 sessionToken = String(remoteRes.token || '');
@@ -2461,21 +2570,25 @@
                             console.warn('Verifikasi Google Sheets gagal:', remoteErr);
                             Medika1App.ui.setLoginLoading(false);
                             if (errBox) {
-                                errBox.textContent = 'Gagal terhubung ke server autentikasi Google Sheets. Periksa koneksi internet Anda.';
+                                errBox.textContent = remoteErr && remoteErr.message && remoteErr.message.includes('Anyone')
+                                    ? remoteErr.message
+                                    : 'Gagal terhubung ke server autentikasi Google Sheets. Periksa koneksi internet atau izin Web App (Who has access: Anyone).';
                                 errBox.classList.remove('hidden');
                             }
                             return;
                         }
                     } else {
-                        const hashedInput = await this.hashPinClient(pin);
-                        verifiedUser = Medika1App.state.users.find(u => {
-                            if (String(u.username || '').toLowerCase() !== uname) return false;
-                            if (u.pinHash) return u.pinHash === hashedInput;
-                            return String(u.pin || '') === pin;
-                        });
+                        for (const u of Medika1App.state.users) {
+                            if (String(u.username || '').toLowerCase() !== uname) continue;
+                            if (await this.verifyPinHashClient(pin, u.pinHash || u.pin)) {
+                                verifiedUser = u;
+                                break;
+                            }
+                        }
                         if (verifiedUser && isDemoCredentials) {
                             isDemoMode = true;
                             verifiedVia = 'Mode Demo Tester (Sandbox Lokal)';
+                            Medika1App.state.records = INITIAL_SEED_DATA.map(r => ({ ...r }));
                         }
                     }
 
@@ -2494,6 +2607,7 @@
                     Medika1App.state.session = {
                         loggedIn: true,
                         isDemo: isDemoMode,
+                        rememberDevice,
                         token: sessionToken,
                         userId: verifiedUser.id,
                         username: verifiedUser.username,
@@ -2505,7 +2619,7 @@
                     };
                     Medika1App.storage.persistSession();
                     Medika1App.ui.renderOfficerSession();
-                    if (hasRemoteDb && sessionToken) {
+                    if (hasRemoteDb && sessionToken && !isDemoMode) {
                         Medika1App.ui.setLoginLoading(true, 'Menarik data Spreadsheet...');
                         await Medika1App.Database.syncFromSheetSilent(false);
                     }
@@ -2516,6 +2630,101 @@
                     Medika1App.ui.showToast(`Selamat bertugas, ${verifiedUser.name} (Verifikasi: ${verifiedVia})!`, 'success');
                 },
 
+                async handleChangeMyPassword(e) {
+                    e.preventDefault();
+                    const errBox = document.getElementById('cpErrorBox');
+                    const btn = document.getElementById('btnCpSubmit');
+                    if (errBox) errBox.classList.add('hidden');
+                    if (Medika1App.state.session.isDemo) {
+                        if (errBox) {
+                            errBox.textContent = 'Akun Demo tidak dapat mengubah password.';
+                            errBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
+
+                    const oldPin = String(document.getElementById('cpOldPassword').value || '').trim();
+                    const newPin = String(document.getElementById('cpNewPassword').value || '').trim();
+                    const confPin = String(document.getElementById('cpConfirmPassword').value || '').trim();
+
+                    if (newPin.length < 6 || /^(0+|1+|123456|abcdef|password)$/i.test(newPin)) {
+                        if (errBox) {
+                            errBox.textContent = 'Password baru minimal 6 karakter dan tidak boleh pola sederhana.';
+                            errBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    if (newPin !== confPin) {
+                        if (errBox) {
+                            errBox.textContent = 'Konfirmasi password baru tidak cocok.';
+                            errBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
+
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = '<span class="btn-spinner"></span><span>Menyimpan...</span>';
+                    }
+
+                    const hasRemoteDb = Boolean(Medika1App.state.Database.url && Medika1App.Database.isValidAppsScriptUrl(Medika1App.state.Database.url));
+                    if (hasRemoteDb) {
+                        try {
+                            const res = await Medika1App.Database.fetchPostAction(Medika1App.state.Database.url, 'changeMyPassword', { oldPin, newPin });
+                            if (!res || !res.ok) {
+                                if (errBox) {
+                                    errBox.textContent = (res && res.error) || 'Gagal mengganti password di server.';
+                                    errBox.classList.remove('hidden');
+                                }
+                                if (btn) {
+                                    btn.disabled = false;
+                                    btn.innerHTML = '<i data-lucide="save" class="w-3.5 h-3.5"></i><span>Simpan Password</span>';
+                                    lucide.createIcons();
+                                }
+                                return;
+                            }
+                        } catch (err) {
+                            if (errBox) {
+                                errBox.textContent = 'Gagal terhubung ke server Google Sheets.';
+                                errBox.classList.remove('hidden');
+                            }
+                            if (btn) {
+                                btn.disabled = false;
+                                btn.innerHTML = '<i data-lucide="save" class="w-3.5 h-3.5"></i><span>Simpan Password</span>';
+                                lucide.createIcons();
+                            }
+                            return;
+                        }
+                    } else {
+                        const me = Medika1App.state.users.find(u => u.username === Medika1App.state.session.username);
+                        if (!me || !(await this.verifyPinHashClient(oldPin, me.pinHash || me.pin))) {
+                            if (errBox) {
+                                errBox.textContent = 'Password lama tidak cocok.';
+                                errBox.classList.remove('hidden');
+                            }
+                            if (btn) {
+                                btn.disabled = false;
+                                btn.innerHTML = '<i data-lucide="save" class="w-3.5 h-3.5"></i><span>Simpan Password</span>';
+                                lucide.createIcons();
+                            }
+                            return;
+                        }
+                    }
+
+                    const newHash = await this.hashPinV2(newPin);
+                    Medika1App.state.users = Medika1App.state.users.map(u =>
+                        u.username === Medika1App.state.session.username ? { ...u, pinHash: newHash } : u
+                    );
+                    this.persistUsers();
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i data-lucide="save" class="w-3.5 h-3.5"></i><span>Simpan Password</span>';
+                        lucide.createIcons();
+                    }
+                    Medika1App.ui.closeChangePasswordModal();
+                    Medika1App.ui.showToast('Password berhasil diperbarui dan siap dipakai di perangkat lain!', 'success');
+                },
+
                 logout(expiredMsg = '') {
                     const prevToken = Medika1App.state.session.token;
                     if (prevToken && Medika1App.state.Database.url) {
@@ -2523,6 +2732,7 @@
                     }
                     Medika1App.state.session = {
                         loggedIn: false,
+                        rememberDevice: false,
                         token: '',
                         userId: '',
                         username: '',
@@ -2532,6 +2742,7 @@
                         backupUnlocked: false
                     };
                     try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
+                    try { localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST); } catch (e) {}
                     if (Medika1App.state.Database.url) {
                         Medika1App.state.records = [];
                         try { localStorage.removeItem(STORAGE_KEYS.RECORDS); } catch (e) {}
@@ -2631,7 +2842,7 @@
                     if (editId) {
                         const existing = Medika1App.state.users.find(u => u.id === editId);
                         if (!existing) return;
-                        const updatedPinHash = pin ? await this.hashPinClient(pin) : (existing.pinHash || '');
+                        const updatedPinHash = pin ? await this.hashPinV2(pin) : (existing.pinHash || '');
                         const updatedUser = {
                             ...existing,
                             username,
@@ -2652,15 +2863,19 @@
                         this.persistUsers();
                         this.cancelEditUser();
                         Medika1App.ui.renderMedicalTeamPanel();
-                        if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
+                        let syncedRemote = false;
+                        if (Medika1App.state.Database.url) {
                             const remotePayload = pin ? { ...updatedUser, pin } : updatedUser;
-                            Medika1App.Database.syncAction('upsertUser', { user: remotePayload }, true);
+                            syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remotePayload }, true);
                         }
-                        Medika1App.ui.showToast(`Data nakes ${name} berhasil diperbarui!`, 'success');
+                        Medika1App.ui.showToast(
+                            syncedRemote ? `Data nakes ${name} diperbarui & tersinkron ke Google Sheets!` : `Data nakes ${name} diperbarui di penyimpanan lokal.`,
+                            'success'
+                        );
                         return;
                     }
 
-                    const pinHash = await this.hashPinClient(pin);
+                    const pinHash = await this.hashPinV2(pin);
                     const newUser = {
                         id: `usr_${Date.now()}`,
                         username,
@@ -2674,10 +2889,14 @@
                     this.persistUsers();
                     this.cancelEditUser();
                     Medika1App.ui.renderMedicalTeamPanel();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                        Medika1App.Database.syncAction('upsertUser', { user: remoteUserPayload }, true);
+                    let syncedRemote = false;
+                    if (Medika1App.state.Database.url) {
+                        syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remoteUserPayload }, true);
                     }
-                    Medika1App.ui.showToast(`Akun tim medis ${name} berhasil ditambahkan!`, 'success');
+                    Medika1App.ui.showToast(
+                        syncedRemote ? `Akun ${name} ditambahkan & siap login di perangkat lain!` : `Akun ${name} ditambahkan secara lokal (belum tersinkron ke DB).`,
+                        syncedRemote ? 'success' : 'warning'
+                    );
                 },
 
                 deleteUser(userId) {
@@ -2948,7 +3167,13 @@
 
                 persistSession() {
                     try {
-                        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(Medika1App.state.session));
+                        const serialized = JSON.stringify(Medika1App.state.session);
+                        sessionStorage.setItem(STORAGE_KEYS.SESSION, serialized);
+                        if (Medika1App.state.session.rememberDevice && Medika1App.state.session.loggedIn) {
+                            localStorage.setItem(STORAGE_KEYS.SESSION_PERSIST, serialized);
+                        } else {
+                            localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST);
+                        }
                     } catch (err) {
                         console.error("Gagal menyimpan sesi petugas:", err);
                     }
@@ -3044,12 +3269,40 @@ const HEADERS = [
 const USER_HEADERS = ['id','username','pin','name','shift','role','updatedAt'];
 const RECAP_HEADERS = ['Nama Petugas','Peran & Shift','Total Diperiksa','Normal','Waspada','Risiko Tinggi','Pemeriksaan Terakhir','Diperbarui Pada'];
 
+function sha256Hex_(str) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8);
+  return bytes.map(b => ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join('');
+}
+
 function hashPin_(pin) {
   const raw = String(pin || '').replace(/^'+/, '').trim();
-  if (raw.indexOf('sha256:') === 0) return raw;
-  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, PIN_SALT + raw, Utilities.Charset.UTF_8);
-  const hex = bytes.map(b => ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join('');
-  return 'sha256:' + hex;
+  if (raw.indexOf('s2$') === 0 || raw.indexOf('sha256:') === 0) return raw;
+  const salt = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+  let digest = 'WKDC_V2:' + salt + ':' + raw;
+  for (let i = 0; i < 200; i++) {
+    digest = sha256Hex_(digest);
+  }
+  return 's2$200$' + salt + '$' + digest;
+}
+
+function verifyPinHash_(rawPin, storedPin) {
+  const raw = String(rawPin || '').trim();
+  const stored = String(storedPin || '').replace(/^'+/, '').trim();
+  if (!stored) return false;
+  if (stored.indexOf('s2$') === 0) {
+    const parts = stored.split('$');
+    if (parts.length !== 4) return false;
+    const iter = Math.min(2000, Math.max(1, Number(parts[1]) || 200));
+    let digest = 'WKDC_V2:' + parts[2] + ':' + raw;
+    for (let i = 0; i < iter; i++) {
+      digest = sha256Hex_(digest);
+    }
+    return digest === parts[3];
+  }
+  if (stored.indexOf('sha256:') === 0) {
+    return ('sha256:' + sha256Hex_(PIN_SALT + raw)) === stored;
+  }
+  return stored === raw;
 }
 
 function createSessionToken_(user) {
@@ -3110,6 +3363,9 @@ function getOrCreateUsersSheet_() {
     sheet.appendRow(USER_HEADERS);
     sheet.getRange(1, 1, 1, USER_HEADERS.length).setFontWeight('bold');
     sheet.appendRow(['usr_admin', 'admin', hashPin_('MediAdminG107'), 'dr. Hendro Wijaya', 'Dokter Penanggung Jawab', 'Admin', Date.now()]);
+    sheet.appendRow(['usr_rina', 'rina', 'sha256:9820d15d27ecbca7e21fee198209a995d694f104f587b8f176ca48d032ffe12f', 'Ns. Rina Kartika, S.Kep', 'Tim Medis • Shift Pagi', 'Nakes', Date.now()]);
+    sheet.appendRow(['usr_budi', 'budi', 'sha256:e1adc9669563cc386af1f419346c555778a7d49a7f9ca577605fabd321b0335a', 'Ns. Budi Santoso, S.Kep', 'Tim Medis • Shift Siang', 'Nakes', Date.now()]);
+    sheet.appendRow(['usr_sari', 'sari', 'sha256:21ebd2dd48f3cda68bfe8b9ffd2e57743181f33be1f45c5eba7d149dcf84c4de', 'dr. Sari Wulandari', 'Dokter Umum • Shift Pagi', 'Nakes', Date.now()]);
     sheet.appendRow(['usr_demo', 'demo', hashPin_('demo123'), 'Tester Demo WKDC', 'Akun Demo • QA Tester', 'Nakes', Date.now()]);
   } else if (sheet.getLastRow() === 0) {
     sheet.appendRow(USER_HEADERS);
@@ -3296,30 +3552,32 @@ function deleteUserRow_(sheet, id, username) {
   rebuildTeamRecapSheet_();
 }
 
-function verifyLogin_(username, pin) {
+function verifyLogin_(username, pin, clientId) {
   const cache = CacheService.getScriptCache();
   const targetUser = String(username || '').trim().toLowerCase();
-  const attemptKey = 'login_fail_' + targetUser;
+  const safeClient = String(clientId || 'default').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'default';
+  const attemptKey = 'login_fail_' + targetUser + '_' + safeClient;
+  const globalKey = 'login_fail_global_' + targetUser;
   const failCount = Number(cache.get(attemptKey) || '0');
-  if (failCount >= MAX_LOGIN_ATTEMPTS) {
+  const globalFail = Number(cache.get(globalKey) || '0');
+  if (failCount >= MAX_LOGIN_ATTEMPTS || globalFail >= 15) {
     return { ok: false, error: 'Terlalu banyak percobaan gagal. Akun dikunci sementara selama 10 menit.' };
   }
 
   const sheet = getOrCreateUsersSheet_();
   const values = sheet.getDataRange().getValues();
   const rawPin = String(pin || '').trim();
-  const hashedPin = hashPin_(rawPin);
 
   for (let i = 1; i < values.length; i++) {
     const row = values[i];
     if (String(row[1] || '').trim().toLowerCase() === targetUser) {
       const storedPin = String(row[2] || '').replace(/^'+/, '').trim();
-      const isMatch = storedPin.indexOf('sha256:') === 0 ? (storedPin === hashedPin) : (storedPin === rawPin);
-      if (isMatch) {
-        if (storedPin.indexOf('sha256:') !== 0) {
-          sheet.getRange(i + 1, 3).setValue(hashedPin);
+      if (verifyPinHash_(rawPin, storedPin)) {
+        if (storedPin.indexOf('s2$') !== 0) {
+          sheet.getRange(i + 1, 3).setValue(hashPin_(rawPin));
         }
         cache.remove(attemptKey);
+        cache.remove(globalKey);
         const userObj = { id: String(row[0]), username: String(row[1]), name: String(row[3]), shift: String(row[4]), role: String(row[5] || 'Nakes') };
         const token = createSessionToken_(userObj);
         return { ok: true, token, user: userObj };
@@ -3327,7 +3585,8 @@ function verifyLogin_(username, pin) {
     }
   }
   cache.put(attemptKey, String(failCount + 1), LOCKOUT_TTL_SEC);
-  return { ok: false, error: 'Username atau PIN tidak cocok di Google Spreadsheet.' };
+  cache.put(globalKey, String(globalFail + 1), LOCKOUT_TTL_SEC);
+  return { ok: false, error: 'Username atau Password tidak cocok di Google Spreadsheet.' };
 }
 
 function doGet(e) {
@@ -3342,7 +3601,7 @@ function doPost(e) {
   const action = payload.action;
 
   if (action === 'login') {
-    return jsonOut_(verifyLogin_(payload.username, payload.pin));
+    return jsonOut_(verifyLogin_(payload.username, payload.pin, payload.clientId));
   }
 
   if (action === 'logout') {
@@ -3364,13 +3623,11 @@ function doPost(e) {
     const uSheet = getOrCreateUsersSheet_();
     const uVals = uSheet.getDataRange().getValues();
     const rawPin = String(payload.pin || '').trim();
-    const hashedPin = hashPin_(rawPin);
     for (let i = 1; i < uVals.length; i++) {
       const r = uVals[i];
       if (String(r[5] || '').trim().toLowerCase() === 'admin') {
         const storedPin = String(r[2] || '').replace(/^'+/, '').trim();
-        const isMatch = storedPin.indexOf('sha256:') === 0 ? (storedPin === hashedPin) : (storedPin === rawPin);
-        if (isMatch) {
+        if (verifyPinHash_(rawPin, storedPin)) {
           cache.remove(attemptKey);
           return jsonOut_({ ok: true });
         }
@@ -3391,6 +3648,29 @@ function doPost(e) {
       return obj;
     });
     return jsonOut_({ ok: true, records });
+  }
+
+  if (action === 'changeMyPassword') {
+    const oldPin = String(payload.oldPin || '').trim();
+    const newPin = String(payload.newPin || '').trim();
+    if (!oldPin || newPin.length < 6) {
+      return jsonOut_({ ok: false, error: 'Password baru minimal 6 karakter.' });
+    }
+    const uSheet = getOrCreateUsersSheet_();
+    const uVals = uSheet.getDataRange().getValues();
+    const targetUname = String(auth.session.username || '').trim().toLowerCase();
+    for (let i = 1; i < uVals.length; i++) {
+      if (String(uVals[i][1] || '').trim().toLowerCase() === targetUname) {
+        if (!verifyPinHash_(oldPin, uVals[i][2])) {
+          return jsonOut_({ ok: false, error: 'Password lama tidak cocok.' });
+        }
+        uSheet.getRange(i + 1, 3).setValue(hashPin_(newPin));
+        uSheet.getRange(i + 1, 7).setValue(Date.now());
+        SpreadsheetApp.flush();
+        return jsonOut_({ ok: true });
+      }
+    }
+    return jsonOut_({ ok: false, error: 'Akun tidak ditemukan.' });
   }
 
   if (action === 'listUsers') {
@@ -3488,11 +3768,13 @@ function doPost(e) {
                                 Medika1App.state.Database.autoSync = parsed.autoSync === undefined ? true : Boolean(parsed.autoSync);
                             }
                         }
-                        if (this.isValidAppsScriptUrl(queryDbUrl)) {
+                        if (this.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL)) {
+                            if (!Medika1App.state.Database.url) {
+                                Medika1App.state.Database.url = DEFAULT_APPS_SCRIPT_URL.trim();
+                                this.persist();
+                            }
+                        } else if (!Medika1App.state.Database.url && this.isValidAppsScriptUrl(queryDbUrl)) {
                             Medika1App.state.Database.url = queryDbUrl;
-                            this.persist();
-                        } else if (!Medika1App.state.Database.url && this.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL)) {
-                            Medika1App.state.Database.url = DEFAULT_APPS_SCRIPT_URL.trim();
                             this.persist();
                         }
                     } catch (err) {
@@ -3674,16 +3956,20 @@ function doPost(e) {
                     return await res.json();
                 },
 
-                async verifyRemoteLogin(username, pin) {
+                async verifyRemoteLogin(username, pin, clientId = '') {
                     const url = Medika1App.state.Database.url;
                     if (!this.isValidAppsScriptUrl(url)) return null;
                     const res = await fetch(url, {
                         method: 'POST',
                         redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'login', username, pin })
+                        body: JSON.stringify({ action: 'login', username, pin, clientId })
                     });
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const ct = String(res.headers.get('content-type') || '').toLowerCase();
+                    if (ct.includes('text/html')) {
+                        throw new Error('Server mengembalikan halaman HTML (kemungkinan izin Web App Apps Script belum disetel ke Anyone).');
+                    }
                     return await res.json();
                 },
 
@@ -3698,14 +3984,18 @@ function doPost(e) {
                         const data = await this.fetchGetWithFallback(url, 'listUsers');
                         const list = Array.isArray(data && data.users) ? data.users : [];
                         if (list.length > 0) {
-                            Medika1App.state.users = list.map(u => ({
-                                id: Medika1App.utils.sanitizeId(u.id, 'usr'),
-                                username: String(u.username || '').trim().toLowerCase(),
-                                pin: String(u.pin || '').trim(),
-                                name: String(u.name || '').trim(),
-                                shift: String(u.shift || 'Perawat Klinik').trim(),
-                                role: String(u.role || 'Nakes').trim()
-                            })).filter(u => u.username && u.name);
+                            Medika1App.state.users = list.map(u => {
+                                const uname = String(u.username || '').trim().toLowerCase();
+                                const existing = Medika1App.state.users.find(eu => eu.id === u.id || eu.username === uname);
+                                return {
+                                    id: Medika1App.utils.sanitizeId(u.id, 'usr'),
+                                    username: uname,
+                                    pinHash: (existing && existing.pinHash) ? existing.pinHash : '',
+                                    name: String(u.name || '').trim(),
+                                    shift: String(u.shift || 'Perawat Klinik').trim(),
+                                    role: String(u.role || 'Nakes').trim()
+                                };
+                            }).filter(u => u.username && u.name);
                             Medika1App.auth.persistUsers();
                             Medika1App.ui.renderMedicalTeamPanel();
                             Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis berhasil ditarik dari Google Spreadsheet!`, 'success');
@@ -4294,10 +4584,44 @@ function doPost(e) {
                         const el = document.getElementById(id);
                         if (el) el.textContent = '0%';
                     });
+                    const tqs = document.getElementById('topQuickSearch');
+                    if (tqs) tqs.value = '';
+                    const si = document.getElementById('searchInput');
+                    if (si) si.value = '';
+                    Medika1App.state.selectedDetailId = null;
                     this.closeConfirmModal();
                     this.closeInputModal();
                     this.closeDetailModal();
                     this.closeAdminAccessModal();
+                    this.closeChangePasswordModal();
+                },
+
+                openChangePasswordModal() {
+                    const modal = document.getElementById('changePasswordModal');
+                    const form = document.getElementById('changePasswordForm');
+                    const errBox = document.getElementById('cpErrorBox');
+                    if (form) form.reset();
+                    if (errBox) {
+                        errBox.textContent = '';
+                        errBox.classList.add('hidden');
+                    }
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        lucide.createIcons();
+                        const oldEl = document.getElementById('cpOldPassword');
+                        if (oldEl) setTimeout(() => oldEl.focus(), 80);
+                    }
+                },
+
+                closeChangePasswordModal() {
+                    const modal = document.getElementById('changePasswordModal');
+                    const form = document.getElementById('changePasswordForm');
+                    if (form) form.reset();
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }
                 },
 
                 renderOfficerSession() {
@@ -5483,6 +5807,7 @@ function doPost(e) {
                 Medika1App.ui.closeInputModal();
                 Medika1App.ui.closeDetailModal();
                 Medika1App.ui.closeAdminAccessModal();
+                Medika1App.ui.closeChangePasswordModal();
             }
         });
 
