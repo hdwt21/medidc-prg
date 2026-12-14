@@ -1291,8 +1291,13 @@
                                 <input type="text" id="newUserUsername" required maxlength="30" placeholder="dewi" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Password <span id="newUserPinHint" class="font-normal text-[#6B624C]"></span></label>
-                                <input type="password" id="newUserPin" required maxlength="30" placeholder="4-20 karakter" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Password <span id="newUserPinHint" class="font-normal text-[#6B624C]">(Default: 123456)</span></label>
+                                <div class="relative">
+                                    <input type="password" id="newUserPin" value="123456" maxlength="30" placeholder="Default: 123456" class="w-full pl-3 pr-9 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                                    <button type="button" id="btnToggleNewUserPin" onclick="Medika1App.auth.toggleNewUserPin()" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#4A4435] hover:bg-[#FCEFB4] transition-colors" title="Lihat / Sembunyikan Password" aria-label="Lihat atau sembunyikan password">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Jabatan</label>
@@ -2772,6 +2777,19 @@
                     Medika1App.ui.showToast(expiredMsg || 'Anda telah keluar dari sesi petugas.', expiredMsg ? 'warning' : 'info');
                 },
 
+                toggleNewUserPin() {
+                    const pwEl = document.getElementById('newUserPin');
+                    const btn = document.getElementById('btnToggleNewUserPin');
+                    if (!pwEl || !btn) return;
+                    const show = pwEl.type === 'password';
+                    pwEl.type = show ? 'text' : 'password';
+                    btn.innerHTML = show
+                        ? '<i data-lucide="eye-off" class="w-3.5 h-3.5"></i>'
+                        : '<i data-lucide="eye" class="w-3.5 h-3.5"></i>';
+                    btn.title = show ? 'Sembunyikan Password' : 'Lihat Password';
+                    lucide.createIcons();
+                },
+
                 editUser(userId) {
                     if (!this.isAdmin()) {
                         Medika1App.ui.showToast('Hanya Admin yang dapat mengubah data nakes.', 'warning');
@@ -2782,14 +2800,24 @@
                     document.getElementById('editUserId').value = target.id;
                     document.getElementById('newUserName').value = target.name || '';
                     document.getElementById('newUserUsername').value = target.username || '';
-                    document.getElementById('newUserPin').value = '';
-                    document.getElementById('newUserPin').required = false;
-                    document.getElementById('newUserPin').placeholder = 'Kosongkan jika tetap';
+                    const pinEl = document.getElementById('newUserPin');
+                    if (pinEl) {
+                        pinEl.value = '';
+                        pinEl.type = 'password';
+                        pinEl.required = false;
+                        pinEl.placeholder = 'Kosongkan jika tetap';
+                    }
+                    const toggleBtn = document.getElementById('btnToggleNewUserPin');
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = '<i data-lucide="eye" class="w-3.5 h-3.5"></i>';
+                        toggleBtn.title = 'Lihat Password';
+                    }
                     document.getElementById('newUserPinHint').textContent = '(Opsional)';
                     document.getElementById('newUserShift').value = target.shift || '';
                     document.getElementById('newUserRole').value = target.role === 'Admin' ? 'Admin' : 'Nakes';
                     document.getElementById('btnUserFormText').textContent = 'Simpan Ubah';
                     document.getElementById('btnCancelEditUser').classList.remove('hidden');
+                    lucide.createIcons();
                     document.getElementById('addUserForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 },
 
@@ -2800,15 +2828,23 @@
                     if (editEl) editEl.value = '';
                     const pinEl = document.getElementById('newUserPin');
                     if (pinEl) {
-                        pinEl.required = true;
-                        pinEl.placeholder = '4-20 karakter';
+                        pinEl.value = '123456';
+                        pinEl.type = 'password';
+                        pinEl.required = false;
+                        pinEl.placeholder = 'Default: 123456';
+                    }
+                    const toggleBtn = document.getElementById('btnToggleNewUserPin');
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = '<i data-lucide="eye" class="w-3.5 h-3.5"></i>';
+                        toggleBtn.title = 'Lihat Password';
                     }
                     const hintEl = document.getElementById('newUserPinHint');
-                    if (hintEl) hintEl.textContent = '';
+                    if (hintEl) hintEl.textContent = '(Default: 123456)';
                     const btnTxt = document.getElementById('btnUserFormText');
                     if (btnTxt) btnTxt.textContent = 'Tambah Akun';
                     const cancelBtn = document.getElementById('btnCancelEditUser');
                     if (cancelBtn) cancelBtn.classList.add('hidden');
+                    lucide.createIcons();
                 },
 
                 async addUser(e) {
@@ -2820,16 +2856,21 @@
                     const editId = String(document.getElementById('editUserId').value || '').trim();
                     const name = document.getElementById('newUserName').value.trim().slice(0, 80);
                     const username = document.getElementById('newUserUsername').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30);
-                    const pin = document.getElementById('newUserPin').value.trim().slice(0, 30);
+                    const rawPinInput = document.getElementById('newUserPin').value.trim().slice(0, 30);
+                    const pin = (!editId && !rawPinInput) ? '123456' : rawPinInput;
                     const shift = document.getElementById('newUserShift').value.trim().slice(0, 60);
                     const role = document.getElementById('newUserRole').value === 'Admin' ? 'Admin' : 'Nakes';
 
-                    if (!name || !username || !shift || (!editId && !pin)) {
+                    if (!name || !username || !shift) {
                         Medika1App.ui.showToast('Lengkapi semua kolom akun tim medis.', 'warning');
                         return;
                     }
-                    if (pin && (pin.length < 6 || /^(0+|1+|123456|abcdef)$/i.test(pin))) {
-                        Medika1App.ui.showToast('Password minimal 6 karakter dan tidak boleh pola sederhana (mis. 123456).', 'warning');
+                    if (pin && pin.length < 6) {
+                        Medika1App.ui.showToast('Password minimal 6 karakter.', 'warning');
+                        return;
+                    }
+                    if (pin && pin !== '123456' && /^(0+|1+|abcdef|password)$/i.test(pin)) {
+                        Medika1App.ui.showToast('Gunakan password yang tidak terlalu sederhana.', 'warning');
                         return;
                     }
 
