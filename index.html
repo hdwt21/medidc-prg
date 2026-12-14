@@ -1094,11 +1094,13 @@
                             </div>
 
                             <!-- Filter Status Risiko -->
-                            <div class="sm:col-span-2 xl:col-span-3 flex flex-wrap sm:flex-nowrap items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/60">
-                                <button onclick="Medika1App.ui.setRiskFilter('ALL')" data-risk="ALL" class="risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all">Semua</button>
-                                <button onclick="Medika1App.ui.setRiskFilter('Normal')" data-risk="Normal" class="risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Normal</button>
-                                <button onclick="Medika1App.ui.setRiskFilter('Waspada')" data-risk="Waspada" class="risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Waspada</button>
-                                <button onclick="Medika1App.ui.setRiskFilter('Risiko Tinggi')" data-risk="Risiko Tinggi" class="risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Tinggi</button>
+                            <div class="xl:col-span-3">
+                                <select id="riskFilter" onchange="Medika1App.ui.setRiskFilter(this.value)" class="w-full px-3.5 py-2 text-sm bg-white/90 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-medical-500/20 focus:border-medical-600 transition-all" title="Filter status kesehatan">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="Normal">Normal</option>
+                                    <option value="Waspada">Waspada</option>
+                                    <option value="Risiko Tinggi">Tinggi</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1549,8 +1551,13 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#2B261C] mb-1">Tanggal Pemeriksaan (DD-MM-YYYY) <span class="text-rose-600">*</span></label>
-                            <input type="text" id="inputTanggal" required pattern="\d{2}-\d{2}-\d{4}" maxlength="10" placeholder="23-11-2026" class="w-full px-3.5 py-2 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] placeholder-[#8A8068] focus:outline-none focus:ring-2 focus:ring-[#F4C44E]">
+                            <label class="block text-xs font-bold text-[#2B261C] mb-1">Tanggal Pemeriksaan <span class="text-rose-600">*</span></label>
+                            <div class="flex items-center gap-2">
+                                <input type="date" id="inputTanggal" required min="1950-01-01" max="2100-12-31" onclick="try{this.showPicker()}catch(e){}" class="flex-1 min-w-0 px-3.5 py-2 text-sm bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none focus:ring-2 focus:ring-[#F4C44E] cursor-pointer">
+                                <button type="button" onclick="Medika1App.ui.setInputTanggalToday()" class="btn-3d px-3 py-2 rounded-xl bg-[#FCEFB4] text-[#2B261C] text-xs font-bold shrink-0" title="Atur ke tanggal hari ini">
+                                    Hari Ini
+                                </button>
+                            </div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-[#2B261C] mb-1">Usia (Thn) <span class="text-rose-600">*</span></label>
@@ -2624,14 +2631,18 @@
                     };
                     Medika1App.storage.persistSession();
                     Medika1App.ui.renderOfficerSession();
-                    if (hasRemoteDb && sessionToken && !isDemoMode) {
-                        Medika1App.ui.setLoginLoading(true, 'Menarik data Spreadsheet...');
-                        await Medika1App.Database.syncFromSheetSilent(false);
-                    }
                     Medika1App.ui.setLoginLoading(false);
                     Medika1App.ui.switchTab('dashboard');
-                    Medika1App.ui.refreshAll();
                     this.updateLoginVisibility();
+                    if (hasRemoteDb && sessionToken && !isDemoMode) {
+                        Medika1App.ui.setDataLoading(true, 'Memuat Data Dashboard...', 'Menarik data pemeriksaan dari Google Spreadsheet');
+                        try {
+                            await Medika1App.Database.syncFromSheetSilent(false);
+                        } finally {
+                            Medika1App.ui.setDataLoading(false);
+                        }
+                    }
+                    Medika1App.ui.refreshAll();
                     Medika1App.ui.showToast(`Selamat bertugas, ${verifiedUser.name} (Verifikasi: ${verifiedVia})!`, 'success');
                 },
 
@@ -2906,8 +2917,13 @@
                         Medika1App.ui.renderMedicalTeamPanel();
                         let syncedRemote = false;
                         if (Medika1App.state.Database.url) {
-                            const remotePayload = pin ? { ...updatedUser, pin } : updatedUser;
-                            syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remotePayload }, true);
+                            Medika1App.ui.setDataLoading(true, 'Menyimpan Perubahan Akun...', 'Menyinkronkan data nakes ke Google Sheets');
+                            try {
+                                const remotePayload = pin ? { ...updatedUser, pin } : updatedUser;
+                                syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remotePayload }, true);
+                            } finally {
+                                Medika1App.ui.setDataLoading(false);
+                            }
                         }
                         Medika1App.ui.showToast(
                             syncedRemote ? `Data nakes ${name} diperbarui & tersinkron ke Google Sheets!` : `Data nakes ${name} diperbarui di penyimpanan lokal.`,
@@ -2932,7 +2948,12 @@
                     Medika1App.ui.renderMedicalTeamPanel();
                     let syncedRemote = false;
                     if (Medika1App.state.Database.url) {
-                        syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remoteUserPayload }, true);
+                        Medika1App.ui.setDataLoading(true, 'Menyimpan Akun Baru...', 'Menyinkronkan akun ke Google Sheets');
+                        try {
+                            syncedRemote = await Medika1App.Database.syncAction('upsertUser', { user: remoteUserPayload }, true);
+                        } finally {
+                            Medika1App.ui.setDataLoading(false);
+                        }
                     }
                     Medika1App.ui.showToast(
                         syncedRemote ? `Akun ${name} ditambahkan & siap login di perangkat lain!` : `Akun ${name} ditambahkan secara lokal (belum tersinkron ke DB).`,
@@ -2940,7 +2961,7 @@
                     );
                 },
 
-                deleteUser(userId) {
+                async deleteUser(userId) {
                     if (!this.isAdmin()) {
                         Medika1App.ui.showToast('Hanya Admin yang dapat menghapus akun tim medis.', 'warning');
                         return;
@@ -2958,8 +2979,13 @@
                     Medika1App.state.users = Medika1App.state.users.filter(u => u.id !== userId);
                     this.persistUsers();
                     Medika1App.ui.renderMedicalTeamPanel();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                        Medika1App.Database.syncAction('deleteUser', { id: userId, username: target.username }, true);
+                    if (Medika1App.state.Database.url) {
+                        Medika1App.ui.setDataLoading(true, 'Menghapus Akun Tim Medis...', 'Memperbarui daftar petugas di Google Sheets');
+                        try {
+                            await Medika1App.Database.syncAction('deleteUser', { id: userId, username: target.username }, true);
+                        } finally {
+                            Medika1App.ui.setDataLoading(false);
+                        }
                     }
                     Medika1App.ui.showToast(`Akun ${target.name} telah dihapus.`, 'info');
                 }
@@ -2973,6 +2999,25 @@
                     const mm = String(now.getMonth() + 1).padStart(2, '0');
                     const yyyy = now.getFullYear();
                     return `${dd}-${mm}-${yyyy}`;
+                },
+
+                getTodayYYYYMMDD() {
+                    const now = new Date();
+                    const dd = String(now.getDate()).padStart(2, '0');
+                    const mm = String(now.getMonth() + 1).padStart(2, '0');
+                    const yyyy = now.getFullYear();
+                    return `${yyyy}-${mm}-${dd}`;
+                },
+
+                ddmmyyyyToISO(dateStr) {
+                    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(dateStr || '').trim());
+                    return m ? `${m[3]}-${m[2]}-${m[1]}` : this.getTodayYYYYMMDD();
+                },
+
+                isoToDDMMYYYY(isoStr) {
+                    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoStr || '').trim());
+                    if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+                    return String(isoStr || '').trim();
                 },
 
                 escapeHTML(value) {
@@ -3123,16 +3168,21 @@
 
                         Medika1App.Database.init();
                         Medika1App.ui.renderOfficerSession();
-                        if (Medika1App.state.Database.url) {
-                            Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
-                            Medika1App.Database.quickPing(false);
-                        } else {
-                            Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        }
                         if (Medika1App.state.session.loggedIn) {
                             Medika1App.ui.refreshAll();
                         } else {
                             Medika1App.ui.clearSensitiveDom();
+                        }
+                        if (Medika1App.state.Database.url) {
+                            Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
+                            if (Medika1App.state.session.loggedIn && !Medika1App.state.session.isDemo) {
+                                Medika1App.ui.setDataLoading(true, 'Memuat Data Klinik...', 'Menyinkronkan data terbaru dari Google Sheets');
+                                Medika1App.Database.quickPing(false).finally(() => Medika1App.ui.setDataLoading(false));
+                            } else {
+                                Medika1App.Database.quickPing(false);
+                            }
+                        } else {
+                            Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
                         }
                     } catch (err) {
                         console.error("Gagal memuat penyimpanan lokal:", err);
@@ -3263,7 +3313,7 @@
                     Medika1App.ui.showToast('Semua data pemeriksaan lokal telah dihapus.', 'info');
                 },
 
-                saveRecord(record, isEdit = false) {
+                async saveRecord(record, isEdit = false) {
                     const normalized = this.normalizeRecord(record);
                     if (!normalized) return;
 
@@ -3278,17 +3328,31 @@
                     Medika1App.state.records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     this.persistRecords();
                     Medika1App.ui.refreshAll();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                        Medika1App.Database.syncAction('upsert', { record: normalized }, true);
+                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync && !Medika1App.state.session.isDemo) {
+                        Medika1App.ui.setDataLoading(
+                            true,
+                            isEdit ? 'Memperbarui Data...' : 'Menyimpan Data...',
+                            'Menyinkronkan hasil pemeriksaan ke Google Sheets'
+                        );
+                        try {
+                            await Medika1App.Database.syncAction('upsert', { record: normalized }, true);
+                        } finally {
+                            Medika1App.ui.setDataLoading(false);
+                        }
                     }
                 },
 
-                deleteRecord(recordId) {
+                async deleteRecord(recordId) {
                     Medika1App.state.records = Medika1App.state.records.filter(r => r.id !== recordId);
                     this.persistRecords();
                     Medika1App.ui.refreshAll();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                        Medika1App.Database.syncAction('delete', { id: recordId }, true);
+                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync && !Medika1App.state.session.isDemo) {
+                        Medika1App.ui.setDataLoading(true, 'Menghapus Data...', 'Memperbarui data pemeriksaan di Google Sheets');
+                        try {
+                            await Medika1App.Database.syncAction('delete', { id: recordId }, true);
+                        } finally {
+                            Medika1App.ui.setDataLoading(false);
+                        }
                     }
                 }
             },
@@ -3894,6 +3958,10 @@ function doPost(e) {
                         Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
                         return false;
                     }
+                    const showOverlay = Boolean(notify && Medika1App.state.session.loggedIn);
+                    if (showOverlay) {
+                        Medika1App.ui.setDataLoading(true, 'Menghubungkan Database...', 'Menguji koneksi & menyinkronkan Google Sheets');
+                    }
                     Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
                     try {
                         const data = await this.fetchGetWithFallback(url, 'ping');
@@ -3913,6 +3981,8 @@ function doPost(e) {
                         Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
                         if (notify) Medika1App.ui.showToast('Google Spreadsheet tidak terhubung. Periksa URL Web App.', 'warning');
                         return false;
+                    } finally {
+                        if (showOverlay) Medika1App.ui.setDataLoading(false);
                     }
                 },
 
@@ -4077,9 +4147,14 @@ function doPost(e) {
                         Medika1App.ui.showToast('Hubungkan URL Web App Google Spreadsheet terlebih dahulu di menu Backup & Database.', 'warning');
                         return;
                     }
-                    const ok = await this.syncAction('syncUsers', { users: Medika1App.state.users }, true);
-                    if (ok) {
-                        Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis berhasil dikirim ke sheet Medika1_Users!`, 'success');
+                    Medika1App.ui.setDataLoading(true, 'Mengirim Akun Tim Medis...', 'Menyimpan daftar petugas ke Google Sheets');
+                    try {
+                        const ok = await this.syncAction('syncUsers', { users: Medika1App.state.users }, true);
+                        if (ok) {
+                            Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis berhasil dikirim ke sheet Medika1_Users!`, 'success');
+                        }
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
                     }
                 },
 
@@ -4128,6 +4203,7 @@ function doPost(e) {
                     Medika1App.state.Database.url = url;
                     this.persist();
                     this.updateBadge('Menguji koneksi...', 'sky');
+                    Medika1App.ui.setDataLoading(true, 'Menguji Koneksi...', 'Memverifikasi URL Web App Google Sheets');
 
                     try {
                         const data = await this.fetchGetWithFallback(url, 'ping');
@@ -4150,6 +4226,8 @@ function doPost(e) {
                         Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
                         this.showDiagnostic(this.diagnoseFailure(url));
                         Medika1App.ui.showToast('Tidak dapat menjangkau Apps Script URL. Lihat detail diagnostik di panel Google Sheets.', 'warning');
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
                     }
                 },
 
@@ -4364,6 +4442,7 @@ function doPost(e) {
                         return;
                     }
 
+                    Medika1App.ui.setDataLoading(true, 'Mengimpor Data JSON...', 'Memproses dan menyimpan rekaman pemeriksaan');
                     const reader = new FileReader();
                     reader.onload = (e) => {
                         try {
@@ -4416,7 +4495,12 @@ function doPost(e) {
                             Medika1App.ui.showToast("Gagal membaca file JSON backup.", "warning");
                         } finally {
                             event.target.value = "";
+                            Medika1App.ui.setDataLoading(false);
                         }
+                    };
+                    reader.onerror = () => {
+                        Medika1App.ui.setDataLoading(false);
+                        Medika1App.ui.showToast("Gagal membaca file JSON backup.", "warning");
                     };
                     reader.readAsText(file);
                 },
@@ -5055,14 +5139,9 @@ function doPost(e) {
                 },
 
                 setRiskFilter(risk) {
-                    Medika1App.state.currentRiskFilter = risk;
-                    document.querySelectorAll('.risk-filter-btn').forEach(btn => {
-                        if (btn.dataset.risk === risk) {
-                            btn.className = 'risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all';
-                        } else {
-                            btn.className = 'risk-filter-btn flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
-                        }
-                    });
+                    Medika1App.state.currentRiskFilter = risk || 'ALL';
+                    const sel = document.getElementById('riskFilter');
+                    if (sel) sel.value = Medika1App.state.currentRiskFilter;
                     this.applyFilters();
                 },
 
@@ -5193,7 +5272,7 @@ function doPost(e) {
                         document.getElementById('inputNik').value = recordToEdit.nik;
                         document.getElementById('inputNama').value = recordToEdit.nama;
                         document.getElementById('inputDivisi').value = recordToEdit.divisi;
-                        document.getElementById('inputTanggal').value = recordToEdit.tanggal;
+                        document.getElementById('inputTanggal').value = Medika1App.utils.ddmmyyyyToISO(recordToEdit.tanggal);
                         document.getElementById('inputUsia').value = recordToEdit.usia;
                         document.getElementById('inputGender').value = recordToEdit.gender;
                         document.getElementById('inputSistolik').value = recordToEdit.sistolik;
@@ -5207,7 +5286,7 @@ function doPost(e) {
                         document.getElementById('editRecordId').value = '';
                         const nextNum = String(Medika1App.state.records.length + 51).padStart(3, '0');
                         document.getElementById('inputNik').value = `EMP-2026-${nextNum}`;
-                        document.getElementById('inputTanggal').value = Medika1App.utils.getTodayDDMMYYYY();
+                        document.getElementById('inputTanggal').value = Medika1App.utils.getTodayYYYYMMDD();
                     }
 
                     this.updateLiveIndicators();
@@ -5215,6 +5294,11 @@ function doPost(e) {
                     const modal = document.getElementById('inputModal');
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
+                },
+
+                setInputTanggalToday() {
+                    const el = document.getElementById('inputTanggal');
+                    if (el) el.value = Medika1App.utils.getTodayYYYYMMDD();
                 },
 
                 closeInputModal() {
@@ -5289,7 +5373,7 @@ function doPost(e) {
                     const nik = document.getElementById('inputNik').value.trim();
                     const nama = document.getElementById('inputNama').value.trim();
                     const divisi = document.getElementById('inputDivisi').value;
-                    const tanggal = document.getElementById('inputTanggal').value.trim();
+                    const tanggal = Medika1App.utils.isoToDDMMYYYY(document.getElementById('inputTanggal').value);
                     const usia = Medika1App.utils.toBoundedInt(document.getElementById('inputUsia').value, 17, 80, null);
                     const gender = document.getElementById('inputGender').value === 'P' ? 'P' : 'L';
                     const sistolik = Medika1App.utils.toBoundedInt(document.getElementById('inputSistolik').value, 60, 260, null);
