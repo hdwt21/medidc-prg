@@ -779,7 +779,7 @@
                         <span class="truncate">Proteksi Login</span>
                     </span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="loginProtectionText" class="font-bold text-[#2B261C]">Mode Cloud</span>
+                        <span id="loginProtectionText" class="font-bold text-[#2B261C]">Mode database</span>
                         <button type="button" onclick="Medika1App.Database.quickPing(true)" class="px-2 py-0.5 rounded-lg bg-[#FCEFB4] border border-[#3D382B] text-[10px] font-bold text-[#2B261C] hover:bg-[#F4C44E] transition-colors" title="Uji koneksi ke server autentikasi Google Sheets">Uji</button>
                     </div>
                 </div>
@@ -1160,7 +1160,7 @@
                                             </svg>
                                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                                                 <span id="fitnessScoreText" class="tilt-depth-lg font-display font-extrabold text-2xl text-[#2B261C] leading-none">0%</span>
-                                                <span id="fitnessRingSubLabel" class="text-[10px] font-semibold text-[#6B624C] mt-1">Indeks Sehat DC</span>
+                                                <span id="fitnessRingSubLabel" class="text-[10px] font-semibold text-[#6B624C] mt-1">Indeks Sehat</span>
                                             </div>
                                         </div>
 
@@ -1663,7 +1663,7 @@
                         </div>
 
                         <div class="space-y-2.5 pt-2 border-t border-[#3D382B]/15">
-                            <h3 class="font-display font-bold text-sm text-[#2B261C]">Riwayat Aktivitas Terbaru (Cloud)</h3>
+                            <h3 class="font-display font-bold text-sm text-[#2B261C]">Riwayat Aktivitas Terbaru (database)</h3>
                             <div class="overflow-x-auto rounded-2xl border-[1.5px] border-[#3D382B]">
                                 <table class="w-full text-left border-collapse">
                                     <thead>
@@ -1684,21 +1684,21 @@
                     </div>
                 </section>
 
-                <!-- TAB 4: SINKRONISASI & EKSPOR (PURE CLOUD v2.0) -->
+                <!-- TAB 4: SINKRONISASI & EKSPOR (PURE database v2.0) -->
                 <section id="view-manajemen" class="hidden space-y-6 fade-in-3d">
                     <div class="glass-panel rounded-2xl p-6 space-y-6">
                         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
                             <div class="flex items-center gap-3">
                                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-medical-500 to-sky-600 text-white flex items-center justify-center shadow-md shadow-medical-600/20">
-                                    <i data-lucide="cloud" class="w-5 h-5"></i>
+                                    <i data-lucide="database" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <h2 class="font-display font-bold text-lg text-slate-900">Sinkronisasi Cloud &amp; Ekspor Data WKDC</h2>
+                                    <h2 class="font-display font-bold text-lg text-slate-900">Sinkronisasi database &amp; Ekspor Data WKDC</h2>
                                     <p class="text-xs text-slate-500">Mode murni tanpa database lokal — seluruh baca, tulis, dan impor langsung terhubung ke Google Spreadsheet</p>
                                 </div>
                             </div>
                             <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#E3F6F5] border border-[#3D382B] text-[#2B261C]">
-                                WKDC Cloud v2.0.0
+                                WKDC database v2.0.0
                             </span>
                         </div>
 
@@ -1709,7 +1709,7 @@
                                     <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 border border-[#3D382B]/40 flex items-center justify-center mb-3">
                                         <i data-lucide="file-json" class="w-5 h-5"></i>
                                     </div>
-                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Unduh Cadangan JSON (Cloud)</h3>
+                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Unduh Cadangan JSON (database)</h3>
                                     <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
                                         Ekspor snapshot seluruh data pemeriksaan yang aktif di Google Spreadsheet ke file cadangan <code class="font-semibold">.json</code>.
                                     </p>
@@ -1724,7 +1724,7 @@
                             <div class="p-5 rounded-2xl border border-[#3D382B] bg-[#FFFDF7] shadow-[0_3px_0_#3D382B] flex flex-col justify-between">
                                 <div>
                                     <div class="w-10 h-10 rounded-xl bg-[#FCEFB4] text-[#2B261C] border border-[#3D382B]/40 flex items-center justify-center mb-3">
-                                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                                        <i data-lucide="upload-database" class="w-5 h-5"></i>
                                     </div>
                                     <h3 class="font-display font-bold text-sm text-[#2B261C]">Impor JSON ke Google Sheets</h3>
                                     <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
@@ -1735,7 +1735,7 @@
                                     <input type="file" id="jsonImportInput" accept=".json,application/json" onchange="Medika1App.export.importJSON(event)" class="hidden">
                                     <button onclick="document.getElementById('jsonImportInput').click()" class="btn-3d w-full py-2.5 px-4 bg-[#F4C44E] text-[#2B261C] rounded-xl text-xs font-bold flex items-center justify-center gap-2">
                                         <i data-lucide="folder-up" class="w-4 h-4"></i>
-                                        <span>Pilih &amp; Unggah ke Cloud</span>
+                                        <span>Pilih &amp; Unggah ke database</span>
                                     </button>
                                 </div>
                             </div>
@@ -1758,7 +1758,7 @@
                             </div>
                         </div>
 
-                        <!-- Status Sinkronisasi Cloud -->
+                        <!-- Status Sinkronisasi database -->
                         <div class="p-5 rounded-2xl border-[1.5px] border-[#3D382B] bg-[#FFFDF2] space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div>
@@ -2011,7 +2011,7 @@
                 <div class="flex items-center gap-2">
                     <button onclick="Medika1App.ui.toggleDetailFlip()" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#E3F6F5]">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                        <span id="btnFlipLabel">Putar Kartu 3D</span>
+                        <span id="btnFlipLabel">Sisi Belakang</span>
                     </button>
                     <button onclick="window.print()" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#FFFDF7]">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
@@ -2151,7 +2151,7 @@
         // =====================================================================
         // KONFIGURASI HOSTING ONLINE (OPSIONAL)
         // Tempel URL Web App Google Apps Script (.../exec) di bawah ini sebelum
-        // mengunggah file ke GitHub Pages / Cloudflare Pages / Netlify / Vercel
+        // mengunggah file ke GitHub Pages / databaseflare Pages / Netlify / Vercel
         // agar semua perangkat otomatis terhubung ke Google Spreadsheet.
         // =====================================================================
         const APP_VERSION = '2.0.0';
@@ -3153,7 +3153,7 @@
                         Medika1App.ui.applyLaporanPreset('month');
                         if (Medika1App.state.session.loggedIn) {
                             Medika1App.ui.refreshAll();
-                            Medika1App.ui.setDataLoading(true, 'Memuat Data Cloud...', 'Menarik data terbaru dari Google Spreadsheet');
+                            Medika1App.ui.setDataLoading(true, 'Memuat Database...', 'Menarik data terbaru dari Google Spreadsheet');
                             Medika1App.Database.manualRefresh(false).finally(() => Medika1App.ui.setDataLoading(false));
                         } else {
                             Medika1App.ui.clearSensitiveDom();
@@ -3411,7 +3411,7 @@
                 }
             },
 
-            // Modul 2B: Koneksi Google Spreadsheet v2.0 (Pure Cloud + Delta Sync)
+            // Modul 2B: Koneksi Google Spreadsheet v2.0 (Pure database + Delta Sync)
             Database: {
                 init() {
                     Medika1App.state.Database.url = DEFAULT_APPS_SCRIPT_URL;
@@ -3720,7 +3720,7 @@
                         return;
                     }
 
-                    Medika1App.ui.setDataLoading(true, 'Mengunggah ke Google Sheets...', 'Mengimpor batch JSON langsung ke cloud');
+                    Medika1App.ui.setDataLoading(true, 'Mengunggah ke Google Sheets...', 'Mengimpor batch JSON langsung ke database');
                     const reader = new FileReader();
                     reader.onload = async (e) => {
                         try {
@@ -3750,7 +3750,7 @@
                             await Medika1App.Database.manualRefresh(false);
                             Medika1App.ui.showToast(`${res.imported} data berhasil diimpor langsung ke Google Sheets!`, 'success');
                         } catch (err) {
-                            console.error('Impor JSON cloud gagal:', err);
+                            console.error('Impor JSON database gagal:', err);
                             Medika1App.ui.showToast('Gagal mengimpor JSON: ' + (err.message || 'format tidak valid'), 'warning');
                         } finally {
                             event.target.value = '';
@@ -3928,7 +3928,7 @@
                     if (loginText) {
                         loginText.textContent = ledClass === 'led-green'
                             ? 'Terproteksi Google Sheets'
-                            : (ledClass === 'led-amber' ? 'Menguji Google Sheets...' : 'Mode Cloud (GSheet Terputus)');
+                            : (ledClass === 'led-amber' ? 'Menguji Google Sheets...' : 'Mode database (GSheet Terputus)');
                     }
 
                     const teamLed = document.getElementById('teamGsheetLed');
@@ -4071,7 +4071,7 @@
                         message: 'Seluruh data pemeriksaan di penyimpanan lokal browser ini akan dihapus permanen. Pastikan Anda sudah membuat Backup JSON jika masih dibutuhkan.',
                         confirmText: 'Hapus Semua',
                         tone: 'danger',
-                        onConfirm: () => Medika1App.ui.showToast('Mode Cloud aktif: penghapusan massal dinonaktifkan untuk keamanan data.', 'info')
+                        onConfirm: () => Medika1App.ui.showToast('Mode database aktif: penghapusan massal dinonaktifkan untuk keamanan data.', 'info')
                     });
                 },
 
@@ -4793,7 +4793,7 @@
                                     <h4 class="font-display font-bold text-base text-[#2B261C]">Analisis Ambang Batas Klinis</h4>
                                     <p class="text-[11px] text-[#6B624C]">${esc(emp.nama)} (${esc(emp.nik)})</p>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAD2C8] text-[#2B261C] border border-[#3D382B]">Sisi Belakang 3D</span>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAD2C8] text-[#2B261C] border border-[#3D382B]"></span>
                             </div>
 
                             <div class="space-y-4">
@@ -4859,7 +4859,7 @@
                     const flipInner = document.getElementById('detailFlipInner');
                     if (flipInner) flipInner.classList.remove('is-flipped');
                     const flipLbl = document.getElementById('btnFlipLabel');
-                    if (flipLbl) flipLbl.textContent = 'Putar Kartu 3D';
+                    if (flipLbl) flipLbl.textContent = 'Sisi Belakang';
 
                     const modal = document.getElementById('detailModal');
                     modal.classList.remove('hidden');
@@ -4873,7 +4873,7 @@
                     const flipLbl = document.getElementById('btnFlipLabel');
                     if (!flipInner) return;
                     const flipped = flipInner.classList.toggle('is-flipped');
-                    if (flipLbl) flipLbl.textContent = flipped ? 'Lihat Sisi Depan' : 'Putar Kartu 3D';
+                    if (flipLbl) flipLbl.textContent = flipped ? 'Sisi Depan' : 'Sisi Belakang';
                 },
 
                 closeDetailModal() {
