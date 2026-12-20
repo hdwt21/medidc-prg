@@ -815,7 +815,7 @@
                         </div>
                     </div>
                     <button type="button" id="sidebarCollapseBtn" onclick="Medika1App.ui.toggleSidebarCollapse()" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#3D382B] bg-[#FFFDF7]/80 hover:bg-[#FFFDF7] border border-[#3D382B]/40 transition-all shrink-0" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan side menu">
-                        <i data-lucide="panel-left-close" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        <i data-lucide="panel-left-close" class="w-3.5 h-3.5 transition-transform duration-50"></i>
                     </button>
                     <button type="button" onclick="Medika1App.ui.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#3D382B] hover:bg-[#F7E08B]" aria-label="Tutup menu">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -903,7 +903,7 @@
                     </div>
                     <p class="sidebar-hide-collapsed text-[10px] text-[#6B624C] px-1 flex items-center justify-between">
                         <span>Terakhir sinkron: <strong id="lastSyncTimeText" class="text-[#2B261C]">-</strong></span>
-                        <span class="font-mono text-[9px] opacity-80">v2.0</span>
+                        
                     </p>
                 </div>
 
@@ -1147,7 +1147,7 @@
                                         <div class="flex items-center justify-between">
                                             <h3 class="font-display font-bold text-base text-[#2B261C]">Data Kebugaran</h3>
                                             <button type="button" onclick="Medika1App.ui.toggleWellnessRingMode()" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#FCEFB4] border border-[#3D382B] text-[#2B261C] hover:bg-[#F4C44E] transition-colors">
-                                                <span id="wellnessRingModeLabel">Skor 3D</span>
+                                                <span id="wellnessRingModeLabel"></span>
                                             </button>
                                         </div>
 
@@ -1463,12 +1463,12 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FFFDF2] border-[1.5px] border-[#3D382B]/40 text-xs">
                             <p class="text-[#4A4435]">
-                                Menggunakan <strong>Google Spreadsheet yang sama</strong> dengan Rekap Data Pemeriksaan, tersimpan di sheet terpisah:
-                                <span class="font-mono font-bold text-[#2B261C]">Medika1_Users</span> &amp; <span class="font-mono font-bold text-[#2B261C]">Medika1_Rekap_Tim_Medis</span>.
+                                <!--Menggunakan <strong>Google Spreadsheet yang sama</strong> dengan Rekap Data Pemeriksaan, tersimpan di sheet terpisah:
+                                <span class="font-mono font-bold text-[#2B261C]">Medika1_Users</span> &amp; <span class="font-mono font-bold text-[#2B261C]">Medika1_Rekap_Tim_Medis</span>-->
                             </p>
                             <button type="button" onclick="Medika1App.Database.syncTeamRecapToSheet()" class="btn-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FCEFB4] text-[#2B261C] text-xs font-bold shrink-0">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                <span>Sinkron Rekap ke Sheet</span>
+                                <span>Sinkron Data Nakes ke Database</span>
                             </button>
                         </div>
 
@@ -1480,7 +1480,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3D382B]/15">
                             <div>
                                 <h3 class="font-display font-bold text-base text-[#2B261C]">Daftar Akun Login Tim Medis</h3>
-                                <p class="text-xs text-[#6B624C]">Akun tersimpan langsung di Google Spreadsheet (<strong>Medika1_Users</strong>) tanpa database lokal</p>
+                                <p class="text-xs text-[#6B624C]">Akun tersimpan langsung di database online tanpa database lokal</p>
                             </div>
                             <div id="teamUserSyncActions" class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="Medika1App.Database.pullUsersFromSheet()" class="btn-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E3F6F5] text-[#2B261C] text-xs font-bold">
