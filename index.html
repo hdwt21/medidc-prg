@@ -614,7 +614,7 @@
                         <span class="truncate">Proteksi Login</span>
                     </span>
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="loginProtectionText" class="font-bold text-[#2B261C]">Cache Lokal</span>
+                        <span id="loginProtectionText" class="font-bold text-[#2B261C]">Mode Cloud</span>
                         <button type="button" onclick="Medika1App.Database.quickPing(true)" class="px-2 py-0.5 rounded-lg bg-[#FCEFB4] border border-[#3D382B] text-[10px] font-bold text-[#2B261C] hover:bg-[#F4C44E] transition-colors" title="Uji koneksi ke server autentikasi Google Sheets">Uji</button>
                     </div>
                 </div>
@@ -655,7 +655,7 @@
                 </div>
 
                 <!-- Menu Navigasi -->
-                <nav class="space-y-2">
+                <nav class="space-y-1.5">
                     <button onclick="Medika1App.ui.switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAD2C8] text-[#2B261C] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] transition-all">
                         <i data-lucide="layout-grid" class="w-4 h-4"></i>
                         <span>Dashboard</span>
@@ -667,6 +667,17 @@
                         </span>
                         <span id="badgeTotalNav" class="bg-[#D8F3F0] text-[#2B261C] border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
                     </button>
+                    <button onclick="Medika1App.ui.switchTab('followup')" id="nav-followup" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
+                        <span class="flex items-center gap-3">
+                            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                            <span>Tindak Lanjut</span>
+                        </span>
+                        <span id="badgeFollowUpNav" class="bg-[#FDE4DA] text-rose-800 border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
+                    </button>
+                    <button onclick="Medika1App.ui.switchTab('laporan')" id="nav-laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
+                        <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                        <span>Laporan Periode</span>
+                    </button>
                     <button onclick="Medika1App.ui.switchTab('panduan')" id="nav-panduan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
                         <i data-lucide="heart-pulse" class="w-4 h-4"></i>
                         <span>Ambang Batas</span>
@@ -675,22 +686,39 @@
                         <i data-lucide="stethoscope" class="w-4 h-4"></i>
                         <span>Tim Medis &amp; Rekap</span>
                     </button>
+                    <button onclick="Medika1App.ui.switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
+                        <span class="flex items-center gap-3">
+                            <i data-lucide="history" class="w-4 h-4"></i>
+                            <span>Audit &amp; VOID</span>
+                        </span>
+                        <span id="badgeVoidNav" class="hidden bg-rose-100 text-rose-800 border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
+                    </button>
                     <button onclick="Medika1App.ui.switchTab('manajemen')" id="nav-manajemen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <i data-lucide="database-backup" class="w-4 h-4"></i>
-                        <span>Backup &amp; Database</span>
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Sinkronisasi &amp; Ekspor</span>
                     </button>
                 </nav>
             </div>
 
             <!-- Bagian Bawah Sidebar: Status Sinkron + Petugas Aktif -->
             <div class="space-y-3 pt-4 border-t border-[#3D382B]/20">
-                <button type="button" id="sidebarSyncBtn" onclick="Medika1App.ui.handleSyncIndicatorClick()" class="btn-3d w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FFFDF7] text-[11px] text-left" title="Klik untuk uji koneksi atau atur Google Spreadsheet">
-                    <span class="flex items-center gap-2 font-semibold text-[#4A4435]">
-                        <span id="syncIndicatorDot" class="led-lamp led-red"></span>
-                        <span>Database</span>
-                    </span>
-                    <span id="syncStatusText" class="font-bold text-[#2B261C] truncate max-w-[115px]">Tidak Terhubung</span>
-                </button>
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="sidebarSyncBtn" onclick="Medika1App.ui.handleSyncIndicatorClick()" class="btn-3d flex-1 min-w-0 flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFDF7] text-[11px] text-left" title="Status koneksi Google Spreadsheet">
+                            <span class="flex items-center gap-2 font-semibold text-[#4A4435]">
+                                <span id="syncIndicatorDot" class="led-lamp led-amber"></span>
+                                <span id="syncStatusText" class="font-bold text-[#2B261C] truncate max-w-[100px]">Menghubungkan</span>
+                            </span>
+                        </button>
+                        <button type="button" id="sidebarRefreshBtn" onclick="Medika1App.Database.manualRefresh()" class="btn-3d p-2 rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Tarik data terbaru dari Google Sheets sekarang">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-[#6B624C] px-1 flex items-center justify-between">
+                        <span>Terakhir sinkron: <strong id="lastSyncTimeText" class="text-[#2B261C]">-</strong></span>
+                        <span class="font-mono text-[9px] opacity-80">v2.0</span>
+                    </p>
+                </div>
 
                 <div class="flex items-center gap-2">
                     <div class="flex-1 min-w-0 flex items-center gap-2.5 bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] p-2 rounded-xl text-left" title="Petugas Medis Aktif">
@@ -1265,16 +1293,12 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3D382B]/15">
                             <div>
                                 <h3 class="font-display font-bold text-base text-[#2B261C]">Daftar Akun Login Tim Medis</h3>
-                                <p class="text-xs text-[#6B624C]">Akun tersimpan lokal &amp; DB <strong>Medika1_Users</strong> di Google Spreadsheet</p>
+                                <p class="text-xs text-[#6B624C]">Akun tersimpan langsung di Google Spreadsheet (<strong>Medika1_Users</strong>) tanpa database lokal</p>
                             </div>
                             <div id="teamUserSyncActions" class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="Medika1App.Database.pullUsersFromSheet()" class="btn-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E3F6F5] text-[#2B261C] text-xs font-bold">
-                                    <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
-                                    <span>Tarik Akun DB</span>
-                                </button>
-                                <button type="button" onclick="Medika1App.Database.pushUsersToSheet()" class="btn-3d inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FCEFB4] text-[#2B261C] text-xs font-bold">
-                                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-                                    <span>Kirim Akun ke DB</span>
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Refresh Data Tim</span>
                                 </button>
                             </div>
                         </div>
@@ -1337,167 +1361,259 @@
                     </div>
                 </section>
 
-                <!-- TAB 4: BACKUP, PORTABILITAS & PENGATURAN LOKAL -->
+                <!-- TAB BARU: TINDAK LANJUT & RUJUKAN -->
+                <section id="view-followup" class="hidden space-y-6 fade-in-3d">
+                    <div class="wellnessty-card rounded-2xl p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3D382B]/15">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#FDE4DA] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
+                                    <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-lg text-[#2B261C]">Tindak Lanjut &amp; Rujukan</h2>
+                                    <p class="text-xs text-[#6B624C]">Pantau progres edukasi, rujukan dokter, dan jadwal cek ulang karyawan Waspada / Risiko Tinggi</p>
+                                </div>
+                            </div>
+                            <select id="followUpFilterSelect" onchange="Medika1App.ui.renderFollowUpPanel()" class="px-3.5 py-2 text-xs font-semibold bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none">
+                                <option value="ALL">Semua Perlu Tindak Lanjut</option>
+                                <option value="Belum Dihubungi">Belum Dihubungi</option>
+                                <option value="Sudah Edukasi">Sudah Edukasi</option>
+                                <option value="Dirujuk Dokter">Dirujuk Dokter</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                        <div id="followUpListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+                    </div>
+                </section>
+
+                <!-- TAB BARU: LAPORAN PERIODE -->
+                <section id="view-laporan" class="hidden space-y-6 fade-in-3d">
+                    <div class="wellnessty-card rounded-2xl p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3D382B]/15">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#FCEFB4] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
+                                    <i data-lucide="calendar-range" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-lg text-[#2B261C]">Laporan Periode Pemeriksaan</h2>
+                                    <p class="text-xs text-[#6B624C]">Rekapitulasi berdasarkan rentang tanggal untuk pelaporan berkala manajemen DC Parung</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="Medika1App.export.toLaporanCSV()" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E3F6F5] text-[#2B261C] text-xs font-bold">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Ekspor CSV Periode</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-[#FFFDF2] p-4 rounded-2xl border-[1.5px] border-[#3D382B]">
+                            <div class="sm:col-span-3">
+                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Preset Cepat</label>
+                                <select id="laporanPreset" onchange="Medika1App.ui.applyLaporanPreset(this.value)" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl">
+                                    <option value="month">Bulan Ini</option>
+                                    <option value="7d">7 Hari Terakhir</option>
+                                    <option value="30d">30 Hari Terakhir</option>
+                                    <option value="today">Hari Ini</option>
+                                    <option value="all">Semua Tanggal</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Dari Tanggal</label>
+                                <input type="date" id="laporanStartDate" onchange="Medika1App.ui.renderLaporanPanel()" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-[11px] font-bold text-[#2B261C] mb-1">Sampai Tanggal</label>
+                                <input type="date" id="laporanEndDate" onchange="Medika1App.ui.renderLaporanPanel()" class="w-full px-3 py-2 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="button" onclick="Medika1App.ui.renderLaporanPanel()" class="btn-3d w-full py-2 px-3 rounded-xl bg-[#F4C44E] text-[#2B261C] text-xs font-bold">
+                                    Tampilkan Rekap
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="laporanKpiGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+                        <div class="overflow-x-auto rounded-2xl border-[1.5px] border-[#3D382B]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#FCEFB4] border-b-[1.5px] border-[#3D382B] text-[11px] font-bold text-[#2B261C] uppercase">
+                                        <th class="py-3 px-4">Divisi</th>
+                                        <th class="py-3 px-4 text-center">Total</th>
+                                        <th class="py-3 px-4 text-center">Normal</th>
+                                        <th class="py-3 px-4 text-center">Waspada</th>
+                                        <th class="py-3 px-4 text-center">Risiko Tinggi</th>
+                                        <th class="py-3 px-4 text-center">% Fit</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="laporanDivisionTbody" class="divide-y divide-[#3D382B]/15 text-xs bg-[#FFFDF7]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB BARU: AUDIT LOG & DATA VOID -->
+                <section id="view-audit" class="hidden space-y-6 fade-in-3d">
+                    <div class="wellnessty-card rounded-2xl p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#3D382B]/15">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#E3F6F5] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
+                                    <i data-lucide="history" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-display font-bold text-lg text-[#2B261C]">Audit Log &amp; Data Dibatalkan (VOID)</h2>
+                                    <p class="text-xs text-[#6B624C]">Jejak aktivitas lintas perangkat dari sheet <strong>Medika1_Audit_Log</strong> dan daftar data VOID</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="Medika1App.Database.loadAuditLogs()" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FCEFB4] text-[#2B261C] text-xs font-bold">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Muat Log Terbaru</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <h3 class="font-display font-bold text-sm text-[#2B261C]">Daftar Data Dibatalkan (VOID)</h3>
+                            <div id="voidRecordsContainer" class="space-y-2"></div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2 border-t border-[#3D382B]/15">
+                            <h3 class="font-display font-bold text-sm text-[#2B261C]">Riwayat Aktivitas Terbaru (Cloud)</h3>
+                            <div class="overflow-x-auto rounded-2xl border-[1.5px] border-[#3D382B]">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-[#FCEFB4] border-b-[1.5px] border-[#3D382B] text-[11px] font-bold text-[#2B261C] uppercase">
+                                            <th class="py-2.5 px-4">Waktu</th>
+                                            <th class="py-2.5 px-4">Aksi</th>
+                                            <th class="py-2.5 px-4">Petugas</th>
+                                            <th class="py-2.5 px-4">Pasien / Target</th>
+                                            <th class="py-2.5 px-4">Detail</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="auditLogTableBody" class="divide-y divide-[#3D382B]/15 text-xs bg-[#FFFDF7]">
+                                        <tr><td colspan="5" class="py-6 text-center text-[#6B624C]">Klik "Muat Log Terbaru" atau buka menu ini saat terhubung ke server.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: SINKRONISASI & EKSPOR (PURE CLOUD v2.0) -->
                 <section id="view-manajemen" class="hidden space-y-6 fade-in-3d">
                     <div class="glass-panel rounded-2xl p-6 space-y-6">
                         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
                             <div class="flex items-center gap-3">
                                 <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-medical-500 to-sky-600 text-white flex items-center justify-center shadow-md shadow-medical-600/20">
-                                    <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+                                    <i data-lucide="cloud" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <h2 class="font-display font-bold text-lg text-slate-900">Manajemen Data Lokal &amp; Portabilitas Projek WKDC</h2>
-                                    <p class="text-xs text-slate-500">Simpan cadangan JSON, impor data baru tanpa menimpa arsip lama, atau atur identitas petugas aktif</p>
+                                    <h2 class="font-display font-bold text-lg text-slate-900">Sinkronisasi Cloud &amp; Ekspor Data WKDC</h2>
+                                    <p class="text-xs text-slate-500">Mode murni tanpa database lokal — seluruh baca, tulis, dan impor langsung terhubung ke Google Spreadsheet</p>
                                 </div>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white border border-slate-200 text-slate-700">
-                                ID Projek: WKDC-local
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#E3F6F5] border border-[#3D382B] text-[#2B261C]">
+                                WKDC Cloud v2.0.0
                             </span>
                         </div>
 
-                        <div class="scene-3d grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <!-- Kartu 1 -->
-                            <div class="tilt-card p-5 rounded-2xl border border-slate-200/80 bg-white/85 flex flex-col justify-between shadow-sm">
-                                <div class="tilt-glare"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <!-- Kartu 1: Ekspor JSON -->
+                            <div class="p-5 rounded-2xl border border-[#3D382B] bg-[#FFFDF7] shadow-[0_3px_0_#3D382B] flex flex-col justify-between">
                                 <div>
-                                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 border border-[#3D382B]/40 flex items-center justify-center mb-3">
                                         <i data-lucide="file-json" class="w-5 h-5"></i>
                                     </div>
-                                    <h3 class="font-display font-bold text-sm text-slate-900">Ekspor Cadangan Projek (JSON)</h3>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Unduh seluruh rekaman pemeriksaan medis beserta metadata audit &amp; projek <strong>WKDC (Web Kesehatan DC)</strong> dalam format JSON.
+                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Unduh Cadangan JSON (Cloud)</h3>
+                                    <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
+                                        Ekspor snapshot seluruh data pemeriksaan yang aktif di Google Spreadsheet ke file cadangan <code class="font-semibold">.json</code>.
                                     </p>
                                 </div>
-                                <button onclick="Medika1App.export.toJSON()" class="mt-5 w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                <button onclick="Medika1App.export.toJSON()" class="btn-3d mt-5 w-full py-2.5 px-4 bg-[#E3F6F5] text-[#2B261C] rounded-xl text-xs font-bold flex items-center justify-center gap-2">
                                     <i data-lucide="download" class="w-4 h-4"></i>
                                     <span>Unduh Backup WKDC.json</span>
                                 </button>
                             </div>
 
-                            <!-- Kartu 2 -->
-                            <div class="tilt-card p-5 rounded-2xl border border-slate-200/80 bg-white/85 flex flex-col justify-between shadow-sm">
-                                <div class="tilt-glare"></div>
+                            <!-- Kartu 2: Impor JSON langsung ke Google Sheets -->
+                            <div class="p-5 rounded-2xl border border-[#3D382B] bg-[#FFFDF7] shadow-[0_3px_0_#3D382B] flex flex-col justify-between">
                                 <div>
-                                    <div class="w-10 h-10 rounded-xl bg-medical-100 text-medical-600 flex items-center justify-center mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-[#FCEFB4] text-[#2B261C] border border-[#3D382B]/40 flex items-center justify-center mb-3">
                                         <i data-lucide="upload-cloud" class="w-5 h-5"></i>
                                     </div>
-                                    <h3 class="font-display font-bold text-sm text-slate-900">Impor &amp; Gabungkan Data JSON</h3>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Unggah file backup <code class="text-medical-700 font-semibold">.json</code> (maks. 2 MB / 500 data). Rekaman akan ditambahkan dengan ID baru yang aman.
+                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Impor JSON ke Google Sheets</h3>
+                                    <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
+                                        Unggah file backup <code class="font-semibold">.json</code> (maks. 2 MB / 500 data). Data langsung dikirim ke Google Sheets agar terbaca di semua perangkat.
                                     </p>
                                 </div>
                                 <div class="mt-5">
                                     <input type="file" id="jsonImportInput" accept=".json,application/json" onchange="Medika1App.export.importJSON(event)" class="hidden">
-                                    <button onclick="document.getElementById('jsonImportInput').click()" class="w-full py-2.5 px-4 bg-medical-600 hover:bg-medical-700 text-white rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                    <button onclick="document.getElementById('jsonImportInput').click()" class="btn-3d w-full py-2.5 px-4 bg-[#F4C44E] text-[#2B261C] rounded-xl text-xs font-bold flex items-center justify-center gap-2">
                                         <i data-lucide="folder-up" class="w-4 h-4"></i>
-                                        <span>Pilih File Backup (.json)</span>
+                                        <span>Pilih &amp; Unggah ke Cloud</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Kartu 3 -->
-                            <div class="tilt-card p-5 rounded-2xl border border-slate-200/80 bg-white/85 flex flex-col justify-between shadow-sm">
-                                <div class="tilt-glare"></div>
+                            <!-- Kartu 3: Laporan CSV & Refresh Full -->
+                            <div class="p-5 rounded-2xl border border-[#3D382B] bg-[#FFFDF7] shadow-[0_3px_0_#3D382B] flex flex-col justify-between">
                                 <div>
-                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 border border-[#3D382B]/40 flex items-center justify-center mb-3">
                                         <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
                                     </div>
-                                    <h3 class="font-display font-bold text-sm text-slate-900">Laporan CSV, Sampel &amp; Reset</h3>
-                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                        Unduh rekap CSV terproteksi formula, muat data sampel klinik, atau bersihkan penyimpanan lokal.
+                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Ekspor Laporan CSV</h3>
+                                    <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
+                                        Unduh seluruh data aktif dalam format CSV terproteksi formula untuk dibuka di Excel atau Google Sheets lain.
                                     </p>
                                 </div>
-                                <div class="mt-5 space-y-2">
-                                    <button onclick="Medika1App.export.toCSV()" class="w-full py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm">
-                                        <i data-lucide="table" class="w-4 h-4"></i>
-                                        <span>Unduh Laporan CSV</span>
-                                    </button>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <button onclick="Medika1App.storage.seedInitialData(true)" class="py-2 px-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors">
-                                            Muat Sampel
-                                        </button>
-                                        <button onclick="Medika1App.ui.confirmClearLocalData()" class="py-2 px-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold transition-colors">
-                                            Hapus Semua
-                                        </button>
-                                    </div>
-                                </div>
+                                <button onclick="Medika1App.export.toCSV()" class="btn-3d mt-5 w-full py-2.5 px-4 bg-[#FAD2C8] text-[#2B261C] rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+                                    <i data-lucide="table" class="w-4 h-4"></i>
+                                    <span>Unduh Laporan CSV</span>
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Panel Sinkronisasi Google Spreadsheet (Apps Script) -->
-                        <div class="p-5 sm:p-6 rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/50 via-white to-sky-50/40 shadow-sm space-y-4">
+                        <!-- Status Sinkronisasi Cloud -->
+                        <div class="p-5 rounded-2xl border-[1.5px] border-[#3D382B] bg-[#FFFDF2] space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-                                        <i data-lucide="sheet" class="w-5 h-5"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="font-display font-bold text-sm text-slate-900">Sinkronisasi Google Spreadsheet (Apps Script)</h3>
-                                        <p class="text-xs text-slate-600">Hubungkan ke Google Sheet Anda via Web App URL untuk sinkronisasi dua arah dengan cadangan lokal.</p>
-                                    </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm text-[#2B261C]">Status Sinkronisasi Realtime (Delta Sync 15 Detik)</h3>
+                                    <p class="text-xs text-[#6B624C] mt-0.5">Terhubung via endpoint GitHub Pages ke Google Apps Script Web App (`Code.gs` v2.0.0).</p>
                                 </div>
-                                <span id="DatabaseStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                                    Belum Terhubung
+                                <span id="DatabaseStatusBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                                    Menghubungkan...
                                 </span>
                             </div>
 
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
-                                <div class="lg:col-span-7">
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL Web App Google Apps Script (HTTPS)</label>
-                                    <input type="url" id="inputDatabaseUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-mono">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3 rounded-xl bg-[#FFFDF7] border border-[#3D382B]/30">
+                                    <span class="text-[#6B624C] block">Terakhir Sinkron</span>
+                                    <strong id="panelLastSyncText" class="text-[#2B261C] font-display text-sm">-</strong>
                                 </div>
-                                <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
-                                    <button type="button" onclick="Medika1App.Database.saveAndTest()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shadow-sm inline-flex items-center justify-center gap-1.5">
-                                        <i data-lucide="plug-zap" class="w-3.5 h-3.5"></i>
-                                        <span>Simpan &amp; Uji</span>
-                                    </button>
-                                    <button type="button" onclick="Medika1App.Database.pullFromSheet()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors inline-flex items-center justify-center gap-1.5">
-                                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
-                                        <span>Tarik Data</span>
-                                    </button>
-                                    <button type="button" onclick="Medika1App.Database.pushAllToSheet()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold text-medical-700 bg-medical-50 hover:bg-medical-100 border border-medical-200 transition-colors inline-flex items-center justify-center gap-1.5">
-                                        <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-                                        <span>Kirim Semua</span>
-                                    </button>
+                                <div class="p-3 rounded-xl bg-[#FFFDF7] border border-[#3D382B]/30">
+                                    <span class="text-[#6B624C] block">Penyimpanan Lokal Data Medis</span>
+                                    <strong class="text-emerald-700 font-display text-sm">Nonaktif (Pure RAM)</strong>
+                                </div>
+                                <div class="p-3 rounded-xl bg-[#FFFDF7] border border-[#3D382B]/30">
+                                    <span class="text-[#6B624C] block">Konflik Lintas Perangkat</span>
+                                    <strong class="text-[#2B261C] font-display text-sm">Optimistic Locking</strong>
                                 </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                                <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
-                                    <input type="checkbox" id="inputDatabaseAutoSync" onchange="Medika1App.Database.toggleAutoSync()" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                                    <span>Auto-Sync otomatis ke Google Sheet saat Input, Edit, atau Hapus data</span>
-                                </label>
-                                <div class="flex flex-wrap items-center gap-3">
-                                    <button type="button" onclick="Medika1App.Database.copyHostingConfig()" class="text-xs font-semibold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1" title="Salin baris konfigurasi DEFAULT_APPS_SCRIPT_URL untuk dipasang sebelum upload ke hosting">
-                                        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                                        <span>Salin Config Hosting</span>
-                                    </button>
-                                    <button type="button" onclick="Medika1App.Database.toggleScriptGuide()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
-                                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-                                        <span id="DatabaseGuideToggleText">Lihat Kode Apps Script</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div id="DatabaseDiagnosticBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed"></div>
-
-                            <div id="DatabaseScriptGuide" class="hidden pt-3 border-t border-emerald-200/60 space-y-2.5">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <p class="text-xs text-slate-600">
-                                        Buka Google Sheet Anda → <strong>Extensions → Apps Script</strong> → tempel kode di bawah → <strong>Deploy → New deployment → Web App</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).
-                                    </p>
-                                    <button type="button" onclick="Medika1App.Database.copyScript()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center gap-1.5 transition-colors">
-                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                        <span>Salin Kode</span>
-                                    </button>
-                                </div>
-                                <pre id="DatabaseAppsScriptCode" class="p-3.5 rounded-xl bg-slate-900 text-emerald-200 text-[11px] font-mono overflow-x-auto max-h-64 leading-relaxed"></pre>
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" onclick="Medika1App.Database.manualRefresh(true)" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#E3F6F5]">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Sinkron Ulang Penuh Sekarang</span>
+                                </button>
+                                <button type="button" onclick="Medika1App.Database.quickPing(true)" class="btn-3d inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#2B261C] bg-[#FCEFB4]">
+                                    <i data-lucide="plug-zap" class="w-3.5 h-3.5"></i>
+                                    <span>Uji Koneksi Server</span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </section>
 
             </main>
+        </main>
         </div>
     </div>
 
@@ -1851,24 +1967,36 @@
         // mengunggah file ke GitHub Pages / Cloudflare Pages / Netlify / Vercel
         // agar semua perangkat otomatis terhubung ke Google Spreadsheet.
         // =====================================================================
-        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZkaks4lUcp85YJz0yEOaYQrMpOovqCNJbb05jC5WnWyedSksveMHWKjeUvHegkbAa/exec';
+        const APP_VERSION = '2.0.0';
+        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIwH8wvLVzNDCYaKpyvR-nD_OcbWpcSoSehqtnGOc5FK8Wm4quYJlOabG5yZzkO8Rc/exec';
 
+        // Hanya menyimpan token sesi sementara di sessionStorage tab aktif dan CLIENT_ID acak.
+        // Data medis (records) & akun tim medis TIDAK pernah disimpan di localStorage / sessionStorage.
         const STORAGE_KEYS = {
-            RECORDS: 'medika1_local_records_v1',
-            SESSION: 'medika1_local_session_v1',
-            SESSION_PERSIST: 'medika1_persist_session_v1',
-            Database: 'medika1_Database_config_v1',
-            USERS: 'medika1_medical_users_v1',
-            LOGIN_GUARD: 'medika1_login_guard_v1',
-            CLIENT_ID: 'medika1_client_id_v1'
+            SESSION: 'wkdc_session_v2',
+            CLIENT_ID: 'wkdc_client_id_v2',
+            LEGACY_KEYS: [
+                'medika1_local_records_v1',
+                'medika1_local_session_v1',
+                'medika1_persist_session_v1',
+                'medika1_Database_config_v1',
+                'medika1_medical_users_v1',
+                'medika1_login_guard_v1',
+                'medika1_client_id_v1'
+            ]
         };
         const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 menit idle timeout
-        const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;    // 6 jam maks sesi (sesuai batas CacheService GAS)
-        const MAX_CLIENT_LOGIN_FAILS = 5;
-        const CLIENT_LOCKOUT_MS = 5 * 60 * 1000;          // 5 menit kunci lokal
-
-        // Kredensial tidak disimpan di client-side HTML; autentikasi dikelola melalui Google Sheets
+        const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;    // 6 jam maks sesi
+        const SYNC_POLL_INTERVAL_MS = 15 * 1000;          // 15 detik delta sync
         const INITIAL_MEDICAL_USERS = [];
+        const INITIAL_SEED_DATA = [];
+
+        const ALLOWED_FOLLOWUP_STATUS = [
+            'Belum Dihubungi',
+            'Sudah Edukasi',
+            'Dirujuk Dokter',
+            'Selesai'
+        ];
 
         const ALLOWED_DIVISIONS = [
             'Manager',
@@ -1877,249 +2005,6 @@
             'ISS Delivery',
             'Warehouse',
             'Perishable'
-        ];
-
-        const INITIAL_SEED_DATA = [
-            {
-                id: "medika1_001",
-                nik: "EMP-2026-001",
-                nama: "Ahmad Fauzi Hidayat",
-                divisi: "Warehouse",
-                usia: 44,
-                gender: "L",
-                sistolik: 148,
-                diastolik: 94,
-                gula: 162,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 246,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Terdeteksi Hipertensi Grade 1 & Hiperkolesterolemia. Disarankan konsultasi dokter klinik hari ini dan kurangi asupan garam serta gorengan.",
-                createdAt: 1795400001000,
-                updatedAt: 1795400001000
-            },
-            {
-                id: "medika1_002",
-                nik: "EMP-2026-004",
-                nama: "Siti Rahmawati",
-                divisi: "Administrasi",
-                usia: 29,
-                gender: "P",
-                sistolik: 112,
-                diastolik: 74,
-                gula: 96,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 172,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Seluruh parameter dalam batas normal optimal. Pertahankan pola makan seimbang dan olahraga rutin 3x seminggu.",
-                createdAt: 1795400002000,
-                updatedAt: 1795400002000
-            },
-            {
-                id: "medika1_003",
-                nik: "EMP-2026-011",
-                nama: "Bambang Wijaya",
-                divisi: "Receiving",
-                usia: 48,
-                gender: "L",
-                sistolik: 134,
-                diastolik: 86,
-                gula: 215,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 212,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Gula darah sewaktu tinggi (>=200 mg/dL). Dijadwalkan pemeriksaan Gula Darah Puasa (GDP) besok pagi dan rujuk dokter.",
-                createdAt: 1795400003000,
-                updatedAt: 1795400003000
-            },
-            {
-                id: "medika1_004",
-                nik: "EMP-2026-015",
-                nama: "Dewi Lestari Putri",
-                divisi: "ISS Delivery",
-                usia: 31,
-                gender: "P",
-                sistolik: 118,
-                diastolik: 78,
-                gula: 104,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 208,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Kolesterol total sedikit di atas batas normal (208 mg/dL). Kurangi konsumsi makanan tinggi lemak jenuh dan perbanyak serat.",
-                createdAt: 1795400004000,
-                updatedAt: 1795400004000
-            },
-            {
-                id: "medika1_005",
-                nik: "EMP-2026-019",
-                nama: "Rizky Pratama",
-                divisi: "ISS Delivery",
-                usia: 27,
-                gender: "L",
-                sistolik: 116,
-                diastolik: 75,
-                gula: 92,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 168,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Kondisi fisik prima. Tetap jaga hidrasi dan peregangan saat bekerja di depan komputer.",
-                createdAt: 1795400005000,
-                updatedAt: 1795400005000
-            },
-            {
-                id: "medika1_006",
-                nik: "EMP-2026-023",
-                nama: "Hendra Gunawan",
-                divisi: "Warehouse",
-                usia: 39,
-                gender: "L",
-                sistolik: 128,
-                diastolik: 84,
-                gula: 145,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 194,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Pra-hipertensi dan gula darah batas waspada. Dianjurkan istirahat cukup dan evaluasi ulang 2 minggu ke depan.",
-                createdAt: 1795400006000,
-                updatedAt: 1795400006000
-            },
-            {
-                id: "medika1_007",
-                nik: "EMP-2026-028",
-                nama: "Nadia Kusumawardani",
-                divisi: "Perishable",
-                usia: 33,
-                gender: "P",
-                sistolik: 110,
-                diastolik: 70,
-                gula: 89,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 181,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Semua indikator sehat. Fit untuk perjalanan dinas luar kota.",
-                createdAt: 1795400007000,
-                updatedAt: 1795400007000
-            },
-            {
-                id: "medika1_008",
-                nik: "EMP-2026-032",
-                nama: "Dedi Kurniawan",
-                divisi: "Receiving",
-                usia: 45,
-                gender: "L",
-                sistolik: 152,
-                diastolik: 96,
-                gula: 118,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 225,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Tekanan darah tinggi terdeteksi saat istirahat. Rujuk dokter klinik untuk terapi antihipertensi dan pembatasan kerja berat sementara.",
-                createdAt: 1795400008000,
-                updatedAt: 1795400008000
-            },
-            {
-                id: "medika1_009",
-                nik: "EMP-2026-037",
-                nama: "Ratna Sari Dewi",
-                divisi: "Administrasi",
-                usia: 36,
-                gender: "P",
-                sistolik: 115,
-                diastolik: 76,
-                gula: 110,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 189,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Hasil pemeriksaan dalam batas normal. Pertahankan gaya hidup sehat.",
-                createdAt: 1795400009000,
-                updatedAt: 1795400009000
-            },
-            {
-                id: "medika1_010",
-                nik: "EMP-2026-041",
-                nama: "Agus Setiawan",
-                divisi: "Warehouse",
-                usia: 41,
-                gender: "L",
-                sistolik: 124,
-                diastolik: 82,
-                gula: 132,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 242,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Kolesterol total tinggi (242 mg/dL). Rujuk dokter untuk konsultasi gizi dan pemeriksaan profil lipid puasa.",
-                createdAt: 1795400010000,
-                updatedAt: 1795400010000
-            },
-            {
-                id: "medika1_011",
-                nik: "EMP-2026-045",
-                nama: "Fitriani Handayani",
-                divisi: "Perishable",
-                usia: 28,
-                gender: "P",
-                sistolik: 108,
-                diastolik: 72,
-                gula: 95,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 165,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Normal optimal. Tidak ada keluhan klinis.",
-                createdAt: 1795400011000,
-                updatedAt: 1795400011000
-            },
-            {
-                id: "medika1_012",
-                nik: "EMP-2026-050",
-                nama: "Yusuf Mansyuruddin",
-                divisi: "ISS Delivery",
-                usia: 35,
-                gender: "L",
-                sistolik: 126,
-                diastolik: 81,
-                gula: 154,
-                jenisGula: "Sewaktu (GDS)",
-                kolesterol: 215,
-                tanggal: "23-11-2026",
-                pemeriksa: "Ns. Rina Kartika, S.Kep",
-                createdBy: "Ns. Rina Kartika, S.Kep",
-                updatedBy: "Ns. Rina Kartika, S.Kep",
-                catatan: "Tiga parameter berada di ambang waspada. Edukasi pengurangan minuman manis dan peningkatan aktivitas fisik.",
-                createdAt: 1795400012000,
-                updatedAt: 1795400012000
-            }
         ];
 
         const Medika1App = {
@@ -2144,44 +2029,29 @@
                 statsSummary: { normal: 0, waspada: 0, tinggi: 0 },
                 pendingConfirmCallback: null,
                 filterTimer: null,
-                Database: { url: '', autoSync: true, connected: false }
+                auditLogs: [],
+                lastSyncAt: 0,
+                Database: { url: DEFAULT_APPS_SCRIPT_URL, autoSync: true, connected: false, _isPulling: false, _pollTimer: null }
             },
 
             // Modul 0: Otentikasi & Rekap Tim Medis
             auth: {
                 init() {
                     try {
-                        const rawUsers = sessionStorage.getItem(STORAGE_KEYS.USERS);
-                        try { localStorage.removeItem(STORAGE_KEYS.USERS); } catch (e) {}
-                        if (rawUsers) {
-                            const parsed = JSON.parse(rawUsers);
-                            if (Array.isArray(parsed) && parsed.length > 0) {
-                                Medika1App.state.users = parsed.map(u => {
-                                    const cleaned = { ...u };
-                                    delete cleaned.pin;
-                                    delete cleaned.pinHash;
-                                    return cleaned;
-                                }).filter(u => String(u.username || '').toLowerCase() !== 'demo');
-                            } else {
-                                Medika1App.state.users = [];
-                            }
-                        } else {
-                            Medika1App.state.users = [];
-                        }
+                        (STORAGE_KEYS.LEGACY_KEYS || []).forEach(k => {
+                            try { localStorage.removeItem(k); } catch (e) {}
+                            try { sessionStorage.removeItem(k); } catch (e) {}
+                        });
+                        Medika1App.state.users = [];
 
-                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION) || localStorage.getItem(STORAGE_KEYS.SESSION_PERSIST);
+                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION);
                         if (rawSess) {
                             const sess = JSON.parse(rawSess);
                             const now = Date.now();
                             const loginAt = Number(sess && sess.loginAt) || 0;
                             const lastActivity = Number(sess && sess.lastActivity) || 0;
                             const isExpired = !loginAt || !lastActivity || (now - loginAt > SESSION_MAX_AGE_MS) || (now - lastActivity > SESSION_IDLE_TIMEOUT_MS);
-                            const hasRemoteDb = Medika1App.Database.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL) || Boolean((() => {
-                                try {
-                                    const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.Database) || '{}');
-                                    return cfg && cfg.url;
-                                } catch (e) { return ''; }
-                            })());
+                            const hasRemoteDb = Medika1App.Database.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL);
                             const isDemoSession = Boolean(sess && sess.isDemo);
                             const missingRemoteToken = !isDemoSession && hasRemoteDb && !String((sess && sess.token) || '').trim();
 
@@ -2202,8 +2072,7 @@
                                 Medika1App.storage.persistSession();
                             } else {
                                 try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
-                                try { localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST); } catch (e) {}
-                            }
+                                                            }
                         }
                     } catch (err) {
                         console.error('Gagal memuat akun tim medis:', err);
@@ -2213,18 +2082,7 @@
                 },
 
                 persistUsers() {
-                    try {
-                        const sanitized = (Medika1App.state.users || []).map(u => ({
-                            id: u.id,
-                            username: u.username,
-                            name: u.name,
-                            shift: u.shift,
-                            role: u.role
-                        }));
-                        sessionStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(sanitized));
-                    } catch (err) {
-                        console.error('Gagal menyimpan daftar user tim medis:', err);
-                    }
+                    // Pure in-memory mode: daftar akun tim medis tidak disimpan ke storage browser.
                 },
 
                 updateLoginVisibility() {
@@ -2444,37 +2302,22 @@
                 },
 
                 getLoginGuard(uname) {
-                    try {
-                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
-                        const map = raw ? JSON.parse(raw) : {};
-                        return map[uname] || { fails: 0, lockedUntil: 0 };
-                    } catch (e) {
-                        return { fails: 0, lockedUntil: 0 };
-                    }
+                    if (!this._memLoginGuard) this._memLoginGuard = {};
+                    return this._memLoginGuard[uname] || { fails: 0, lockedUntil: 0 };
                 },
 
                 recordLoginFailure(uname) {
-                    try {
-                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
-                        const map = raw ? JSON.parse(raw) : {};
-                        const entry = map[uname] || { fails: 0, lockedUntil: 0 };
-                        entry.fails = (Number(entry.fails) || 0) + 1;
-                        if (entry.fails >= MAX_CLIENT_LOGIN_FAILS) {
-                            entry.lockedUntil = Date.now() + CLIENT_LOCKOUT_MS;
-                        }
-                        map[uname] = entry;
-                        localStorage.setItem(STORAGE_KEYS.LOGIN_GUARD, JSON.stringify(map));
-                    } catch (e) {}
+                    if (!this._memLoginGuard) this._memLoginGuard = {};
+                    const entry = this._memLoginGuard[uname] || { fails: 0, lockedUntil: 0 };
+                    entry.fails = (Number(entry.fails) || 0) + 1;
+                    if (entry.fails >= 5) {
+                        entry.lockedUntil = Date.now() + 5 * 60 * 1000;
+                    }
+                    this._memLoginGuard[uname] = entry;
                 },
 
                 clearLoginGuard(uname) {
-                    try {
-                        const raw = localStorage.getItem(STORAGE_KEYS.LOGIN_GUARD);
-                        if (!raw) return;
-                        const map = JSON.parse(raw);
-                        delete map[uname];
-                        localStorage.setItem(STORAGE_KEYS.LOGIN_GUARD, JSON.stringify(map));
-                    } catch (e) {}
+                    if (this._memLoginGuard) delete this._memLoginGuard[uname];
                 },
 
                 startIdleMonitor() {
@@ -2724,11 +2567,13 @@
                     Medika1App.state.records = [];
                     Medika1App.state.users = [];
                     try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
-                    try { sessionStorage.removeItem(STORAGE_KEYS.RECORDS); } catch (e) {}
-                    try { sessionStorage.removeItem(STORAGE_KEYS.USERS); } catch (e) {}
-                    try { localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST); } catch (e) {}
-                    try { localStorage.removeItem(STORAGE_KEYS.RECORDS); } catch (e) {}
-                    try { localStorage.removeItem(STORAGE_KEYS.USERS); } catch (e) {}
+                    (STORAGE_KEYS.LEGACY_KEYS || []).forEach(k => {
+                        try { localStorage.removeItem(k); } catch (e) {}
+                        try { sessionStorage.removeItem(k); } catch (e) {}
+                    });
+                    Medika1App.state.lastSyncAt = 0;
+                    Medika1App.state.auditLogs = [];
+                    Medika1App.ui.updateLastSyncDisplay();
                     const pwEl = document.getElementById('loginPassword');
                     if (pwEl) {
                         pwEl.value = '';
@@ -3110,60 +2955,26 @@
                 }
             },
 
-            // Modul 2: Penyimpanan Lokal (localStorage) & Sesi Petugas
+            // Modul 2: State Memori Murni (Server-First, Tanpa DB Lokal)
             storage: {
                 init() {
                     try {
                         Medika1App.auth.init();
-
-                        try { localStorage.removeItem(STORAGE_KEYS.RECORDS); } catch (e) {}
-                        const rawRecords = sessionStorage.getItem(STORAGE_KEYS.RECORDS);
-                        const hasConfiguredDb = Medika1App.Database.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL) || Boolean((() => {
-                            try {
-                                const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.Database) || '{}');
-                                return cfg && cfg.url;
-                            } catch (e) { return ''; }
-                        })());
-                        if (rawRecords === null) {
-                            Medika1App.state.records = hasConfiguredDb ? [] : [...INITIAL_SEED_DATA];
-                            if (!hasConfiguredDb) this.persistRecords();
-                        } else {
-                            const parsed = JSON.parse(rawRecords);
-                            if (Array.isArray(parsed)) {
-                                Medika1App.state.records = parsed
-                                    .map(item => this.normalizeRecord(item))
-                                    .filter(Boolean)
-                                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            } else {
-                                Medika1App.state.records = [];
-                            }
-                        }
-
+                        Medika1App.state.records = [];
                         Medika1App.Database.init();
                         Medika1App.ui.renderOfficerSession();
+                        Medika1App.ui.applyLaporanPreset('month');
                         if (Medika1App.state.session.loggedIn) {
                             Medika1App.ui.refreshAll();
+                            Medika1App.ui.setDataLoading(true, 'Memuat Data Cloud...', 'Menarik data terbaru dari Google Spreadsheet');
+                            Medika1App.Database.manualRefresh(false).finally(() => Medika1App.ui.setDataLoading(false));
                         } else {
                             Medika1App.ui.clearSensitiveDom();
-                        }
-                        if (Medika1App.state.Database.url) {
-                            Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
-                            if (Medika1App.state.session.loggedIn && !Medika1App.state.session.isDemo) {
-                                Medika1App.ui.setDataLoading(true, 'Memuat Data Klinik...', 'Menyinkronkan data terbaru dari Google Sheets');
-                                Medika1App.Database.quickPing(false).finally(() => Medika1App.ui.setDataLoading(false));
-                            } else {
-                                Medika1App.Database.quickPing(false);
-                            }
-                        } else {
-                            Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
+                            Medika1App.Database.quickPing(false);
                         }
                     } catch (err) {
-                        console.error("Gagal memuat penyimpanan lokal:", err);
-                        Medika1App.state.records = [...INITIAL_SEED_DATA];
-                        Medika1App.ui.setSyncStatus('Mode Memori', 'bg-amber-400');
-                        if (Medika1App.state.session.loggedIn) {
-                            Medika1App.ui.refreshAll();
-                        }
+                        console.error('Gagal inisialisasi WKDC v2.0:', err);
+                        Medika1App.ui.setSyncStatus('Gagal Init', 'led-red');
                     }
                 },
 
@@ -3194,6 +3005,11 @@
                     const tanggal = Medika1App.utils.isValidDDMMYYYY(rawTanggal) ? rawTanggal : Medika1App.utils.getTodayDDMMYYYY();
                     const activeOfficer = Medika1App.state.session.officerName;
 
+                    let rawFollowDate = String(item.followUpDate || '').replace(/^'+/, '').trim();
+                    if (/^\d{4}-\d{2}-\d{2}/.test(rawFollowDate)) {
+                        rawFollowDate = Medika1App.utils.isoToDDMMYYYY(rawFollowDate.slice(0, 10));
+                    }
+
                     return {
                         id: Medika1App.utils.sanitizeId(item.id, 'medika1_rec'),
                         nik,
@@ -3211,736 +3027,209 @@
                         createdBy: String(item.createdBy || item.pemeriksa || activeOfficer).trim().slice(0, 80),
                         updatedBy: String(item.updatedBy || activeOfficer).trim().slice(0, 80),
                         catatan: String(item.catatan || '').trim().slice(0, 500),
-                        status: item.status === 'VOID' ? 'VOID' : 'ACTIVE',
+                        status: String(item.status || '').toUpperCase() === 'VOID' ? 'VOID' : 'ACTIVE',
                         voidBy: String(item.voidBy || '').trim().slice(0, 80),
                         voidReason: String(item.voidReason || '').trim().slice(0, 200),
                         voidAt: Number.isFinite(Number(item.voidAt)) ? Number(item.voidAt) : 0,
+                        followUpStatus: ALLOWED_FOLLOWUP_STATUS.includes(item.followUpStatus) ? item.followUpStatus : 'Belum Dihubungi',
+                        followUpNote: String(item.followUpNote || '').trim().slice(0, 300),
+                        followUpDate: rawFollowDate,
                         createdAt: Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : Date.now(),
                         updatedAt: Number.isFinite(Number(item.updatedAt)) ? Number(item.updatedAt) : Date.now()
                     };
                 },
 
                 persistRecords() {
-                    try {
-                        sessionStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(Medika1App.state.records));
-                        if (!Medika1App.state.Database.connected) {
-                            Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        }
-                    } catch (err) {
-                        console.error("Gagal menyimpan ke sessionStorage:", err);
-                        Medika1App.ui.setSyncStatus('Kuota Penuh', 'bg-rose-500');
-                        Medika1App.ui.showToast('Penyimpanan sesi penuh atau diblokir browser.', 'warning');
-                    }
+                    // Pure in-memory mode: data medis tidak pernah ditulis ke localStorage / sessionStorage.
                 },
 
                 persistSession() {
                     try {
-                        const serialized = JSON.stringify(Medika1App.state.session);
-                        sessionStorage.setItem(STORAGE_KEYS.SESSION, serialized);
-                        if (Medika1App.state.session.rememberDevice && Medika1App.state.session.loggedIn) {
-                            localStorage.setItem(STORAGE_KEYS.SESSION_PERSIST, serialized);
-                        } else {
-                            localStorage.removeItem(STORAGE_KEYS.SESSION_PERSIST);
-                        }
+                        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(Medika1App.state.session));
                     } catch (err) {
-                        console.error("Gagal menyimpan sesi petugas:", err);
+                        console.error('Gagal menyimpan sesi tab:', err);
                     }
                 },
 
-                seedInitialData(askConfirm = true) {
-                    const executeSeed = () => {
-                        const existingIds = new Set(Medika1App.state.records.map(r => r.id));
-                        const additions = INITIAL_SEED_DATA.map((item, idx) => {
-                            const targetId = existingIds.has(item.id)
-                                ? `medika1_sample_${Date.now()}_${idx}`
-                                : item.id;
-                            return {
-                                ...item,
-                                id: targetId,
-                                pemeriksa: Medika1App.state.session.officerName,
-                                createdBy: Medika1App.state.session.officerName,
-                                updatedBy: Medika1App.state.session.officerName
-                            };
-                        });
-
-                        Medika1App.state.records = [...additions, ...Medika1App.state.records]
-                            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                        this.persistRecords();
-                        Medika1App.ui.refreshAll();
-                        Medika1App.ui.showToast('12 data sampel klinik medika1 berhasil ditambahkan!', 'success');
-                    };
-
-                    if (askConfirm) {
-                        Medika1App.ui.openConfirmModal({
-                            title: 'Muat Data Sampel Klinik',
-                            message: 'Tambahkan 12 data sampel standar klinik ke penyimpanan lokal WKDC?',
-                            confirmText: 'Tambahkan Sampel',
-                            tone: 'primary',
-                            onConfirm: executeSeed
-                        });
-                    } else {
-                        executeSeed();
+                mergeServerRecords(incoming, isDelta = false) {
+                    const normalized = (incoming || []).map(item => this.normalizeRecord(item)).filter(Boolean);
+                    if (!isDelta) {
+                        Medika1App.state.records = normalized.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        return normalized.length > 0;
                     }
-                },
-
-                clearAllRecords() {
-                    Medika1App.state.records = [];
-                    this.persistRecords();
-                    Medika1App.ui.refreshAll();
-                    Medika1App.ui.showToast('Semua data pemeriksaan lokal telah dihapus.', 'info');
-                },
-
-                async saveRecord(record, isEdit = false) {
-                    const normalized = this.normalizeRecord(record);
-                    if (!normalized) return;
-
-                    if (isEdit) {
-                        Medika1App.state.records = Medika1App.state.records.map(r =>
-                            r.id === normalized.id ? normalized : r
-                        );
-                    } else {
-                        Medika1App.state.records = [normalized, ...Medika1App.state.records];
-                    }
-
-                    Medika1App.state.records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    this.persistRecords();
-                    Medika1App.ui.refreshAll();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync && !Medika1App.state.session.isDemo) {
-                        Medika1App.ui.setDataLoading(
-                            true,
-                            isEdit ? 'Memperbarui Data...' : 'Menyimpan Data...',
-                            'Menyinkronkan hasil pemeriksaan ke Google Sheets'
-                        );
-                        try {
-                            await Medika1App.Database.syncAction('upsert', { record: normalized }, true);
-                        } finally {
-                            Medika1App.ui.setDataLoading(false);
+                    if (normalized.length === 0) return false;
+                    const map = new Map(Medika1App.state.records.map(r => [r.id, r]));
+                    let changed = false;
+                    normalized.forEach(rec => {
+                        const prev = map.get(rec.id);
+                        if (!prev || (rec.updatedAt || 0) >= (prev.updatedAt || 0)) {
+                            map.set(rec.id, rec);
+                            changed = true;
                         }
+                    });
+                    if (changed) {
+                        Medika1App.state.records = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    }
+                    return changed;
+                },
+
+                async saveRecord(record, isEdit = false, expectedUpdatedAt = 0) {
+                    const normalized = this.normalizeRecord(record);
+                    if (!normalized) return false;
+
+                    Medika1App.ui.setDataLoading(
+                        true,
+                        isEdit ? 'Memperbarui ke Google Sheets...' : 'Menyimpan ke Google Sheets...',
+                        'Menunggu konfirmasi server (mode tanpa DB lokal)'
+                    );
+                    try {
+                        const res = await Medika1App.Database.fetchPostAction(
+                            Medika1App.state.Database.url,
+                            'upsert',
+                            { record: normalized, expectedUpdatedAt: isEdit ? Number(expectedUpdatedAt || 0) : 0 }
+                        );
+                        if (res && res.unauthorized) {
+                            Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
+                            return false;
+                        }
+                        if (res && res.conflict) {
+                            Medika1App.ui.showToast(res.error || 'Konflik data: data baru saja diubah petugas lain. Memuat ulang...', 'warning');
+                            await Medika1App.Database.manualRefresh(false);
+                            return false;
+                        }
+                        if (!res || !res.ok) {
+                            throw new Error((res && res.error) || 'Gagal menyimpan ke server');
+                        }
+                        const saved = this.normalizeRecord(res.record || normalized);
+                        if (saved) {
+                            if (isEdit) {
+                                Medika1App.state.records = Medika1App.state.records.map(r => r.id === saved.id ? saved : r);
+                            } else {
+                                Medika1App.state.records = [saved, ...Medika1App.state.records.filter(r => r.id !== saved.id)];
+                            }
+                            Medika1App.state.records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        }
+                        if (res.serverTime) Medika1App.state.lastSyncAt = Number(res.serverTime);
+                        Medika1App.ui.updateLastSyncDisplay();
+                        Medika1App.ui.refreshAll();
+                        Medika1App.ui.showToast(
+                            isEdit ? `Perubahan data ${normalized.nama} tersimpan di Google Sheets!` : `Data ${normalized.nama} tersimpan di Google Sheets!`,
+                            'success'
+                        );
+                        return true;
+                    } catch (err) {
+                        console.error('Server-first save gagal:', err);
+                        Medika1App.ui.showToast('Gagal menyimpan ke Google Sheets. Periksa koneksi internet dan coba lagi.', 'warning');
+                        return false;
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
                     }
                 },
 
                 async deleteRecord(recordId, voidReason = 'Dibatalkan oleh petugas') {
                     const target = Medika1App.state.records.find(r => r.id === recordId);
-                    if (!target) return;
-                    const activeOfficer = Medika1App.state.session.officerName;
-                    const voidedRecord = {
+                    if (!target) return false;
+                    const payloadRec = {
                         ...target,
                         status: 'VOID',
-                        voidBy: activeOfficer,
-                        voidReason: String(voidReason || 'Dibatalkan oleh petugas').trim().slice(0, 200),
-                        voidAt: Date.now(),
-                        updatedBy: activeOfficer,
-                        updatedAt: Date.now()
+                        voidReason: String(voidReason || 'Dibatalkan oleh petugas').trim().slice(0, 200)
                     };
-                    Medika1App.state.records = Medika1App.state.records.map(r => r.id === recordId ? voidedRecord : r);
-                    this.persistRecords();
-                    Medika1App.ui.refreshAll();
-                    if (Medika1App.state.Database.url && Medika1App.state.Database.autoSync && !Medika1App.state.session.isDemo) {
-                        Medika1App.ui.setDataLoading(true, 'Membatalkan Data (VOID)...', 'Mencatat jejak audit pembatalan di Google Sheets');
-                        try {
-                            await Medika1App.Database.syncAction('upsert', { record: voidedRecord }, true);
-                        } finally {
-                            Medika1App.ui.setDataLoading(false);
+                    Medika1App.ui.setDataLoading(true, 'Membatalkan Data (VOID)...', 'Mencatat pembatalan di Google Sheets & Audit Log');
+                    try {
+                        const res = await Medika1App.Database.fetchPostAction(
+                            Medika1App.state.Database.url,
+                            'upsert',
+                            { record: payloadRec, expectedUpdatedAt: Number(target.updatedAt || 0) }
+                        );
+                        if (res && res.unauthorized) {
+                            Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
+                            return false;
                         }
+                        if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal membatalkan data');
+                        const saved = this.normalizeRecord(res.record || payloadRec);
+                        if (saved) {
+                            Medika1App.state.records = Medika1App.state.records.map(r => r.id === recordId ? saved : r);
+                        }
+                        if (res.serverTime) Medika1App.state.lastSyncAt = Number(res.serverTime);
+                        Medika1App.ui.updateLastSyncDisplay();
+                        Medika1App.ui.refreshAll();
+                        Medika1App.ui.showToast(`Data ${target.nama} berhasil ditandai VOID di Google Sheets.`, 'info');
+                        return true;
+                    } catch (err) {
+                        Medika1App.ui.showToast('Gagal membatalkan data di server. Coba lagi.', 'warning');
+                        return false;
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
+                    }
+                },
+
+                async restoreRecord(recordId) {
+                    if (!Medika1App.auth.isAdmin()) {
+                        Medika1App.ui.showToast('Hanya Admin yang dapat memulihkan data VOID.', 'warning');
+                        return false;
+                    }
+                    Medika1App.ui.setDataLoading(true, 'Memulihkan Data VOID...', 'Mengaktifkan kembali data di Google Sheets');
+                    try {
+                        const res = await Medika1App.Database.fetchPostAction(
+                            Medika1App.state.Database.url,
+                            'restore',
+                            { id: recordId }
+                        );
+                        if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal memulihkan data');
+                        const restored = this.normalizeRecord(res.record);
+                        if (restored) {
+                            Medika1App.state.records = Medika1App.state.records.map(r => r.id === recordId ? restored : r);
+                        }
+                        if (res.serverTime) Medika1App.state.lastSyncAt = Number(res.serverTime);
+                        Medika1App.ui.updateLastSyncDisplay();
+                        Medika1App.ui.refreshAll();
+                        Medika1App.ui.showToast('Data VOID berhasil dipulihkan!', 'success');
+                        return true;
+                    } catch (err) {
+                        Medika1App.ui.showToast('Gagal memulihkan data: ' + (err.message || 'kesalahan server'), 'warning');
+                        return false;
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
+                    }
+                },
+
+                async updateFollowUp(recordId, followUpStatus, followUpDate, followUpNote) {
+                    Medika1App.ui.setDataLoading(true, 'Menyimpan Tindak Lanjut...', 'Memperbarui progres di Google Sheets');
+                    try {
+                        const res = await Medika1App.Database.fetchPostAction(
+                            Medika1App.state.Database.url,
+                            'updateFollowUp',
+                            { id: recordId, followUpStatus, followUpDate, followUpNote }
+                        );
+                        if (res && res.unauthorized) {
+                            Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
+                            return false;
+                        }
+                        if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal menyimpan tindak lanjut');
+                        const updated = this.normalizeRecord(res.record);
+                        if (updated) {
+                            Medika1App.state.records = Medika1App.state.records.map(r => r.id === recordId ? updated : r);
+                        }
+                        if (res.serverTime) Medika1App.state.lastSyncAt = Number(res.serverTime);
+                        Medika1App.ui.updateLastSyncDisplay();
+                        Medika1App.ui.refreshAll();
+                        Medika1App.ui.showToast(`Status tindak lanjut diperbarui: ${followUpStatus}`, 'success');
+                        return true;
+                    } catch (err) {
+                        Medika1App.ui.showToast('Gagal menyimpan tindak lanjut ke server.', 'warning');
+                        return false;
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
                     }
                 }
             },
 
-            // Modul 2B: Sinkronisasi Google Spreadsheet (Google Apps Script Web App)
+            // Modul 2B: Koneksi Google Spreadsheet v2.0 (Pure Cloud + Delta Sync)
             Database: {
-                APPS_SCRIPT_TEMPLATE: String.raw`const SHEET_NAME = 'Medika1_Data';
-const USERS_SHEET_NAME = 'Medika1_Users';
-const RECAP_SHEET_NAME = 'Medika1_Rekap_Tim_Medis';
-const PIN_SALT = 'WKDC_SALT_v1:';
-const SESSION_TTL_SEC = 21600; // 6 jam (maksimal batas CacheService Google Apps Script)
-const MAX_LOGIN_ATTEMPTS = 5;
-const LOCKOUT_TTL_SEC = 600; // 10 menit
-const HEADERS = [
-  'id','nik','nama','divisi','usia','gender',
-  'sistolik','diastolik','gula','jenisGula','kolesterol',
-  'tanggal','pemeriksa','createdBy','updatedBy','catatan','status','voidBy','voidReason','voidAt','createdAt','updatedAt'
-];
-const USER_HEADERS = ['id','username','pin','name','shift','role','updatedAt'];
-const RECAP_HEADERS = ['Nama Petugas','Peran & Shift','Total Diperiksa','Normal','Waspada','Risiko Tinggi','Pemeriksaan Terakhir','Diperbarui Pada'];
-
-function sha256Hex_(str) {
-  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8);
-  return bytes.map(b => ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join('');
-}
-
-function hashPin_(pin) {
-  const raw = String(pin || '').replace(/^'+/, '').trim();
-  if (raw.indexOf('s2$') === 0 || raw.indexOf('sha256:') === 0) return raw;
-  const salt = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
-  const iter = 1000;
-  let digest = 'WKDC_V2:' + salt + ':' + raw;
-  for (let i = 0; i < iter; i++) {
-    digest = sha256Hex_(digest);
-  }
-  return 's2$' + iter + '$' + salt + '$' + digest;
-}
-
-function verifyPinHash_(rawPin, storedPin) {
-  const raw = String(rawPin || '').trim();
-  const stored = String(storedPin || '').replace(/^'+/, '').trim();
-  if (!stored) return false;
-  if (stored.indexOf('s2$') === 0) {
-    const parts = stored.split('$');
-    if (parts.length !== 4) return false;
-    const iter = Math.min(2000, Math.max(1, Number(parts[1]) || 200));
-    let digest = 'WKDC_V2:' + parts[2] + ':' + raw;
-    for (let i = 0; i < iter; i++) {
-      digest = sha256Hex_(digest);
-    }
-    return digest === parts[3];
-  }
-  if (stored.indexOf('sha256:') === 0) {
-    return ('sha256:' + sha256Hex_(PIN_SALT + raw)) === stored;
-  }
-  return stored === raw;
-}
-
-function createSessionToken_(user) {
-  const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().slice(0, 8);
-  CacheService.getScriptCache().put('sess_' + token, JSON.stringify(user), SESSION_TTL_SEC);
-  return token;
-}
-
-function requireAuth_(token, requireAdmin) {
-  const cleanToken = String(token || '').trim();
-  if (!cleanToken) return { ok: false, unauthorized: true, error: 'Token sesi diperlukan. Silakan login.' };
-  const raw = CacheService.getScriptCache().get('sess_' + cleanToken);
-  if (!raw) return { ok: false, unauthorized: true, error: 'Sesi telah berakhir. Silakan login ulang.' };
-  const session = JSON.parse(raw);
-  if (requireAdmin && String(session.role || '').toLowerCase() !== 'admin') {
-    return { ok: false, forbidden: true, error: 'Akses ditolak: hanya Admin yang diizinkan.' };
-  }
-  return { ok: true, session };
-}
-
-function getOrCreateSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-  } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-  }
-  return sheet;
-}
-
-function normalizeAllUserPins_(sheet) {
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  const range = sheet.getRange(2, 3, lastRow - 1, 1);
-  const vals = range.getValues();
-  let changed = false;
-  for (let i = 0; i < vals.length; i++) {
-    const raw = String(vals[i][0] || '').replace(/^'+/, '').trim();
-    if (raw && raw.indexOf('s2$') !== 0 && raw.indexOf('sha256:') !== 0) {
-      vals[i][0] = hashPin_(raw);
-      changed = true;
-    }
-  }
-  if (changed) {
-    range.setValues(vals);
-    SpreadsheetApp.flush();
-  }
-}
-
-function getOrCreateUsersSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(USERS_SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(USERS_SHEET_NAME);
-    sheet.appendRow(USER_HEADERS);
-    sheet.getRange(1, 1, 1, USER_HEADERS.length).setFontWeight('bold');
-    // Atur Script Property 'INITIAL_ADMIN_PASSWORD' di Project Settings -> Script Properties
-    // sebelum inisialisasi pertama agar tidak ada password hardcoded di kode sumber.
-    const initAdminPass = PropertiesService.getScriptProperties().getProperty('INITIAL_ADMIN_PASSWORD');
-    if (initAdminPass && initAdminPass.length >= 8) {
-      sheet.appendRow(['usr_admin', 'admin', hashPin_(initAdminPass), 'Administrator Klinik', 'Dokter Penanggung Jawab', 'Admin', Date.now()]);
-    }
-
-  } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(USER_HEADERS);
-  }
-  normalizeAllUserPins_(sheet);
-  return sheet;
-}
-
-function jsonOut_(obj, callback) {
-  const json = JSON.stringify(obj);
-  if (callback && /^[a-zA-Z0-9_$.]+$/.test(callback)) {
-    return ContentService.createTextOutput(callback + '(' + json + ');')
-      .setMimeType(ContentService.MimeType.JAVASCRIPT);
-  }
-  return ContentService.createTextOutput(json)
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function sanitizeSheetCell_(val) {
-  if (typeof val === 'number') return val;
-  const s = String(val ?? '').trim();
-  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
-}
-
-function validateRecord_(rec) {
-  const sys = Number(rec && rec.sistolik);
-  const dia = Number(rec && rec.diastolik);
-  const gula = Number(rec && rec.gula);
-  const chol = Number(rec && rec.kolesterol);
-  if (!rec || !rec.id || !rec.nik || !rec.nama) return false;
-  if (!Number.isFinite(sys) || sys < 60 || sys > 260) return false;
-  if (!Number.isFinite(dia) || dia < 40 || dia > 160) return false;
-  if (!Number.isFinite(gula) || gula < 40 || gula > 600) return false;
-  if (!Number.isFinite(chol) || chol < 80 || chol > 500) return false;
-  return true;
-}
-
-function upsertRecord_(sheet, rec) {
-  if (!validateRecord_(rec)) throw new Error('Data medis tidak valid');
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const rowData = HEADERS.map(h => {
-      const val = rec[h] ?? '';
-      if (h === 'tanggal' || h === 'nik') return "'" + String(val).replace(/^'+/, '');
-      if (h === 'usia' || h === 'sistolik' || h === 'diastolik' || h === 'gula' || h === 'kolesterol' || h === 'voidAt' || h === 'createdAt' || h === 'updatedAt') return Number(val) || 0;
-      return sanitizeSheetCell_(val);
-    });
-    const values = sheet.getDataRange().getValues();
-    const idx = values.findIndex((r, i) => i > 0 && String(r[0]) === String(rec.id));
-    if (idx > 0) sheet.getRange(idx + 1, 1, 1, HEADERS.length).setValues([rowData]);
-    else sheet.appendRow(rowData);
-    SpreadsheetApp.flush();
-  } finally {
-    lock.releaseLock();
-  }
-  if (sheet.getName() === SHEET_NAME) rebuildTeamRecapSheet_();
-}
-
-function deleteRecord_(sheet, id) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const values = sheet.getDataRange().getValues();
-    const idx = values.findIndex((r, i) => i > 0 && String(r[0]) === String(id));
-    if (idx > 0) sheet.deleteRow(idx + 1);
-    SpreadsheetApp.flush();
-  } finally {
-    lock.releaseLock();
-  }
-  rebuildTeamRecapSheet_();
-}
-
-function upsertUser_(sheet, usr) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const hashed = usr.pin ? hashPin_(usr.pin) : (usr.pinHash || '');
-    const rowData = [
-      sanitizeSheetCell_(usr.id || ''),
-      sanitizeSheetCell_(String(usr.username || '').toLowerCase()),
-      hashed,
-      sanitizeSheetCell_(usr.name || ''),
-      sanitizeSheetCell_(usr.shift || 'Tim Medis'),
-      sanitizeSheetCell_(usr.role || 'Nakes'),
-      Date.now()
-    ];
-    const values = sheet.getDataRange().getValues();
-    const idx = values.findIndex((r, i) => i > 0 && (String(r[0]) === String(usr.id) || String(r[1]).toLowerCase() === String(usr.username || '').toLowerCase()));
-    if (idx > 0) {
-      if (!rowData[2]) rowData[2] = values[idx][2];
-      sheet.getRange(idx + 1, 1, 1, USER_HEADERS.length).setValues([rowData]);
-    } else {
-      sheet.appendRow(rowData);
-    }
-    SpreadsheetApp.flush();
-  } finally {
-    lock.releaseLock();
-  }
-  rebuildTeamRecapSheet_();
-}
-
-function getOrCreateRecapSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(RECAP_SHEET_NAME);
-  if (!sheet) {
-    sheet = ss.insertSheet(RECAP_SHEET_NAME);
-    sheet.appendRow(RECAP_HEADERS);
-    sheet.getRange(1, 1, 1, RECAP_HEADERS.length).setFontWeight('bold');
-  } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(RECAP_HEADERS);
-  }
-  return sheet;
-}
-
-function classifyRiskLevel_(rec) {
-  const sys = Number(rec.sistolik || 0), dia = Number(rec.diastolik || 0);
-  const gula = Number(rec.gula || 0), isGDP = rec.jenisGula === 'Puasa (GDP)';
-  const chol = Number(rec.kolesterol || 0);
-  const bpLvl = (sys >= 140 || dia >= 90) ? 2 : ((sys >= 120 || dia >= 80) ? 1 : 0);
-  const sugarLvl = (gula >= (isGDP ? 126 : 200)) ? 2 : ((gula >= (isGDP ? 100 : 140)) ? 1 : 0);
-  const cholLvl = (chol >= 240) ? 2 : ((chol >= 200) ? 1 : 0);
-  return Math.max(bpLvl, sugarLvl, cholLvl);
-}
-
-function rebuildTeamRecapSheet_() {
-  const dataSheet = getOrCreateSheet_();
-  const usersSheet = getOrCreateUsersSheet_();
-  const recapSheet = getOrCreateRecapSheet_();
-  const dVals = dataSheet.getDataRange().getValues();
-  const uVals = usersSheet.getDataRange().getValues();
-  const map = {};
-
-  for (let i = 1; i < uVals.length; i++) {
-    const name = String(uVals[i][3] || '').trim();
-    if (!name) continue;
-    map[name] = { name, shift: String(uVals[i][4] || 'Tim Medis'), total: 0, normal: 0, waspada: 0, tinggi: 0, lastDate: '-' };
-  }
-
-  if (dVals.length > 1) {
-    const h = dVals[0];
-    const idxP = h.indexOf('pemeriksa'), idxT = h.indexOf('tanggal'), idxS = h.indexOf('sistolik'), idxD = h.indexOf('diastolik'), idxG = h.indexOf('gula'), idxJG = h.indexOf('jenisGula'), idxK = h.indexOf('kolesterol'), idxSt = h.indexOf('status');
-    for (let i = 1; i < dVals.length; i++) {
-      const r = dVals[i];
-      if (!r[0]) continue;
-      if (idxSt >= 0 && String(r[idxSt] || '').toUpperCase() === 'VOID') continue;
-      const officer = String((idxP >= 0 ? r[idxP] : '') || '').trim();
-      if (!officer || !map[officer]) continue;
-      const lvl = classifyRiskLevel_({ sistolik: r[idxS], diastolik: r[idxD], gula: r[idxG], jenisGula: r[idxJG], kolesterol: r[idxK] });
-      map[officer].total++;
-      if (lvl === 2) map[officer].tinggi++;
-      else if (lvl === 1) map[officer].waspada++;
-      else map[officer].normal++;
-      if (idxT >= 0 && r[idxT]) map[officer].lastDate = String(r[idxT]);
-    }
-  }
-
-  const nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'dd-MM-yyyy HH:mm');
-  const rows = Object.values(map).map(m => [m.name, m.shift, m.total, m.normal, m.waspada, m.tinggi, "'" + m.lastDate, "'" + nowStr]);
-  recapSheet.clearContents();
-  recapSheet.appendRow(RECAP_HEADERS);
-  recapSheet.getRange(1, 1, 1, RECAP_HEADERS.length).setFontWeight('bold');
-  if (rows.length > 0) recapSheet.getRange(2, 1, rows.length, RECAP_HEADERS.length).setValues(rows);
-  SpreadsheetApp.flush();
-}
-
-function deleteUserRow_(sheet, id, username) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const values = sheet.getDataRange().getValues();
-    const targetId = String(id || '').trim();
-    const targetUser = String(username || '').trim().toLowerCase();
-    for (let i = values.length - 1; i >= 1; i--) {
-      const rowId = String(values[i][0] || '').trim();
-      const rowUser = String(values[i][1] || '').trim().toLowerCase();
-      if ((targetId && rowId === targetId) || (targetUser && rowUser === targetUser)) {
-        sheet.deleteRow(i + 1);
-      }
-    }
-    SpreadsheetApp.flush();
-  } finally {
-    lock.releaseLock();
-  }
-  rebuildTeamRecapSheet_();
-}
-
-function verifyLogin_(username, pin, clientId) {
-  const cache = CacheService.getScriptCache();
-  const targetUser = String(username || '').trim().toLowerCase();
-  const safeClient = String(clientId || 'default').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'default';
-  const attemptKey = 'login_fail_' + targetUser + '_' + safeClient;
-  const globalKey = 'login_fail_global_' + targetUser;
-  const failCount = Number(cache.get(attemptKey) || '0');
-  const globalFail = Number(cache.get(globalKey) || '0');
-  if (failCount >= MAX_LOGIN_ATTEMPTS || globalFail >= 15) {
-    return { ok: false, error: 'Terlalu banyak percobaan gagal. Akun dikunci sementara selama 10 menit.' };
-  }
-
-  const sheet = getOrCreateUsersSheet_();
-  const values = sheet.getDataRange().getValues();
-  const rawPin = String(pin || '').trim();
-
-  for (let i = 1; i < values.length; i++) {
-    const row = values[i];
-    if (String(row[1] || '').trim().toLowerCase() === targetUser) {
-      const storedPin = String(row[2] || '').replace(/^'+/, '').trim();
-      if (verifyPinHash_(rawPin, storedPin)) {
-        if (storedPin.indexOf('s2$1000$') !== 0) {
-          sheet.getRange(i + 1, 3).setValue(hashPin_(rawPin));
-        }
-        cache.remove(attemptKey);
-        cache.remove(globalKey);
-        const userObj = { id: String(row[0]), username: String(row[1]), name: String(row[3]), shift: String(row[4]), role: String(row[5] || 'Nakes') };
-        const token = createSessionToken_(userObj);
-        return { ok: true, token, user: userObj };
-      }
-    }
-  }
-  cache.put(attemptKey, String(failCount + 1), LOCKOUT_TTL_SEC);
-  cache.put(globalKey, String(globalFail + 1), LOCKOUT_TTL_SEC);
-  return { ok: false, error: 'Username atau Password tidak cocok di Google Spreadsheet.' };
-}
-
-function doGet(e) {
-  const params = (e && e.parameter) || {};
-  const action = params.action || 'ping';
-  if (action === 'ping') return jsonOut_({ ok: true, project: 'wkdc', secure: true });
-  return jsonOut_({ ok: false, error: 'Semua operasi data wajib menggunakan metode POST dengan token sesi di body.' });
-}
-
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents || '{}');
-  const action = payload.action;
-
-  if (action === 'login') {
-    return jsonOut_(verifyLogin_(payload.username, payload.pin, payload.clientId));
-  }
-
-  if (action === 'logout') {
-    if (payload.token) CacheService.getScriptCache().remove('sess_' + String(payload.token).trim());
-    return jsonOut_({ ok: true });
-  }
-
-  const adminOnly = (action === 'syncUsers' || action === 'upsertUser' || action === 'deleteUser' || action === 'syncAll' || action === 'delete');
-  const auth = requireAuth_(payload.token, adminOnly);
-  if (!auth.ok) return jsonOut_(auth);
-
-  if (action === 'verifyAdminAccess') {
-    const cache = CacheService.getScriptCache();
-    const attemptKey = 'admin_access_fail_' + String(auth.session.username || 'user');
-    const failCount = Number(cache.get(attemptKey) || '0');
-    if (failCount >= MAX_LOGIN_ATTEMPTS) {
-      return jsonOut_({ ok: false, error: 'Terlalu banyak percobaan gagal. Coba lagi dalam 10 menit.' });
-    }
-    const uSheet = getOrCreateUsersSheet_();
-    const uVals = uSheet.getDataRange().getValues();
-    const rawPin = String(payload.pin || '').trim();
-    for (let i = 1; i < uVals.length; i++) {
-      const r = uVals[i];
-      if (String(r[5] || '').trim().toLowerCase() === 'admin') {
-        const storedPin = String(r[2] || '').replace(/^'+/, '').trim();
-        if (verifyPinHash_(rawPin, storedPin)) {
-          cache.remove(attemptKey);
-          return jsonOut_({ ok: true });
-        }
-      }
-    }
-    cache.put(attemptKey, String(failCount + 1), LOCKOUT_TTL_SEC);
-    return jsonOut_({ ok: false, error: 'Password Admin tidak cocok.' });
-  }
-
-  if (action === 'list') {
-    const sheet = getOrCreateSheet_();
-    const values = sheet.getDataRange().getValues();
-    if (values.length <= 1) return jsonOut_({ ok: true, records: [] });
-    const headers = values[0];
-    const records = values.slice(1).filter(r => r[0]).map(row => {
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = row[i]; });
-      return obj;
-    });
-    return jsonOut_({ ok: true, records });
-  }
-
-  if (action === 'changeMyPassword') {
-    const oldPin = String(payload.oldPin || '').trim();
-    const newPin = String(payload.newPin || '').trim();
-    if (!oldPin || newPin.length < 6) {
-      return jsonOut_({ ok: false, error: 'Password baru minimal 6 karakter.' });
-    }
-    const uSheet = getOrCreateUsersSheet_();
-    const uVals = uSheet.getDataRange().getValues();
-    const targetUname = String(auth.session.username || '').trim().toLowerCase();
-    for (let i = 1; i < uVals.length; i++) {
-      if (String(uVals[i][1] || '').trim().toLowerCase() === targetUname) {
-        if (!verifyPinHash_(oldPin, uVals[i][2])) {
-          return jsonOut_({ ok: false, error: 'Password lama tidak cocok.' });
-        }
-        uSheet.getRange(i + 1, 3).setValue(hashPin_(newPin));
-        uSheet.getRange(i + 1, 7).setValue(Date.now());
-        SpreadsheetApp.flush();
-        return jsonOut_({ ok: true });
-      }
-    }
-    return jsonOut_({ ok: false, error: 'Akun tidak ditemukan.' });
-  }
-
-  if (action === 'listUsers') {
-    const uSheet = getOrCreateUsersSheet_();
-    const uVals = uSheet.getDataRange().getValues();
-    const users = uVals.slice(1).filter(r => r[0] && r[1]).map(r => ({
-      id: String(r[0]), username: String(r[1]), name: String(r[3]), shift: String(r[4]), role: String(r[5] || 'Nakes')
-    }));
-    return jsonOut_({ ok: true, users });
-  }
-
-  if (action === 'syncUsers' && Array.isArray(payload.users)) {
-    const uSheet = getOrCreateUsersSheet_();
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
-      const existing = uSheet.getDataRange().getValues();
-      const pinMap = {};
-      for (let i = 1; i < existing.length; i++) {
-        pinMap[String(existing[i][0])] = String(existing[i][2] || '');
-      }
-      uSheet.clearContents();
-      uSheet.appendRow(USER_HEADERS);
-      const rows = payload.users.map(u => [
-        u.id || '', String(u.username || '').toLowerCase(), u.pin ? hashPin_(u.pin) : (u.pinHash || pinMap[String(u.id)] || ''), u.name || '', u.shift || '', u.role || 'Nakes', Date.now()
-      ]);
-      if (rows.length > 0) uSheet.getRange(2, 1, rows.length, USER_HEADERS.length).setValues(rows);
-      SpreadsheetApp.flush();
-    } finally {
-      lock.releaseLock();
-    }
-    rebuildTeamRecapSheet_();
-    return jsonOut_({ ok: true, syncedUsers: payload.users.length });
-  }
-
-  if (action === 'syncTeamRecap') {
-    rebuildTeamRecapSheet_();
-    return jsonOut_({ ok: true, recapUpdated: true });
-  }
-
-  if (action === 'upsertUser' && payload.user) {
-    upsertUser_(getOrCreateUsersSheet_(), payload.user);
-    return jsonOut_({ ok: true, id: payload.user.id });
-  }
-
-  if (action === 'deleteUser' && (payload.id || payload.username)) {
-    deleteUserRow_(getOrCreateUsersSheet_(), payload.id, payload.username);
-    return jsonOut_({ ok: true, deleted: payload.id || payload.username });
-  }
-
-  const sheet = getOrCreateSheet_();
-  if (action === 'syncAll' && Array.isArray(payload.records)) {
-    const lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try {
-      const prevLastRow = sheet.getLastRow();
-      const rows = payload.records.filter(validateRecord_).map(r => HEADERS.map(h => {
-        const val = r[h] ?? '';
-        if (h === 'tanggal' || h === 'nik') return "'" + String(val).replace(/^'+/, '');
-        if (h === 'usia' || h === 'sistolik' || h === 'diastolik' || h === 'gula' || h === 'kolesterol' || h === 'voidAt' || h === 'createdAt' || h === 'updatedAt') return Number(val) || 0;
-        return sanitizeSheetCell_(val);
-      }));
-      const allValues = [HEADERS].concat(rows);
-      sheet.getRange(1, 1, allValues.length, HEADERS.length).setValues(allValues);
-      if (prevLastRow > allValues.length) {
-        sheet.getRange(allValues.length + 1, 1, prevLastRow - allValues.length, HEADERS.length).clearContent();
-      }
-      SpreadsheetApp.flush();
-    } finally {
-      lock.releaseLock();
-    }
-    rebuildTeamRecapSheet_();
-    return jsonOut_({ ok: true, synced: payload.records.length });
-  }
-
-  if (action === 'upsert' && payload.record) {
-    const rec = payload.record;
-    const actor = String(auth.session.name || auth.session.username || 'Petugas').trim();
-    const vals = sheet.getDataRange().getValues();
-    const existingIdx = vals.findIndex((r, i) => i > 0 && String(r[0]) === String(rec.id));
-    if (existingIdx > 0) {
-      const h = vals[0];
-      const cIdx = h.indexOf('createdBy');
-      const pIdx = h.indexOf('pemeriksa');
-      rec.createdBy = (cIdx >= 0 && vals[existingIdx][cIdx]) ? String(vals[existingIdx][cIdx]) : actor;
-      rec.pemeriksa = (pIdx >= 0 && vals[existingIdx][pIdx]) ? String(vals[existingIdx][pIdx]) : actor;
-    } else {
-      rec.createdBy = actor;
-      rec.pemeriksa = actor;
-    }
-    rec.updatedBy = actor;
-    rec.updatedAt = Date.now();
-    if (String(rec.status || '').toUpperCase() === 'VOID') {
-      rec.voidBy = actor;
-      rec.voidAt = rec.voidAt || Date.now();
-    }
-    upsertRecord_(sheet, rec);
-    return jsonOut_({ ok: true, id: rec.id });
-  }
-
-  if (action === 'delete' && payload.id) {
-    deleteRecord_(sheet, payload.id);
-    return jsonOut_({ ok: true, deleted: payload.id });
-  }
-
-  return jsonOut_({ ok: false, error: 'Unknown action' });
-}`, 
-
                 init() {
-                    try {
-                        const params = new URLSearchParams(window.location.search || '');
-                        const queryDbUrl = String(params.get('db') || '').trim();
-                        const raw = localStorage.getItem(STORAGE_KEYS.Database);
-                        if (raw) {
-                            const parsed = JSON.parse(raw);
-                            if (parsed && typeof parsed === 'object') {
-                                Medika1App.state.Database.url = String(parsed.url || '').trim();
-                                Medika1App.state.Database.autoSync = parsed.autoSync === undefined ? true : Boolean(parsed.autoSync);
-                            }
-                        }
-                        if (this.isValidAppsScriptUrl(DEFAULT_APPS_SCRIPT_URL)) {
-                            if (!Medika1App.state.Database.url) {
-                                Medika1App.state.Database.url = DEFAULT_APPS_SCRIPT_URL.trim();
-                                this.persist();
-                            }
-                        } else if (!Medika1App.state.Database.url && this.isValidAppsScriptUrl(queryDbUrl)) {
-                            Medika1App.state.Database.url = queryDbUrl;
-                            this.persist();
-                        }
-                    } catch (err) {
-                        console.error('Gagal memuat konfigurasi Google Sheets:', err);
-                    }
-                    const urlInput = document.getElementById('inputDatabaseUrl');
-                    const autoChk = document.getElementById('inputDatabaseAutoSync');
-                    const codeEl = document.getElementById('DatabaseAppsScriptCode');
-                    if (urlInput) urlInput.value = Medika1App.state.Database.url;
-                    if (autoChk) autoChk.checked = Medika1App.state.Database.autoSync;
-                    if (codeEl) codeEl.textContent = this.APPS_SCRIPT_TEMPLATE;
-                    this.updateBadge(
-                        Medika1App.state.Database.url ? 'Tersimpan (Siap Uji)' : 'Belum Terhubung',
-                        Medika1App.state.Database.url ? 'sky' : 'slate'
-                    );
-                },
-
-                persist() {
-                    try {
-                        localStorage.setItem(STORAGE_KEYS.Database, JSON.stringify({
-                            url: Medika1App.state.Database.url,
-                            autoSync: Medika1App.state.Database.autoSync
-                        }));
-                    } catch (err) {
-                        console.error('Gagal menyimpan konfigurasi Google Sheets:', err);
-                    }
-                },
-
-                copyHostingConfig() {
-                    const inputEl = document.getElementById('inputDatabaseUrl');
-                    const url = String((inputEl && inputEl.value) || Medika1App.state.Database.url || DEFAULT_APPS_SCRIPT_URL || '').trim();
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Masukkan & simpan URL Web App Apps Script terlebih dahulu.', 'warning');
-                        return;
-                    }
-                    const snippet = `const DEFAULT_APPS_SCRIPT_URL = '${url}';`;
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(snippet).then(() => {
-                            Medika1App.ui.showToast('Baris DEFAULT_APPS_SCRIPT_URL disalin! Tempel di file HTML sebelum upload ke hosting.', 'success');
-                        }).catch(() => {
-                            Medika1App.ui.showToast('Gagal menyalin otomatis. Salin URL dari kolom input secara manual.', 'warning');
-                        });
-                    } else {
-                        Medika1App.ui.showToast('Salin URL Web App dan tempel ke DEFAULT_APPS_SCRIPT_URL di file HTML.', 'info');
-                    }
+                    Medika1App.state.Database.url = DEFAULT_APPS_SCRIPT_URL;
+                    Medika1App.state.Database.autoSync = true;
+                    this.updateBadge('Menghubungkan...', 'sky');
                 },
 
                 isValidAppsScriptUrl(url) {
@@ -3966,108 +3255,13 @@ function doPost(e) {
                     badge.className = `inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border ${toneMap[tone] || toneMap.slate}`;
                 },
 
-                async quickPing(notify = false) {
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.state.Database.connected = false;
-                        this.updateBadge('Belum Terhubung', 'slate');
-                        Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        return false;
-                    }
-                    const showOverlay = Boolean(notify && Medika1App.state.session.loggedIn);
-                    if (showOverlay) {
-                        Medika1App.ui.setDataLoading(true, 'Menghubungkan Database...', 'Menguji koneksi & menyinkronkan Google Sheets');
-                    }
-                    Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
-                    try {
-                        const data = await this.fetchGetWithFallback(url, 'ping');
-                        if (!data || !data.ok) throw new Error('Ping gagal');
-                        Medika1App.state.Database.connected = true;
-                        this.updateBadge('Terhubung (Aktif)', 'emerald');
-                        Medika1App.ui.setSyncStatus('Terhubung', 'led-green');
-                        if (Medika1App.state.Database.autoSync) {
-                            await this.syncFromSheetSilent(notify);
-                        } else if (notify) {
-                            Medika1App.ui.showToast('Google Spreadsheet terhubung (Lampu Hijau Aktif).', 'success');
-                        }
-                        return true;
-                    } catch (err) {
-                        Medika1App.state.Database.connected = false;
-                        this.updateBadge('Gagal Terhubung', 'rose');
-                        Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        if (notify) Medika1App.ui.showToast('Google Spreadsheet tidak terhubung. Periksa URL Web App.', 'warning');
-                        return false;
-                    } finally {
-                        if (showOverlay) Medika1App.ui.setDataLoading(false);
-                    }
-                },
-
-                toggleAutoSync() {
-                    const chk = document.getElementById('inputDatabaseAutoSync');
-                    Medika1App.state.Database.autoSync = Boolean(chk && chk.checked);
-                    this.persist();
-                    Medika1App.ui.showToast(
-                        Medika1App.state.Database.autoSync ? 'Auto-Sync Google Sheets diaktifkan.' : 'Auto-Sync Google Sheets dimatikan.',
-                        'info'
-                    );
-                },
-
-                toggleScriptGuide() {
-                    const box = document.getElementById('DatabaseScriptGuide');
-                    const label = document.getElementById('DatabaseGuideToggleText');
-                    if (!box) return;
-                    const hidden = box.classList.toggle('hidden');
-                    if (label) label.textContent = hidden ? 'Lihat Kode Apps Script' : 'Sembunyikan Kode';
-                },
-
-                copyScript() {
-                    const text = this.APPS_SCRIPT_TEMPLATE;
-                    const fallbackCopy = () => {
-                        const ta = document.createElement('textarea');
-                        ta.value = text;
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(ta);
-                    };
-
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(text).then(() => {
-                            Medika1App.ui.showToast('Kode Google Apps Script berhasil disalin!', 'success');
-                        }).catch(() => {
-                            fallbackCopy();
-                            Medika1App.ui.showToast('Kode Google Apps Script berhasil disalin!', 'success');
-                        });
-                    } else {
-                        fallbackCopy();
-                        Medika1App.ui.showToast('Kode Google Apps Script berhasil disalin!', 'success');
-                    }
-                },
-
-                showDiagnostic(msg = '') {
-                    const box = document.getElementById('DatabaseDiagnosticBox');
-                    if (!box) return;
-                    if (!msg) {
-                        box.classList.add('hidden');
-                        box.textContent = '';
-                    } else {
-                        box.textContent = msg;
-                        box.classList.remove('hidden');
-                    }
-                },
-
                 async fetchGetWithFallback(url, action) {
                     if (action !== 'ping') {
                         return await this.fetchPostAction(url, action, {});
                     }
                     const sep = url.includes('?') ? '&' : '?';
                     const qs = new URLSearchParams({ action: 'ping', _ts: String(Date.now()) });
-                    const res = await fetch(`${url}${sep}${qs.toString()}`, {
-                        method: 'GET',
-                        redirect: 'follow'
-                    });
+                    const res = await fetch(`${url}${sep}${qs.toString()}`, { method: 'GET', redirect: 'follow' });
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     return await res.json();
                 },
@@ -4095,324 +3289,208 @@ function doPost(e) {
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const ct = String(res.headers.get('content-type') || '').toLowerCase();
                     if (ct.includes('text/html')) {
-                        throw new Error('Server mengembalikan halaman HTML (kemungkinan izin Web App Apps Script belum disetel ke Anyone).');
+                        throw new Error('Server mengembalikan halaman HTML (pastikan Web App Apps Script disetel Who has access: Anyone).');
                     }
                     return await res.json();
                 },
 
-                async pullUsersFromSheet() {
+                async quickPing(notify = false) {
                     const url = Medika1App.state.Database.url;
                     if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Hubungkan URL Web App Google Spreadsheet terlebih dahulu di menu Backup & Database.', 'warning');
-                        return;
-                    }
-                    Medika1App.ui.setDataLoading(true, 'Menarik Akun Tim Medis...', 'Mengambil daftar petugas dari Google Sheets');
-                    try {
-                        const data = await this.fetchGetWithFallback(url, 'listUsers');
-                        const list = Array.isArray(data && data.users) ? data.users : [];
-                        if (list.length > 0) {
-                            Medika1App.state.users = list.map(u => {
-                                const uname = String(u.username || '').trim().toLowerCase();
-                                const existing = Medika1App.state.users.find(eu => eu.id === u.id || eu.username === uname);
-                                return {
-                                    id: Medika1App.utils.sanitizeId(u.id, 'usr'),
-                                    username: uname,
-                                    pinHash: (existing && existing.pinHash) ? existing.pinHash : '',
-                                    name: String(u.name || '').trim(),
-                                    shift: String(u.shift || 'Perawat Klinik').trim(),
-                                    role: String(u.role || 'Nakes').trim()
-                                };
-                            }).filter(u => u.username && u.name);
-                            Medika1App.auth.persistUsers();
-                            Medika1App.ui.renderMedicalTeamPanel();
-                            Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis berhasil ditarik dari Google Spreadsheet!`, 'success');
-                        } else {
-                            Medika1App.ui.showToast('Sheet Medika1_Users masih kosong di Google Spreadsheet.', 'info');
-                        }
-                    } catch (err) {
-                        console.error('Gagal menarik akun tim medis:', err);
-                        Medika1App.ui.showToast('Gagal menarik akun tim medis dari Google Spreadsheet.', 'warning');
-                    } finally {
-                        Medika1App.ui.setDataLoading(false);
-                    }
-                },
-
-                async syncTeamRecapToSheet() {
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Hubungkan URL Web App Google Spreadsheet terlebih dahulu di menu Backup & Database.', 'warning');
-                        return;
-                    }
-                    Medika1App.ui.setDataLoading(true, 'Menyinkronkan Rekap Tim...', 'Memperbarui sheet Google Spreadsheet');
-                    try {
-                        await this.syncAction('syncUsers', { users: Medika1App.state.users }, false);
-                        const ok = await this.syncAction('syncTeamRecap', {}, true);
-                        if (ok) {
-                            Medika1App.ui.showToast('Sheet Medika1_Users & Medika1_Rekap_Tim_Medis berhasil disinkronkan!', 'success');
-                        }
-                    } catch (err) {
-                        Medika1App.ui.showToast('Gagal menyinkronkan rekap tim medis ke Google Spreadsheet.', 'warning');
-                    } finally {
-                        Medika1App.ui.setDataLoading(false);
-                    }
-                },
-
-                async pushUsersToSheet() {
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Hubungkan URL Web App Google Spreadsheet terlebih dahulu di menu Backup & Database.', 'warning');
-                        return;
-                    }
-                    Medika1App.ui.setDataLoading(true, 'Mengirim Akun Tim Medis...', 'Menyimpan daftar petugas ke Google Sheets');
-                    try {
-                        const ok = await this.syncAction('syncUsers', { users: Medika1App.state.users }, true);
-                        if (ok) {
-                            Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis berhasil dikirim ke sheet Medika1_Users!`, 'success');
-                        }
-                    } finally {
-                        Medika1App.ui.setDataLoading(false);
-                    }
-                },
-
-                diagnoseFailure(url) {
-                    if (/\/dev(\?|$)/i.test(url)) {
-                        return 'URL Anda berakhiran /dev (mode uji coba yang mewajibkan login Google). Deploy ulang sebagai Web App (Execute as: Me, Who has access: Anyone) dan salin URL yang berakhiran /exec.';
-                    }
-                    if (!/\/exec(\?|$)/i.test(url)) {
-                        return 'Pastikan URL Web App Anda berakhiran /exec (bukan URL editor spreadsheet).';
-                    }
-                    if (window.location.origin === 'null' || window.location.protocol === 'about:') {
-                        return 'Halaman pratinjau membatasi koneksi keluar ke Google Apps Script. Simpan/buka file HTML ini langsung di tab browser (Chrome/Edge) agar sinkronisasi ke Google Sheets berjalan normal.';
-                    }
-                    return 'Pastikan di Apps Script Anda memilih Deploy → Web App, Execute as: Me, dan Who has access: Anyone, lalu perbarui kode Apps Script ke versi terbaru.';
-                },
-
-                async saveAndTest() {
-                    const urlInput = document.getElementById('inputDatabaseUrl');
-                    const url = String(urlInput ? urlInput.value : '').trim();
-                    this.showDiagnostic('');
-
-                    if (!url) {
-                        Medika1App.state.Database.url = '';
-                        this.persist();
-                        this.updateBadge('Belum Terhubung', 'slate');
-                        Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        Medika1App.ui.showToast('Koneksi Google Sheets dikosongkan. Kembali ke mode lokal.', 'info');
-                        return;
-                    }
-
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        const msg = 'Gunakan URL Web App HTTPS yang valid dari script.google.com (berakhiran /exec).';
-                        this.showDiagnostic(msg);
-                        Medika1App.ui.showToast(msg, 'warning');
-                        return;
-                    }
-
-                    if (/\/dev(\?|$)/i.test(url)) {
-                        const msg = this.diagnoseFailure(url);
-                        this.updateBadge('URL /dev Tidak Didukung', 'rose');
-                        this.showDiagnostic(msg);
-                        Medika1App.ui.showToast('Gunakan URL Web App berakhiran /exec, bukan /dev.', 'warning');
-                        return;
-                    }
-
-                    Medika1App.state.Database.url = url;
-                    this.persist();
-                    this.updateBadge('Menguji koneksi...', 'sky');
-                    Medika1App.ui.setDataLoading(true, 'Menguji Koneksi...', 'Memverifikasi URL Web App Google Sheets');
-
-                    try {
-                        const data = await this.fetchGetWithFallback(url, 'ping');
-                        if (!data || !data.ok) throw new Error('Respon Apps Script tidak valid');
-                        Medika1App.state.Database.connected = true;
-                        if (!Medika1App.state.Database.autoSync) {
-                            Medika1App.state.Database.autoSync = true;
-                            const autoChk = document.getElementById('inputDatabaseAutoSync');
-                            if (autoChk) autoChk.checked = true;
-                            this.persist();
-                        }
-                        this.showDiagnostic('');
-                        this.updateBadge('Terhubung (Aktif)', 'emerald');
-                        Medika1App.ui.setSyncStatus('Terhubung', 'bg-emerald-500');
-                        Medika1App.ui.showToast('Berhasil terhubung ke Google Spreadsheet!', 'success');
-                    } catch (err) {
-                        console.error('Uji koneksi Google Sheets gagal:', err);
                         Medika1App.state.Database.connected = false;
-                        this.updateBadge('Gagal Terhubung', 'rose');
+                        this.updateBadge('URL Belum Diatur', 'rose');
                         Medika1App.ui.setSyncStatus('Tidak Terhubung', 'led-red');
-                        this.showDiagnostic(this.diagnoseFailure(url));
-                        Medika1App.ui.showToast('Tidak dapat menjangkau Apps Script URL. Lihat detail diagnostik di panel Google Sheets.', 'warning');
-                    } finally {
-                        Medika1App.ui.setDataLoading(false);
-                    }
-                },
-
-                async syncFromSheetSilent(showToastOnUpdate = false) {
-                    if (Medika1App.state.session.isDemo) return false;
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url) || Medika1App.state.Database._isPulling || !Medika1App.state.session.loggedIn) return false;
-                    const inputModal = document.getElementById('inputModal');
-                    if (inputModal && !inputModal.classList.contains('hidden')) {
                         return false;
                     }
+                    Medika1App.ui.setSyncStatus('Menguji...', 'led-amber');
+                    try {
+                        const data = await this.fetchGetWithFallback(url, 'ping');
+                        if (!data || !data.ok) throw new Error('Ping gagal');
+                        Medika1App.state.Database.connected = true;
+                        this.updateBadge(`Terhubung (v${data.version || '2.0'})`, 'emerald');
+                        Medika1App.ui.setSyncStatus('Terhubung', 'led-green');
+                        if (notify) {
+                            Medika1App.ui.showToast('Koneksi ke Google Spreadsheet aktif!', 'success');
+                        }
+                        return true;
+                    } catch (err) {
+                        Medika1App.state.Database.connected = false;
+                        this.updateBadge('Gagal Terhubung', 'rose');
+                        Medika1App.ui.setSyncStatus('Terputus', 'led-red');
+                        if (notify) Medika1App.ui.showToast('Gagal menjangkau Google Spreadsheet.', 'warning');
+                        return false;
+                    }
+                },
 
+                async manualRefresh(showToast = true) {
+                    if (!Medika1App.state.session.loggedIn) return false;
+                    Medika1App.state.lastSyncAt = 0; // Paksa full sync
+                    const btn = document.getElementById('sidebarRefreshBtn');
+                    if (btn) btn.classList.add('animate-spin');
+                    try {
+                        const ok = await this.syncFromSheetSilent(false, true);
+                        if (ok && showToast) {
+                            Medika1App.ui.showToast('Data terbaru berhasil dimuat dari Google Sheets!', 'success');
+                        }
+                        return ok;
+                    } finally {
+                        if (btn) btn.classList.remove('animate-spin');
+                    }
+                },
+
+                async syncFromSheetSilent(showToastOnUpdate = false, forceFull = false) {
+                    const url = Medika1App.state.Database.url;
+                    if (!this.isValidAppsScriptUrl(url) || Medika1App.state.Database._isPulling || !Medika1App.state.session.loggedIn) return false;
                     Medika1App.state.Database._isPulling = true;
                     try {
-                        const [dataRes, userRes] = await Promise.all([
-                            this.fetchGetWithFallback(url, 'list'),
-                            this.fetchGetWithFallback(url, 'listUsers').catch(() => null)
-                        ]);
+                        const useDelta = !forceFull && Medika1App.state.lastSyncAt > 0 && Medika1App.state.records.length > 0;
+                        const sinceTs = useDelta ? Medika1App.state.lastSyncAt : 0;
 
-                        let changed = false;
-                        if (dataRes && Array.isArray(dataRes.records)) {
-                            const normalized = dataRes.records
-                                .map(item => Medika1App.storage.normalizeRecord(item))
-                                .filter(Boolean)
-                                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            if (JSON.stringify(normalized) !== JSON.stringify(Medika1App.state.records)) {
-                                Medika1App.state.records = normalized;
-                                Medika1App.storage.persistRecords();
-                                changed = true;
-                            }
-                        }
+                        const [dataRes, userRes] = await Promise.all([
+                            this.fetchPostAction(url, 'list', { since: sinceTs }),
+                            useDelta ? Promise.resolve(null) : this.fetchPostAction(url, 'listUsers', {}).catch(() => null)
+                        ]);
 
                         if (dataRes && dataRes.unauthorized) {
                             Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
                             return false;
                         }
-                        if (userRes && Array.isArray(userRes.users) && userRes.users.length > 0) {
-                            const nextUsers = userRes.users.map(u => {
-                                const existing = Medika1App.state.users.find(eu => eu.id === u.id || eu.username === String(u.username || '').trim().toLowerCase());
-                                return {
-                                    id: Medika1App.utils.sanitizeId(u.id, 'usr'),
-                                    username: String(u.username || '').trim().toLowerCase(),
-                                    pinHash: (existing && existing.pinHash) ? existing.pinHash : '',
-                                    name: String(u.name || '').trim(),
-                                    shift: String(u.shift || 'Tim Medis').trim(),
-                                    role: String(u.role || 'Nakes').trim()
-                                };
-                            }).filter(u => u.username && u.name);
-                            if (JSON.stringify(nextUsers) !== JSON.stringify(Medika1App.state.users)) {
-                                Medika1App.state.users = nextUsers;
-                                Medika1App.auth.persistUsers();
-                                changed = true;
+
+                        let changed = false;
+                        if (dataRes && Array.isArray(dataRes.records)) {
+                            const isDeltaResp = Boolean(dataRes.delta);
+                            changed = Medika1App.storage.mergeServerRecords(dataRes.records, isDeltaResp);
+                            if (dataRes.serverTime) {
+                                Medika1App.state.lastSyncAt = Number(dataRes.serverTime);
                             }
+                        }
+
+                        if (userRes && Array.isArray(userRes.users) && userRes.users.length > 0) {
+                            Medika1App.state.users = userRes.users.map(u => ({
+                                id: Medika1App.utils.sanitizeId(u.id, 'usr'),
+                                username: String(u.username || '').trim().toLowerCase(),
+                                name: String(u.name || '').trim(),
+                                shift: String(u.shift || 'Tim Medis').trim(),
+                                role: String(u.role || 'Nakes').trim()
+                            })).filter(u => u.username && u.name);
+                            changed = true;
                         }
 
                         Medika1App.state.Database.connected = true;
                         this.updateBadge('Terhubung (Sinkron Realtime)', 'emerald');
                         Medika1App.ui.setSyncStatus('Tersinkron', 'led-green');
+                        Medika1App.ui.updateLastSyncDisplay();
 
-                        if (changed) {
+                        if (changed || !useDelta) {
                             Medika1App.ui.refreshAll();
-                            if (showToastOnUpdate) {
-                                Medika1App.ui.showToast('Perubahan data dari Google Spreadsheet berhasil dimuat!', 'success');
+                            if (showToastOnUpdate && changed) {
+                                Medika1App.ui.showToast('Pembaruan data dari perangkat lain dimuat!', 'info');
                             }
                         }
                         return true;
                     } catch (err) {
-                        console.warn('Auto-sync dari Google Spreadsheet dilewati:', err);
+                        console.warn('Delta sync dilewati:', err);
+                        this.updateBadge('Koneksi Terganggu', 'rose');
+                        Medika1App.ui.setSyncStatus('Terputus', 'led-red');
                         return false;
                     } finally {
                         Medika1App.state.Database._isPulling = false;
                     }
                 },
 
-                startLiveSyncPolling() {
-                    if (Medika1App.state.Database._pollTimer) return;
-                    Medika1App.state.Database._pollTimer = setInterval(() => {
-                        if (document.visibilityState === 'visible' && Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                            this.syncFromSheetSilent(false);
-                        }
-                    }, 30000);
-
-                    document.addEventListener('visibilitychange', () => {
-                        if (document.visibilityState === 'visible' && Medika1App.state.Database.url && Medika1App.state.Database.autoSync) {
-                            this.syncFromSheetSilent(false);
-                        }
-                    });
-                },
-
-                async pullFromSheet() {
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Simpan URL Web App Apps Script terlebih dahulu.', 'warning');
-                        return;
-                    }
-
-                    this.showDiagnostic('');
-                    this.updateBadge('Menarik data...', 'sky');
-                    Medika1App.ui.setDataLoading(true, 'Menarik Data Pemeriksaan...', 'Memuat rekap kesehatan dari Google Sheets');
+                async pullUsersFromSheet() {
+                    Medika1App.ui.setDataLoading(true, 'Menyegarkan Data Tim...', 'Mengambil daftar petugas dari Google Sheets');
                     try {
-                        const data = await this.fetchGetWithFallback(url, 'list');
-                        const list = Array.isArray(data && data.records) ? data.records : [];
-                        const normalized = list
-                            .map(item => Medika1App.storage.normalizeRecord(item))
-                            .filter(Boolean)
-                            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-                        Medika1App.state.records = normalized;
-                        Medika1App.storage.persistRecords();
-                        Medika1App.ui.refreshAll();
-                        this.updateBadge('Terhubung (Tersinkron)', 'emerald');
-                        Medika1App.ui.setSyncStatus('Data Tersinkron', 'bg-emerald-500');
-                        Medika1App.ui.showToast(`${normalized.length} data berhasil ditarik dari Google Spreadsheet!`, 'success');
+                        const res = await this.fetchPostAction(Medika1App.state.Database.url, 'listUsers', {});
+                        if (res && res.unauthorized) {
+                            Medika1App.auth.logout('Sesi berakhir.');
+                            return;
+                        }
+                        const list = Array.isArray(res && res.users) ? res.users : [];
+                        Medika1App.state.users = list.map(u => ({
+                            id: Medika1App.utils.sanitizeId(u.id, 'usr'),
+                            username: String(u.username || '').trim().toLowerCase(),
+                            name: String(u.name || '').trim(),
+                            shift: String(u.shift || 'Tim Medis').trim(),
+                            role: String(u.role || 'Nakes').trim()
+                        })).filter(u => u.username && u.name);
+                        Medika1App.ui.renderMedicalTeamPanel();
+                        Medika1App.ui.showToast(`${Medika1App.state.users.length} akun tim medis disegarkan dari Google Sheets.`, 'success');
                     } catch (err) {
-                        console.error('Pull Google Sheets gagal:', err);
-                        this.updateBadge('Gagal Tarik Data', 'rose');
-                        this.showDiagnostic(this.diagnoseFailure(url));
-                        Medika1App.ui.showToast('Gagal menarik data dari Google Spreadsheet. Data lokal tetap aman.', 'warning');
+                        Medika1App.ui.showToast('Gagal mengambil daftar akun tim medis.', 'warning');
                     } finally {
                         Medika1App.ui.setDataLoading(false);
                     }
                 },
 
-                async pushAllToSheet() {
-                    const url = Medika1App.state.Database.url;
-                    if (!this.isValidAppsScriptUrl(url)) {
-                        Medika1App.ui.showToast('Simpan URL Web App Apps Script terlebih dahulu.', 'warning');
-                        return;
-                    }
-
-                    this.showDiagnostic('');
-                    this.updateBadge('Mengirim data...', 'sky');
-                    Medika1App.ui.setDataLoading(true, 'Mengirim Semua Data...', 'Menyimpan rekap pemeriksaan ke Google Sheets');
-                    const ok = await this.syncAction('syncAll', { records: Medika1App.state.records }, true);
-                    Medika1App.ui.setDataLoading(false);
-                    if (ok) {
-                        Medika1App.ui.showToast(`${Medika1App.state.records.length} data berhasil dikirim ke Google Spreadsheet!`, 'success');
+                async syncTeamRecapToSheet() {
+                    Medika1App.ui.setDataLoading(true, 'Memperbarui Rekap Tim...', 'Menghitung ulang sheet Medika1_Rekap_Tim_Medis');
+                    try {
+                        const ok = await this.syncAction('syncTeamRecap', {}, true);
+                        if (ok) Medika1App.ui.showToast('Rekap tim medis di Google Sheets diperbarui!', 'success');
+                    } finally {
+                        Medika1App.ui.setDataLoading(false);
                     }
                 },
 
+                async loadAuditLogs() {
+                    const tbody = document.getElementById('auditLogTableBody');
+                    if (tbody) {
+                        tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-[#6B624C]">Memuat log aktivitas dari Google Sheets...</td></tr>';
+                    }
+                    try {
+                        const res = await this.fetchPostAction(Medika1App.state.Database.url, 'listAudit', { limit: 100 });
+                        if (res && res.unauthorized) {
+                            Medika1App.auth.logout('Sesi berakhir.');
+                            return;
+                        }
+                        if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal memuat audit log');
+                        Medika1App.state.auditLogs = Array.isArray(res.logs) ? res.logs : [];
+                        Medika1App.ui.renderAuditPanel();
+                    } catch (err) {
+                        if (tbody) {
+                            tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-rose-700">Gagal memuat Audit Log. Pastikan Code.gs v2.0 sudah di-deploy di Apps Script.</td></tr>';
+                        }
+                    }
+                },
+
+                startLiveSyncPolling() {
+                    if (Medika1App.state.Database._pollTimer) return;
+                    Medika1App.state.Database._pollTimer = setInterval(() => {
+                        if (document.visibilityState === 'visible' && Medika1App.state.session.loggedIn) {
+                            this.syncFromSheetSilent(true, false);
+                        }
+                    }, SYNC_POLL_INTERVAL_MS);
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible' && Medika1App.state.session.loggedIn) {
+                            this.syncFromSheetSilent(false, false);
+                        }
+                    });
+                },
+
                 async syncAction(action, payload, showErrorToast = false) {
-                    if (Medika1App.state.session.isDemo) return false;
                     const url = Medika1App.state.Database.url;
                     if (!this.isValidAppsScriptUrl(url)) return false;
-
-                    const bodyStr = JSON.stringify({ action, token: Medika1App.state.session.token || '', ...payload });
                     try {
-                        const res = await fetch(url, {
-                            method: 'POST',
-                            redirect: 'follow',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: bodyStr
-                        });
-                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                        const data = await res.json();
+                        const data = await this.fetchPostAction(url, action, payload);
                         if (data && data.unauthorized) {
                             Medika1App.auth.logout('Sesi Anda telah berakhir. Silakan login kembali.');
                             return false;
                         }
                         if (!data || !data.ok) throw new Error((data && data.error) || 'Gagal memproses di Apps Script');
+                        if (data.serverTime) {
+                            Medika1App.state.lastSyncAt = Number(data.serverTime);
+                            Medika1App.ui.updateLastSyncDisplay();
+                        }
                         this.updateBadge('Terhubung (Tersinkron)', 'emerald');
-                        Medika1App.ui.setSyncStatus('Data Tersinkron', 'bg-emerald-500');
+                        Medika1App.ui.setSyncStatus('Tersinkron', 'led-green');
                         return true;
                     } catch (err) {
                         console.error('Sync Google Sheets gagal:', err);
                         this.updateBadge('Gagal Sync', 'rose');
-                        this.showDiagnostic(this.diagnoseFailure(url));
                         if (showErrorToast) {
-                            Medika1App.ui.showToast('Gagal sinkron ke Google Spreadsheet. Data tetap aman di penyimpanan lokal.', 'warning');
+                            Medika1App.ui.showToast(err.message || 'Gagal sinkron ke Google Spreadsheet.', 'warning');
                         }
                         return false;
                     }
@@ -4448,123 +3526,102 @@ function doPost(e) {
                 importJSON(event) {
                     const file = event.target.files && event.target.files[0];
                     if (!file) return;
-
                     const MAX_BYTES = 2 * 1024 * 1024;
-                    const MAX_RECORDS = 500;
-
                     if (file.size > MAX_BYTES) {
-                        Medika1App.ui.showToast("Ukuran file JSON melebihi batas maksimal 2 MB.", "warning");
-                        event.target.value = "";
+                        Medika1App.ui.showToast('Ukuran file JSON melebihi batas maksimal 2 MB.', 'warning');
+                        event.target.value = '';
                         return;
                     }
 
-                    Medika1App.ui.setDataLoading(true, 'Mengimpor Data JSON...', 'Memproses dan menyimpan rekaman pemeriksaan');
+                    Medika1App.ui.setDataLoading(true, 'Mengunggah ke Google Sheets...', 'Mengimpor batch JSON langsung ke cloud');
                     const reader = new FileReader();
-                    reader.onload = (e) => {
+                    reader.onload = async (e) => {
                         try {
                             const parsed = JSON.parse(e.target.result);
                             const importedList = Array.isArray(parsed) ? parsed : (parsed && parsed.records);
-
                             if (!Array.isArray(importedList) || importedList.length === 0) {
-                                Medika1App.ui.showToast("Format file JSON tidak valid atau kosong.", "warning");
+                                Medika1App.ui.showToast('Format file JSON tidak valid atau kosong.', 'warning');
                                 return;
                             }
-
-                            const sliceList = importedList.slice(0, MAX_RECORDS);
-                            const activeOfficer = Medika1App.state.session.officerName;
-                            let count = 0;
-
-                            for (const item of sliceList) {
-                                if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
-                                const safeItem = { ...item };
-                                delete safeItem.__proto__;
-                                delete safeItem.constructor;
-                                delete safeItem.prototype;
-                                const freshId = `medika1_imp_${Date.now()}_${count}_${Math.random().toString(36).slice(2, 6)}`;
-                                const clean = Medika1App.storage.normalizeRecord({
-                                    ...safeItem,
-                                    id: freshId,
-                                    createdBy: safeItem.createdBy ? safeItem.createdBy : activeOfficer,
-                                    updatedBy: activeOfficer,
-                                    pemeriksa: activeOfficer,
-                                    createdAt: Date.now() + count,
-                                    updatedAt: Date.now() + count
-                                });
-
-                                if (clean) {
-                                    Medika1App.state.records.push(clean);
-                                    count++;
-                                }
-                            }
-
-                            if (count === 0) {
-                                Medika1App.ui.showToast("Tidak ada rekaman valid yang memenuhi syarat pada file JSON.", "warning");
+                            const cleaned = importedList.slice(0, 500)
+                                .map(item => Medika1App.storage.normalizeRecord(item))
+                                .filter(Boolean);
+                            if (cleaned.length === 0) {
+                                Medika1App.ui.showToast('Tidak ada data valid dalam file JSON.', 'warning');
                                 return;
                             }
-
-                            Medika1App.state.records.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            Medika1App.storage.persistRecords();
-                            Medika1App.ui.refreshAll();
-                            Medika1App.ui.showToast(`${count} rekaman baru berhasil diimpor ke penyimpanan lokal!`, "success");
+                            const res = await Medika1App.Database.fetchPostAction(
+                                Medika1App.state.Database.url,
+                                'importBatch',
+                                { records: cleaned }
+                            );
+                            if (res && res.unauthorized) {
+                                Medika1App.auth.logout('Sesi berakhir.');
+                                return;
+                            }
+                            if (!res || !res.ok) throw new Error((res && res.error) || 'Gagal impor ke Google Sheets');
+                            await Medika1App.Database.manualRefresh(false);
+                            Medika1App.ui.showToast(`${res.imported} data berhasil diimpor langsung ke Google Sheets!`, 'success');
                         } catch (err) {
-                            console.error("Error parsing JSON backup:", err);
-                            Medika1App.ui.showToast("Gagal membaca file JSON backup.", "warning");
+                            console.error('Impor JSON cloud gagal:', err);
+                            Medika1App.ui.showToast('Gagal mengimpor JSON: ' + (err.message || 'format tidak valid'), 'warning');
                         } finally {
-                            event.target.value = "";
+                            event.target.value = '';
                             Medika1App.ui.setDataLoading(false);
                         }
                     };
                     reader.onerror = () => {
                         Medika1App.ui.setDataLoading(false);
-                        Medika1App.ui.showToast("Gagal membaca file JSON backup.", "warning");
+                        Medika1App.ui.showToast('Gagal membaca file JSON.', 'warning');
                     };
                     reader.readAsText(file);
                 },
 
-                toCSV() {
+                toLaporanCSV() {
+                    const filtered = Medika1App.ui.getLaporanFilteredRecords();
+                    if (filtered.length === 0) {
+                        Medika1App.ui.showToast('Tidak ada data pada rentang tanggal ini.', 'info');
+                        return;
+                    }
+                    this._downloadCSV(filtered, `WKDC_Laporan_Periode_${Medika1App.utils.getTodayDDMMYYYY()}.csv`);
+                },
+
+                _downloadCSV(records, filename) {
                     const headers = [
                         "NIK", "Nama Karyawan", "Divisi", "Usia", "Gender",
                         "Sistolik (mmHg)", "Diastolik (mmHg)", "Kategori Tensi",
                         "Gula Darah (mg/dL)", "Jenis Gula", "Kategori Gula",
                         "Kolesterol Total (mg/dL)", "Kategori Kolesterol",
-                        "Status Keseluruhan", "Tanggal Pemeriksaan", "Petugas", "Catatan Klinis Nakes"
+                        "Status Keseluruhan", "Status Tindak Lanjut", "Tgl Tindak Lanjut", "Catatan Tindak Lanjut",
+                        "Tanggal Pemeriksaan", "Petugas", "Catatan Klinis Nakes"
                     ];
-
-                    const rows = Medika1App.state.records.map(emp => {
+                    const rows = records.map(emp => {
                         const info = Medika1App.clinical.getOverallStatus(emp);
                         return [
-                            Medika1App.utils.sanitizeCSVCell(emp.nik),
-                            Medika1App.utils.sanitizeCSVCell(emp.nama),
-                            Medika1App.utils.sanitizeCSVCell(emp.divisi),
-                            Medika1App.utils.sanitizeCSVCell(emp.usia),
-                            Medika1App.utils.sanitizeCSVCell(emp.gender),
-                            Medika1App.utils.sanitizeCSVCell(emp.sistolik),
-                            Medika1App.utils.sanitizeCSVCell(emp.diastolik),
-                            Medika1App.utils.sanitizeCSVCell(info.bp.label),
-                            Medika1App.utils.sanitizeCSVCell(emp.gula),
-                            Medika1App.utils.sanitizeCSVCell(emp.jenisGula || 'Sewaktu (GDS)'),
-                            Medika1App.utils.sanitizeCSVCell(info.sugar.label),
-                            Medika1App.utils.sanitizeCSVCell(emp.kolesterol),
-                            Medika1App.utils.sanitizeCSVCell(info.chol.label),
-                            Medika1App.utils.sanitizeCSVCell(info.status),
-                            Medika1App.utils.sanitizeCSVCell(emp.tanggal),
-                            Medika1App.utils.sanitizeCSVCell(emp.pemeriksa),
-                            Medika1App.utils.sanitizeCSVCell(emp.catatan)
-                        ].join(",");
+                            emp.nik, emp.nama, emp.divisi, emp.usia, emp.gender,
+                            emp.sistolik, emp.diastolik, info.bp.label,
+                            emp.gula, emp.jenisGula || 'Sewaktu (GDS)', info.sugar.label,
+                            emp.kolesterol, info.chol.label,
+                            info.status, emp.followUpStatus || 'Belum Dihubungi', emp.followUpDate || '', emp.followUpNote || '',
+                            emp.tanggal, emp.pemeriksa, emp.catatan
+                        ].map(v => Medika1App.utils.sanitizeCSVCell(v)).join(",");
                     });
-
                     const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
                     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement("a");
                     link.setAttribute("href", url);
-                    link.setAttribute("download", `Medika1_Rekap_Kesehatan_${Medika1App.utils.getTodayDDMMYYYY()}.csv`);
+                    link.setAttribute("download", filename);
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
                     setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    Medika1App.ui.showToast(`File ${filename} berhasil diunduh.`, "success");
+                },
 
-                    Medika1App.ui.showToast("Laporan rekapitulasi CSV berhasil diunduh.", "success");
+                toCSV() {
+                    const active = Medika1App.state.records.filter(r => r.status !== 'VOID');
+                    this._downloadCSV(active, `WKDC_Rekap_Kesehatan_${Medika1App.utils.getTodayDDMMYYYY()}.csv`);
                 }
             },
 
@@ -4684,7 +3741,7 @@ function doPost(e) {
                     if (loginText) {
                         loginText.textContent = ledClass === 'led-green'
                             ? 'Terproteksi Google Sheets'
-                            : (ledClass === 'led-amber' ? 'Menguji Google Sheets...' : 'Cache Lokal (GSheet Terputus)');
+                            : (ledClass === 'led-amber' ? 'Menguji Google Sheets...' : 'Mode Cloud (GSheet Terputus)');
                     }
 
                     const teamLed = document.getElementById('teamGsheetLed');
@@ -4697,15 +3754,21 @@ function doPost(e) {
                     }
                 },
 
-                handleSyncIndicatorClick() {
-                    if (Medika1App.state.Database.url && Medika1App.Database.isValidAppsScriptUrl(Medika1App.state.Database.url)) {
-                        Medika1App.Database.quickPing(true);
-                    } else {
-                        this.switchTab('manajemen');
-                        const urlInput = document.getElementById('inputDatabaseUrl');
-                        if (urlInput) setTimeout(() => urlInput.focus(), 120);
-                        this.showToast('Masukkan URL Web App Google Apps Script untuk menghubungkan.', 'info');
+                updateLastSyncDisplay() {
+                    const ts = Number(Medika1App.state.lastSyncAt || 0);
+                    let label = '-';
+                    if (ts > 0) {
+                        const dt = new Date(ts);
+                        label = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
                     }
+                    const sideEl = document.getElementById('lastSyncTimeText');
+                    const panelEl = document.getElementById('panelLastSyncText');
+                    if (sideEl) sideEl.textContent = label;
+                    if (panelEl) panelEl.textContent = ts > 0 ? `${label} (${Medika1App.state.records.filter(r => r.status !== 'VOID').length} data aktif)` : '-';
+                },
+
+                handleSyncIndicatorClick() {
+                    Medika1App.Database.quickPing(true);
                 },
 
                 clearSensitiveDom() {
@@ -4821,7 +3884,7 @@ function doPost(e) {
                         message: 'Seluruh data pemeriksaan di penyimpanan lokal browser ini akan dihapus permanen. Pastikan Anda sudah membuat Backup JSON jika masih dibutuhkan.',
                         confirmText: 'Hapus Semua',
                         tone: 'danger',
-                        onConfirm: () => Medika1App.storage.clearAllRecords()
+                        onConfirm: () => Medika1App.ui.showToast('Mode Cloud aktif: penghapusan massal dinonaktifkan untuk keamanan data.', 'info')
                     });
                 },
 
@@ -4926,6 +3989,18 @@ function doPost(e) {
                     if (alertDot) alertDot.classList.toggle('hidden', tinggiCount === 0);
 
                     document.getElementById('badgeTotalNav').textContent = total;
+                    const fuPending = records.filter(emp => {
+                        const st = Medika1App.clinical.getOverallStatus(emp);
+                        return st.maxLevel > 0 && (emp.followUpStatus || 'Belum Dihubungi') !== 'Selesai';
+                    }).length;
+                    const fuBadge = document.getElementById('badgeFollowUpNav');
+                    if (fuBadge) fuBadge.textContent = fuPending;
+                    const voidCount = Medika1App.state.records.filter(r => r.status === 'VOID').length;
+                    const voidBadge = document.getElementById('badgeVoidNav');
+                    if (voidBadge) {
+                        voidBadge.textContent = voidCount;
+                        voidBadge.classList.toggle('hidden', voidCount === 0);
+                    }
                     document.getElementById('sidebarHighRiskCount').textContent = `${tinggiCount} karyawan`;
                     document.getElementById('totalCountText').textContent = total;
 
@@ -5452,13 +4527,7 @@ function doPost(e) {
                     };
 
                     this.closeInputModal();
-                    Medika1App.storage.saveRecord(recordData, Boolean(existing));
-                    this.showToast(
-                        existing
-                            ? `Perubahan data ${recordData.nama} tersimpan di penyimpanan lokal!`
-                            : `Data pemeriksaan ${recordData.nama} tersimpan di penyimpanan lokal!`,
-                        'success'
-                    );
+                    Medika1App.storage.saveRecord(recordData, Boolean(existing), existing ? existing.updatedAt : 0);
                 },
 
                 openDetailModal(id) {
@@ -5571,7 +4640,28 @@ function doPost(e) {
                             </div>
 
                             <div class="p-4 rounded-2xl bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] text-xs space-y-1.5">
-                                <p class="font-bold text-[#2B261C]">Jejak Audit Rekam Medis</p>
+                                
+                            <div class="p-4 rounded-2xl bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] text-xs space-y-2">
+                                <p class="font-bold text-[#2B261C] flex items-center justify-between">
+                                    <span>Riwayat Pemeriksaan (NIK: ${esc(emp.nik)})</span>
+                                    <span class="text-[10px] font-semibold text-[#6B624C]">Tren</span>
+                                </p>
+                                ${(() => {
+                                    const hist = Medika1App.state.records
+                                        .filter(r => r.status !== 'VOID' && String(r.nik).toLowerCase() === String(emp.nik).toLowerCase())
+                                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                                        .slice(0, 5);
+                                    if (hist.length <= 1) return '<p class="text-[11px] text-[#6B624C]">Belum ada riwayat pemeriksaan sebelumnya untuk NIK ini.</p>';
+                                    return '<div class="space-y-1.5">' + hist.map((h, i) => {
+                                        const isCur = h.id === emp.id;
+                                        return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${isCur ? 'bg-[#FCEFB4]/60 border-[#3D382B]' : 'bg-[#FFFDF2] border-[#3D382B]/20'} text-[11px]">
+                                            <span class="font-semibold text-[#2B261C]">${esc(h.tanggal)}${isCur ? ' (Ini)' : ''}</span>
+                                            <span class="text-[#4A4435]">TD ${h.sistolik}/${h.diastolik} • G ${h.gula} • K ${h.kolesterol}</span>
+                                        </div>`;
+                                    }).join('') + '</div>';
+                                })()}
+                            </div>
+<p class="font-bold text-[#2B261C]">Jejak Audit Rekam Medis</p>
                                 <p class="text-[#6B624C]">Dibuat oleh: <strong class="text-[#2B261C]">${esc(emp.createdBy || emp.pemeriksa)}</strong></p>
                                 <p class="text-[#6B624C]">Diperbarui oleh: <strong class="text-[#2B261C]">${esc(emp.updatedBy || emp.pemeriksa)}</strong></p>
                                 <p class="text-[#6B624C]">Tanggal Periksa: <strong class="text-[#2B261C]">${esc(emp.tanggal)}</strong></p>
@@ -5742,15 +4832,21 @@ function doPost(e) {
 
                     const viewDashboard = document.getElementById('view-dashboard');
                     const sectionTable = document.getElementById('section-table');
+                    const viewFollowUp = document.getElementById('view-followup');
+                    const viewLaporan = document.getElementById('view-laporan');
                     const viewPanduan = document.getElementById('view-panduan');
                     const viewTimMedis = document.getElementById('view-timmedis');
+                    const viewAudit = document.getElementById('view-audit');
                     const viewManajemen = document.getElementById('view-manajemen');
 
                     viewDashboard.classList.add('hidden');
                     sectionTable.classList.add('hidden');
                     sectionTable.classList.remove('flex');
+                    if (viewFollowUp) viewFollowUp.classList.add('hidden');
+                    if (viewLaporan) viewLaporan.classList.add('hidden');
                     viewPanduan.classList.add('hidden');
                     if (viewTimMedis) viewTimMedis.classList.add('hidden');
+                    if (viewAudit) viewAudit.classList.add('hidden');
                     viewManajemen.classList.add('hidden');
 
                     const appShell = document.getElementById('appShell');
@@ -5779,13 +4875,24 @@ function doPost(e) {
                         sectionTable.classList.remove('hidden');
                         sectionTable.classList.add('flex');
                         window.scrollTo(0, 0);
+                    } else if (tabName === 'followup') {
+                        if (viewFollowUp) viewFollowUp.classList.remove('hidden');
+                        this.renderFollowUpPanel();
+                    } else if (tabName === 'laporan') {
+                        if (viewLaporan) viewLaporan.classList.remove('hidden');
+                        this.renderLaporanPanel();
                     } else if (tabName === 'panduan') {
                         viewPanduan.classList.remove('hidden');
                     } else if (tabName === 'timmedis') {
                         if (viewTimMedis) viewTimMedis.classList.remove('hidden');
                         this.renderMedicalTeamPanel();
+                    } else if (tabName === 'audit') {
+                        if (viewAudit) viewAudit.classList.remove('hidden');
+                        this.renderAuditPanel();
+                        Medika1App.Database.loadAuditLogs();
                     } else if (tabName === 'manajemen') {
                         viewManajemen.classList.remove('hidden');
+                        this.updateLastSyncDisplay();
                     }
 
                     Medika1App.visual3D.initCardTilts();
@@ -5937,11 +5044,194 @@ function doPost(e) {
                     lucide.createIcons();
                 },
 
+                renderFollowUpPanel() {
+                    const container = document.getElementById('followUpListContainer');
+                    if (!container) return;
+                    const esc = Medika1App.utils.escapeHTML;
+                    const filterVal = (document.getElementById('followUpFilterSelect') || {}).value || 'ALL';
+                    const targets = Medika1App.state.records.filter(r => {
+                        if (r.status === 'VOID') return false;
+                        const info = Medika1App.clinical.getOverallStatus(r);
+                        if (info.maxLevel === 0) return false;
+                        const fu = r.followUpStatus || 'Belum Dihubungi';
+                        return filterVal === 'ALL' || fu === filterVal;
+                    }).sort((a, b) => Medika1App.clinical.getOverallStatus(b).maxLevel - Medika1App.clinical.getOverallStatus(a).maxLevel);
+
+                    if (targets.length === 0) {
+                        container.innerHTML = '<p class="col-span-full text-xs text-[#6B624C] py-8 text-center">Tidak ada karyawan pada kategori tindak lanjut ini.</p>';
+                        return;
+                    }
+
+                    container.innerHTML = targets.map(emp => {
+                        const info = Medika1App.clinical.getOverallStatus(emp);
+                        const safeId = esc(Medika1App.utils.sanitizeId(emp.id));
+                        const curStatus = emp.followUpStatus || 'Belum Dihubungi';
+                        const isoDate = emp.followUpDate ? Medika1App.utils.ddmmyyyyToISO(emp.followUpDate) : '';
+                        return `
+                        <div class="p-4 rounded-2xl bg-[#FFFDF2] border-[1.5px] border-[#3D382B] shadow-[0_3px_0_#3D382B] space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="font-display font-bold text-sm text-[#2B261C]">${esc(emp.nama)}</p>
+                                    <p class="text-[11px] text-[#6B624C]">${esc(emp.nik)} • ${esc(emp.divisi)} • Periksa ${esc(emp.tanggal)}</p>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${info.badgeClass}">${esc(info.status)}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-[#4A4435]">
+                                <span class="px-2 py-0.5 rounded-md bg-[#FFFDF7] border border-[#3D382B]/25">TD ${emp.sistolik}/${emp.diastolik}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-[#E3F6F5] border border-[#3D382B]/25">Gula ${emp.gula}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-[#FDE4DA] border border-[#3D382B]/25">Kol ${emp.kolesterol}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <select id="fuStatus_${safeId}" class="px-2.5 py-1.5 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl font-semibold">
+                                    ${ALLOWED_FOLLOWUP_STATUS.map(st => `<option value="${esc(st)}" ${curStatus === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+                                </select>
+                                <input type="date" id="fuDate_${safeId}" value="${esc(isoDate)}" class="px-2.5 py-1.5 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl" title="Tanggal tindak lanjut / cek ulang">
+                            </div>
+                            <input type="text" id="fuNote_${safeId}" value="${esc(emp.followUpNote || '')}" maxlength="300" placeholder="Catatan tindak lanjut (mis. sudah diedukasi diet / jadwal kontrol)..." class="w-full px-3 py-1.5 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl">
+                            <div class="flex items-center justify-end gap-2">
+                                <button type="button" onclick="Medika1App.ui.openDetailModal('${safeId}')" class="btn-3d px-3 py-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C] text-[11px] font-bold">Kartu 3D</button>
+                                <button type="button" onclick="Medika1App.ui.submitFollowUp('${safeId}')" class="btn-3d px-3 py-1.5 rounded-xl bg-[#F4C44E] text-[#2B261C] text-[11px] font-bold">Simpan Progres</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+                },
+
+                submitFollowUp(id) {
+                    const st = (document.getElementById(`fuStatus_${id}`) || {}).value || 'Belum Dihubungi';
+                    const dtIso = (document.getElementById(`fuDate_${id}`) || {}).value || '';
+                    const dtStr = dtIso ? Medika1App.utils.isoToDDMMYYYY(dtIso) : '';
+                    const note = (document.getElementById(`fuNote_${id}`) || {}).value || '';
+                    Medika1App.storage.updateFollowUp(id, st, dtStr, note);
+                },
+
+                applyLaporanPreset(preset) {
+                    const startEl = document.getElementById('laporanStartDate');
+                    const endEl = document.getElementById('laporanEndDate');
+                    if (!startEl || !endEl) return;
+                    const now = new Date();
+                    const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                    if (preset === 'today') {
+                        startEl.value = fmt(now);
+                        endEl.value = fmt(now);
+                    } else if (preset === '7d') {
+                        const s = new Date(now); s.setDate(s.getDate() - 6);
+                        startEl.value = fmt(s); endEl.value = fmt(now);
+                    } else if (preset === '30d') {
+                        const s = new Date(now); s.setDate(s.getDate() - 29);
+                        startEl.value = fmt(s); endEl.value = fmt(now);
+                    } else if (preset === 'month') {
+                        const s = new Date(now.getFullYear(), now.getMonth(), 1);
+                        startEl.value = fmt(s); endEl.value = fmt(now);
+                    } else {
+                        startEl.value = ''; endEl.value = '';
+                    }
+                    this.renderLaporanPanel();
+                },
+
+                getLaporanFilteredRecords() {
+                    const sVal = (document.getElementById('laporanStartDate') || {}).value || '';
+                    const eVal = (document.getElementById('laporanEndDate') || {}).value || '';
+                    return Medika1App.state.records.filter(r => {
+                        if (r.status === 'VOID') return false;
+                        const recIso = Medika1App.utils.ddmmyyyyToISO(r.tanggal);
+                        if (sVal && recIso < sVal) return false;
+                        if (eVal && recIso > eVal) return false;
+                        return true;
+                    });
+                },
+
+                renderLaporanPanel() {
+                    const kpiGrid = document.getElementById('laporanKpiGrid');
+                    const tbody = document.getElementById('laporanDivisionTbody');
+                    if (!kpiGrid || !tbody) return;
+                    const esc = Medika1App.utils.escapeHTML;
+                    const list = this.getLaporanFilteredRecords();
+                    let norm = 0, wasp = 0, high = 0;
+                    const divMap = {};
+                    ALLOWED_DIVISIONS.forEach(d => { divMap[d] = { total: 0, normal: 0, waspada: 0, tinggi: 0 }; });
+
+                    list.forEach(r => {
+                        const st = Medika1App.clinical.getOverallStatus(r);
+                        if (st.maxLevel === 0) norm++;
+                        else if (st.maxLevel === 1) wasp++;
+                        else high++;
+                        if (!divMap[r.divisi]) divMap[r.divisi] = { total: 0, normal: 0, waspada: 0, tinggi: 0 };
+                        divMap[r.divisi].total++;
+                        if (st.maxLevel === 0) divMap[r.divisi].normal++;
+                        else if (st.maxLevel === 1) divMap[r.divisi].waspada++;
+                        else divMap[r.divisi].tinggi++;
+                    });
+
+                    const total = list.length;
+                    const pct = (n) => total > 0 ? Math.round((n / total) * 100) + '%' : '0%';
+                    kpiGrid.innerHTML = `
+                        <div class="p-3.5 rounded-2xl bg-[#FFFDF2] border-[1.5px] border-[#3D382B]"><span class="text-[11px] text-[#6B624C] block">Total Diperiksa</span><strong class="font-display text-2xl text-[#2B261C]">${total}</strong></div>
+                        <div class="p-3.5 rounded-2xl bg-[#E3F6F5] border-[1.5px] border-[#3D382B]"><span class="text-[11px] text-[#4A4435] block">Normal (Fit)</span><strong class="font-display text-2xl text-emerald-700">${norm} <span class="text-xs">(${pct(norm)})</span></strong></div>
+                        <div class="p-3.5 rounded-2xl bg-[#FCEFB4] border-[1.5px] border-[#3D382B]"><span class="text-[11px] text-[#4A4435] block">Waspada</span><strong class="font-display text-2xl text-amber-800">${wasp} <span class="text-xs">(${pct(wasp)})</span></strong></div>
+                        <div class="p-3.5 rounded-2xl bg-[#FDE4DA] border-[1.5px] border-[#3D382B]"><span class="text-[11px] text-[#4A4435] block">Risiko Tinggi</span><strong class="font-display text-2xl text-rose-700">${high} <span class="text-xs">(${pct(high)})</span></strong></div>
+                    `;
+
+                    tbody.innerHTML = Object.entries(divMap).map(([div, d]) => {
+                        const fit = d.total > 0 ? Math.round((d.normal / d.total) * 100) + '%' : '0%';
+                        return `<tr class="hover:bg-[#FEF9E1]/50">
+                            <td class="py-2.5 px-4 font-bold text-[#2B261C]">${esc(div)}</td>
+                            <td class="py-2.5 px-4 text-center font-semibold">${d.total}</td>
+                            <td class="py-2.5 px-4 text-center text-emerald-700 font-semibold">${d.normal}</td>
+                            <td class="py-2.5 px-4 text-center text-amber-800 font-semibold">${d.waspada}</td>
+                            <td class="py-2.5 px-4 text-center text-rose-700 font-semibold">${d.tinggi}</td>
+                            <td class="py-2.5 px-4 text-center font-bold">${fit}</td>
+                        </tr>`;
+                    }).join('');
+                },
+
+                renderAuditPanel() {
+                    const voidBox = document.getElementById('voidRecordsContainer');
+                    const logTbody = document.getElementById('auditLogTableBody');
+                    const esc = Medika1App.utils.escapeHTML;
+                    const canRestore = Medika1App.auth.isAdmin();
+
+                    if (voidBox) {
+                        const voids = Medika1App.state.records.filter(r => r.status === 'VOID');
+                        if (voids.length === 0) {
+                            voidBox.innerHTML = '<p class="text-xs text-[#6B624C] p-3 rounded-xl bg-[#FFFDF2] border border-[#3D382B]/25">Tidak ada data berstatus VOID saat ini.</p>';
+                        } else {
+                            voidBox.innerHTML = voids.map(v => {
+                                const safeId = esc(Medika1App.utils.sanitizeId(v.id));
+                                return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#FDE4DA]/60 border border-[#3D382B] text-xs">
+                                    <div>
+                                        <p class="font-bold text-[#2B261C]">${esc(v.nama)} (${esc(v.nik)}) — ${esc(v.tanggal)}</p>
+                                        <p class="text-[11px] text-[#4A4435]">Dibatalkan oleh <strong>${esc(v.voidBy || '-')}</strong> • Alasan: ${esc(v.voidReason || '-')}</p>
+                                    </div>
+                                    ${canRestore
+                                        ? `<button type="button" onclick="Medika1App.storage.restoreRecord('${safeId}')" class="btn-3d px-3 py-1.5 rounded-lg bg-[#E3F6F5] text-[#2B261C] text-[11px] font-bold">Pulihkan</button>`
+                                        : '<span class="text-[10px] font-semibold text-[#6B624C]">Khusus Admin</span>'}
+                                </div>`;
+                            }).join('');
+                        }
+                    }
+
+                    if (logTbody && Array.isArray(Medika1App.state.auditLogs) && Medika1App.state.auditLogs.length > 0) {
+                        logTbody.innerHTML = Medika1App.state.auditLogs.map(l => {
+                            const dt = l.timestamp ? new Date(l.timestamp).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' }) : '-';
+                            return `<tr class="hover:bg-[#FEF9E1]/50">
+                                <td class="py-2 px-4 whitespace-nowrap text-[11px] text-[#6B624C]">${esc(dt)}</td>
+                                <td class="py-2 px-4"><span class="px-2 py-0.5 rounded-md bg-[#FCEFB4] border border-[#3D382B]/40 text-[10px] font-bold">${esc(l.action)}</span></td>
+                                <td class="py-2 px-4 font-semibold text-[#2B261C]">${esc(l.actor)}</td>
+                                <td class="py-2 px-4 text-[#4A4435]">${esc(l.targetName || l.targetId)}</td>
+                                <td class="py-2 px-4 text-[#4A4435]">${esc(l.detail)}</td>
+                            </tr>`;
+                        }).join('');
+                    }
+                },
+
                 refreshAll() {
                     this.updateKPIs();
                     this.renderCharts();
                     this.renderActivityFeed();
                     this.applyFilters();
+                    this.renderFollowUpPanel();
+                    this.renderLaporanPanel();
+                    this.renderAuditPanel();
                     this.renderMedicalTeamPanel();
                 }
             }
