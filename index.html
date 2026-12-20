@@ -531,6 +531,171 @@
             80% { opacity: 0.45; }
             100% { transform: translateY(-160px) translateX(28px) scale(1.15); opacity: 0; }
         }
+    
+        /* ===== Side Menu Dinamis & Alignment Presisi ===== */
+        #sidebar {
+            transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), padding 0.24s ease, transform 0.22s ease;
+        }
+        #appBgLayer {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-group-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(74, 68, 53, 0.65);
+            padding: 0 12px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            transition: opacity 0.18s ease, height 0.18s ease;
+        }
+        .nav-btn {
+            position: relative;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4A4435;
+            background: transparent;
+            border: 1.5px solid transparent;
+            text-align: left;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            width: 4px;
+            height: 0;
+            border-radius: 9999px;
+            background: #3D382B;
+            transform: translateY(-50%);
+            transition: height 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            opacity: 0;
+        }
+        .nav-btn:hover:not(.is-active) {
+            background: rgba(249, 227, 142, 0.78);
+            color: #2B261C;
+            transform: translateX(3px);
+        }
+        .nav-btn:active {
+            transform: translateY(1px) scale(0.99);
+        }
+        .nav-btn.is-active {
+            background: #FAD2C8;
+            color: #2B261C;
+            font-weight: 700;
+            border-color: #3D382B;
+            box-shadow: 0 2.5px 0 #3D382B;
+        }
+        .nav-btn.is-active::before {
+            height: 20px;
+            opacity: 1;
+        }
+        .nav-label-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .nav-icon-slot {
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-btn:hover .nav-icon-slot,
+        .nav-btn.is-active .nav-icon-slot {
+            transform: scale(1.1);
+        }
+        .nav-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+        .nav-badge {
+            min-width: 22px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            border-radius: 7px;
+            border: 1px solid #3D382B;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        /* Mode Sidebar Ringkas (Desktop Collapse) */
+        @media (min-width: 1024px) {
+            body.sidebar-collapsed #sidebar {
+                width: 82px;
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+            body.sidebar-collapsed #appBgLayer {
+                left: 82px;
+            }
+            body.sidebar-collapsed .sidebar-hide-collapsed {
+                display: none !important;
+            }
+            body.sidebar-collapsed .nav-btn {
+                justify-content: center;
+                padding: 0;
+            }
+            body.sidebar-collapsed .nav-btn:hover:not(.is-active) {
+                transform: translateY(-1px) scale(1.03);
+            }
+            body.sidebar-collapsed .nav-label-wrap {
+                flex: 0 0 auto;
+                justify-content: center;
+                gap: 0;
+            }
+            body.sidebar-collapsed .nav-badge {
+                position: absolute;
+                top: 3px;
+                right: 3px;
+                min-width: 16px;
+                height: 16px;
+                padding: 0 4px;
+                font-size: 9px;
+            }
+            body.sidebar-collapsed #sidebarBrandRow {
+                justify-content: center;
+            }
+            body.sidebar-collapsed #sidebarCollapseBtn svg {
+                transform: rotate(180deg);
+            }
+            body.sidebar-collapsed #sidebarOfficerActions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            body.sidebar-collapsed #sidebarSyncRow {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            body.sidebar-collapsed #sidebarSyncBtn {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
     </style>
 </head>
 <body class="text-[#2B261C] antialiased selection:bg-[#FCEFB4] selection:text-[#2B261C] overflow-x-clip">
@@ -636,105 +801,127 @@
         <div id="sidebarOverlay" onclick="Medika1App.ui.toggleSidebar()" class="fixed inset-0 bg-[#2B261C]/40 z-40 hidden lg:hidden backdrop-blur-xs"></div>
 
         <!-- Sidebar Kiri (Wellnessty Butter Yellow) -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 inset-y-0 left-0 z-50 w-64 shrink-0 bg-[#FCEFB4] border-r-[1.5px] border-[#3D382B] transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between p-5 h-dvh overflow-y-auto">
-            <div class="space-y-7">
-                <!-- Brand -->
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-full bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C]">
-                            <i data-lucide="activity" class="w-4.5 h-4.5"></i>
+        <aside id="sidebar" class="fixed lg:sticky top-0 inset-y-0 left-0 z-50 w-64 shrink-0 bg-[#FCEFB4] border-r-[1.5px] border-[#3D382B] transform -translate-x-full lg:translate-x-0 flex flex-col justify-between p-4 sm:p-5 h-dvh overflow-y-auto">
+            <div class="space-y-6">
+                <!-- Brand + Toggle Collapse -->
+                <div id="sidebarBrandRow" class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] flex items-center justify-center text-[#2B261C] shrink-0">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
                         </div>
-                        <div>
+                        <div class="sidebar-hide-collapsed min-w-0">
                             <span class="font-display font-extrabold text-lg text-[#2B261C] tracking-tight leading-none block">WKDC</span>
-                            <span class="text-[10px] font-semibold text-[#6B624C] block leading-none mt-0.5">Web Kesehatan DC Parung</span>
+                            <span class="text-[10px] font-semibold text-[#6B624C] block leading-none mt-0.5 truncate">Web Kesehatan DC Parung</span>
                         </div>
                     </div>
-                    <button onclick="Medika1App.ui.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#3D382B] hover:bg-[#F7E08B]">
+                    <button type="button" id="sidebarCollapseBtn" onclick="Medika1App.ui.toggleSidebarCollapse()" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#3D382B] bg-[#FFFDF7]/80 hover:bg-[#FFFDF7] border border-[#3D382B]/40 transition-all shrink-0" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan side menu">
+                        <i data-lucide="panel-left-close" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                    </button>
+                    <button type="button" onclick="Medika1App.ui.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#3D382B] hover:bg-[#F7E08B]" aria-label="Tutup menu">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <!-- Menu Navigasi -->
-                <nav class="space-y-1.5">
-                    <button onclick="Medika1App.ui.switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAD2C8] text-[#2B261C] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] transition-all">
-                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                        <span>Dashboard</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('karyawan')" id="nav-karyawan" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="users" class="w-4 h-4"></i>
-                            <span>Data Pemeriksaan</span>
-                        </span>
-                        <span id="badgeTotalNav" class="bg-[#D8F3F0] text-[#2B261C] border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('followup')" id="nav-followup" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                            <span>Tindak Lanjut</span>
-                        </span>
-                        <span id="badgeFollowUpNav" class="bg-[#FDE4DA] text-rose-800 border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('laporan')" id="nav-laporan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <i data-lucide="calendar-range" class="w-4 h-4"></i>
-                        <span>Laporan Periode</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('panduan')" id="nav-panduan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <i data-lucide="heart-pulse" class="w-4 h-4"></i>
-                        <span>Ambang Batas</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('timmedis')" id="nav-timmedis" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <i data-lucide="stethoscope" class="w-4 h-4"></i>
-                        <span>Tim Medis &amp; Rekap</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="history" class="w-4 h-4"></i>
-                            <span>Audit &amp; VOID</span>
-                        </span>
-                        <span id="badgeVoidNav" class="hidden bg-rose-100 text-rose-800 border border-[#3D382B] text-[10px] font-bold px-2 py-0.5 rounded-md">0</span>
-                    </button>
-                    <button onclick="Medika1App.ui.switchTab('manajemen')" id="nav-manajemen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Sinkronisasi &amp; Ekspor</span>
-                    </button>
+                <!-- Menu Navigasi Terstruktur & Sejajar -->
+                <nav class="space-y-4" aria-label="Navigasi Utama">
+                    <div class="space-y-1">
+                        <p class="nav-group-label sidebar-hide-collapsed">Utama</p>
+                        <button type="button" onclick="Medika1App.ui.switchTab('dashboard')" id="nav-dashboard" class="nav-btn is-active" title="Dashboard" aria-current="page">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="layout-grid" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Dashboard</span>
+                            </span>
+                        </button>
+                        <button type="button" onclick="Medika1App.ui.switchTab('karyawan')" id="nav-karyawan" class="nav-btn" title="Data Pemeriksaan">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="users" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Data Pemeriksaan</span>
+                            </span>
+                            <span id="badgeTotalNav" class="nav-badge bg-[#D8F3F0] text-[#2B261C]">0</span>
+                        </button>
+                        <button type="button" onclick="Medika1App.ui.switchTab('followup')" id="nav-followup" class="nav-btn" title="Tindak Lanjut">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Tindak Lanjut</span>
+                            </span>
+                            <span id="badgeFollowUpNav" class="nav-badge bg-[#FDE4DA] text-rose-800">0</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="nav-group-label sidebar-hide-collapsed">Operasional</p>
+                        <button type="button" onclick="Medika1App.ui.switchTab('laporan')" id="nav-laporan" class="nav-btn" title="Laporan Periode">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="calendar-range" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Laporan Periode</span>
+                            </span>
+                        </button>
+                        <button type="button" onclick="Medika1App.ui.switchTab('panduan')" id="nav-panduan" class="nav-btn" title="Ambang Batas">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="heart-pulse" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Ambang Batas</span>
+                            </span>
+                        </button>
+                        <button type="button" onclick="Medika1App.ui.switchTab('timmedis')" id="nav-timmedis" class="nav-btn" title="Tim Medis & Rekap">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="stethoscope" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Tim Medis &amp; Rekap</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="nav-group-label sidebar-hide-collapsed">Sistem</p>
+                        <button type="button" onclick="Medika1App.ui.switchTab('audit')" id="nav-audit" class="nav-btn" title="Audit & VOID">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="history" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Audit &amp; VOID</span>
+                            </span>
+                            <span id="badgeVoidNav" class="nav-badge hidden bg-rose-100 text-rose-800">0</span>
+                        </button>
+                        <button type="button" onclick="Medika1App.ui.switchTab('manajemen')" id="nav-manajemen" class="nav-btn" title="Sinkronisasi & Ekspor">
+                            <span class="nav-label-wrap">
+                                <span class="nav-icon-slot"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
+                                <span class="nav-text sidebar-hide-collapsed">Sinkronisasi &amp; Ekspor</span>
+                            </span>
+                        </button>
+                    </div>
                 </nav>
             </div>
 
             <!-- Bagian Bawah Sidebar: Status Sinkron + Petugas Aktif -->
             <div class="space-y-3 pt-4 border-t border-[#3D382B]/20">
                 <div class="space-y-1.5">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="sidebarSyncBtn" onclick="Medika1App.ui.handleSyncIndicatorClick()" class="btn-3d flex-1 min-w-0 flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFDF7] text-[11px] text-left" title="Status koneksi Google Spreadsheet">
-                            <span class="flex items-center gap-2 font-semibold text-[#4A4435]">
-                                <span id="syncIndicatorDot" class="led-lamp led-amber"></span>
-                                <span id="syncStatusText" class="font-bold text-[#2B261C] truncate max-w-[100px]">Menghubungkan</span>
-                            </span>
+                    <div id="sidebarSyncRow" class="flex items-center gap-1.5">
+                        <button type="button" id="sidebarSyncBtn" onclick="Medika1App.ui.handleSyncIndicatorClick()" class="btn-3d flex-1 min-w-0 h-9 flex items-center justify-start gap-2 px-3 rounded-xl bg-[#FFFDF7] text-[11px] text-left" title="Status koneksi Google Spreadsheet">
+                            <span id="syncIndicatorDot" class="led-lamp led-amber"></span>
+                            <span id="syncStatusText" class="sidebar-hide-collapsed font-bold text-[#2B261C] truncate">Menghubungkan</span>
                         </button>
-                        <button type="button" id="sidebarRefreshBtn" onclick="Medika1App.Database.manualRefresh()" class="btn-3d p-2 rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Tarik data terbaru dari Google Sheets sekarang">
+                        <button type="button" id="sidebarRefreshBtn" onclick="Medika1App.Database.manualRefresh()" class="btn-3d h-9 w-9 flex items-center justify-center rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Tarik data terbaru dari Google Sheets sekarang">
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-                    <p class="text-[10px] text-[#6B624C] px-1 flex items-center justify-between">
+                    <p class="sidebar-hide-collapsed text-[10px] text-[#6B624C] px-1 flex items-center justify-between">
                         <span>Terakhir sinkron: <strong id="lastSyncTimeText" class="text-[#2B261C]">-</strong></span>
                         <span class="font-mono text-[9px] opacity-80">v2.0</span>
                     </p>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <div class="flex-1 min-w-0 flex items-center gap-2.5 bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] p-2 rounded-xl text-left" title="Petugas Medis Aktif">
-                        <div id="officerInitials" class="w-8 h-8 rounded-full bg-[#FAD2C8] border-[1.5px] border-[#3D382B] text-[#2B261C] font-display font-bold flex items-center justify-center text-xs shrink-0">
+                <div id="sidebarOfficerActions" class="flex items-center gap-1.5">
+                    <div class="sidebar-hide-collapsed flex-1 min-w-0 flex items-center gap-2 bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] p-1.5 rounded-xl text-left" title="Petugas Medis Aktif">
+                        <div id="officerInitials" class="w-7 h-7 rounded-full bg-[#FAD2C8] border-[1.5px] border-[#3D382B] text-[#2B261C] font-display font-bold flex items-center justify-center text-[11px] shrink-0">
                             RK
                         </div>
                         <div class="min-w-0">
-                            <p id="officerNameDisplay" class="text-xs font-bold text-[#2B261C] leading-tight truncate">Ns. Rina Kartika, S.Kep</p>
+                            <p id="officerNameDisplay" class="text-[11px] font-bold text-[#2B261C] leading-tight truncate">Ns. Rina Kartika, S.Kep</p>
                             <p id="officerShiftDisplay" class="text-[10px] text-[#6B624C] leading-tight truncate">Tim Medis</p>
                         </div>
                     </div>
-                    <button type="button" onclick="Medika1App.ui.openChangePasswordModal()" class="btn-3d p-2.5 rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Ganti Password Akun Saya">
-                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <button type="button" onclick="Medika1App.ui.openChangePasswordModal()" class="btn-3d h-9 w-9 flex items-center justify-center rounded-xl bg-[#E3F6F5] text-[#2B261C] shrink-0" title="Ganti Password Akun Saya">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button type="button" onclick="Medika1App.auth.logout()" class="btn-3d p-2.5 rounded-xl bg-[#FDE4DA] text-rose-800 shrink-0" title="Keluar / Ganti Akun Petugas">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <button type="button" onclick="Medika1App.auth.logout()" class="btn-3d h-9 w-9 flex items-center justify-center rounded-xl bg-[#FDE4DA] text-rose-800 shrink-0" title="Keluar / Ganti Akun Petugas">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
             </div>
@@ -1968,7 +2155,7 @@
         // agar semua perangkat otomatis terhubung ke Google Spreadsheet.
         // =====================================================================
         const APP_VERSION = '2.0.0';
-        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIwH8wvLVzNDCYaKpyvR-nD_OcbWpcSoSehqtnGOc5FK8Wm4quYJlOabG5yZzkO8Rc/exec';
+        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZkaks4lUcp85YJz0yEOaYQrMpOovqCNJbb05jC5WnWyedSksveMHWKjeUvHegkbAa/exec';
 
         // Hanya menyimpan token sesi sementara di sessionStorage tab aktif dan CLIENT_ID acak.
         // Data medis (records) & akun tim medis TIDAK pernah disimpan di localStorage / sessionStorage.
@@ -4823,11 +5010,13 @@
                         return;
                     }
                     document.querySelectorAll('.nav-btn').forEach(btn => {
-                        btn.className = 'nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#4A4435] hover:bg-[#F9E38E]/70 border-[1.5px] border-transparent transition-all';
+                        btn.classList.remove('is-active');
+                        btn.removeAttribute('aria-current');
                     });
                     const activeBtn = document.getElementById(`nav-${tabName}`);
                     if (activeBtn) {
-                        activeBtn.className = 'nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#FAD2C8] text-[#2B261C] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] transition-all';
+                        activeBtn.classList.add('is-active');
+                        activeBtn.setAttribute('aria-current', 'page');
                     }
 
                     const viewDashboard = document.getElementById('view-dashboard');
@@ -4908,6 +5097,15 @@
                     const overlay = document.getElementById('sidebarOverlay');
                     sidebar.classList.toggle('-translate-x-full');
                     overlay.classList.toggle('hidden');
+                },
+
+                toggleSidebarCollapse() {
+                    document.body.classList.toggle('sidebar-collapsed');
+                    setTimeout(() => {
+                        if (Medika1App.state.paramChartInstance) {
+                            Medika1App.state.paramChartInstance.resize();
+                        }
+                    }, 260);
                 },
 
                 showToast(message, type = 'success') {
