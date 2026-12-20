@@ -1356,8 +1356,8 @@
                                 <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <h2 class="font-display font-bold text-lg text-slate-900">Standar Ambang Batas Klinis Klinik Perusahaan</h2>
-                                <p class="text-xs text-slate-500">Acuan klasifikasi otomatis sistem berdasarkan pedoman Kemenkes RI &amp; PERKENI</p>
+                                <h2 class="font-display font-bold text-lg text-slate-900">Standar Ambang Batas Pemeriksaan</h2>
+                                <p class="text-xs text-slate-500">Acuan klasifikasi sistem berdasarkan pedoman Kemenkes RI &amp; PERKENI</p>
                             </div>
                         </div>
 
@@ -1558,7 +1558,7 @@
                                 </div>
                                 <div>
                                     <h2 class="font-display font-bold text-lg text-[#2B261C]">Tindak Lanjut &amp; Rujukan</h2>
-                                    <p class="text-xs text-[#6B624C]">Pantau progres edukasi, rujukan dokter, dan jadwal cek ulang karyawan Waspada / Risiko Tinggi</p>
+                                    <p class="text-xs text-[#6B624C]">Pantau progress edukasi, rujukan dokter, dan jadwal cek ulang karyawan Waspada / Risiko Tinggi</p>
                                 </div>
                             </div>
                             <select id="followUpFilterSelect" onchange="Medika1App.ui.renderFollowUpPanel()" class="px-3.5 py-2 text-xs font-semibold bg-[#FFFDF2] border-[1.5px] border-[#3D382B] rounded-xl text-[#2B261C] focus:outline-none">
@@ -1583,7 +1583,7 @@
                                 </div>
                                 <div>
                                     <h2 class="font-display font-bold text-lg text-[#2B261C]">Laporan Periode Pemeriksaan</h2>
-                                    <p class="text-xs text-[#6B624C]">Rekapitulasi berdasarkan rentang tanggal untuk pelaporan berkala manajemen DC Parung</p>
+                                    <p class="text-xs text-[#6B624C]">Rekapitulasi berdasarkan rentang tanggal untuk pelaporan berkala DC Parung</p>
                                 </div>
                             </div>
                             <button type="button" onclick="Medika1App.export.toLaporanCSV()" class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E3F6F5] text-[#2B261C] text-xs font-bold">
@@ -1737,7 +1737,7 @@
                                 <div class="mt-5">
                                     <input type="file" id="jsonImportInput" accept=".json,application/json" onchange="Medika1App.export.importJSON(event)" class="hidden">
                                     <button onclick="document.getElementById('jsonImportInput').click()" class="btn-3d w-full py-2.5 px-4 bg-[#F4C44E] text-[#2B261C] rounded-xl text-xs font-bold flex items-center justify-center gap-2">
-                                        <i data-lucide="folder-up" class="w-4 h-4"></i>
+                                        <i data-lucide="folder-up"></i>
                                         <span>Pilih &amp; Unggah ke database</span>
                                     </button>
                                 </div>
@@ -3384,7 +3384,7 @@
                 },
 
                 async updateFollowUp(recordId, followUpStatus, followUpDate, followUpNote) {
-                    Medika1App.ui.setDataLoading(true, 'Menyimpan Tindak Lanjut...', 'Memperbarui progres di Google Sheets');
+                    Medika1App.ui.setDataLoading(true, 'Menyimpan Tindak Lanjut...', 'Memperbarui progress di Google Sheets');
                     try {
                         const res = await Medika1App.Database.fetchPostAction(
                             Medika1App.state.Database.url,
