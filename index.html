@@ -815,7 +815,7 @@
                         </div>
                     </div>
                     <button type="button" id="sidebarCollapseBtn" onclick="Medika1App.ui.toggleSidebarCollapse()" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#3D382B] bg-[#FFFDF7]/80 hover:bg-[#FFFDF7] border border-[#3D382B]/40 transition-all shrink-0" title="Ciutkan / Lebarkan Menu" aria-label="Ciutkan atau lebarkan side menu">
-                        <i data-lucide="panel-left-close" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        <i data-lucide="panel-left-close" class="w-3.5 h-3.5 transition-transform duration-50"></i>
                     </button>
                     <button type="button" onclick="Medika1App.ui.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#3D382B] hover:bg-[#F7E08B]" aria-label="Tutup menu">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -872,7 +872,7 @@
 
                     <div class="space-y-1">
                         <p class="nav-group-label sidebar-hide-collapsed">Sistem</p>
-                        <button type="button" onclick="Medika1App.ui.switchTab('audit')" id="nav-audit" class="nav-btn hidden" title="Audit & VOID (Khusus Admin)">
+                        <button type="button" onclick="Medika1App.ui.switchTab('audit')" id="nav-audit" class="nav-btn" title="Audit & VOID">
                             <span class="nav-label-wrap">
                                 <span class="nav-icon-slot"><i data-lucide="history" class="w-4 h-4"></i></span>
                                 <span class="nav-text sidebar-hide-collapsed">Audit &amp; VOID</span>
@@ -1147,7 +1147,7 @@
                                         <div class="flex items-center justify-between">
                                             <h3 class="font-display font-bold text-base text-[#2B261C]">Data Kebugaran</h3>
                                             <button type="button" onclick="Medika1App.ui.toggleWellnessRingMode()" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#FCEFB4] border border-[#3D382B] text-[#2B261C] hover:bg-[#F4C44E] transition-colors">
-                                                <span id="wellnessRingModeLabel">Skor 3D</span>
+                                                <span id="wellnessRingModeLabel"></span>
                                             </button>
                                         </div>
 
@@ -1676,7 +1676,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="auditLogTableBody" class="divide-y divide-[#3D382B]/15 text-xs bg-[#FFFDF7]">
-                                        <tr><td colspan="5" class="py-6 text-center text-[#6B624C]">Klik "Sinkron Data Log" atau buka menu ini saat terhubung ke server.</td></tr>
+                                        <tr><td colspan="5" class="py-6 text-center text-[#6B624C]">Klik "Muat Log Terbaru" atau buka menu ini saat terhubung ke server.</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -1721,7 +1721,13 @@
                             <div class="p-5 rounded-2xl border border-[#3D382B] bg-[#FFFDF7] shadow-[0_3px_0_#3D382B] flex flex-col justify-between">
                                 <div>
                                     <div class="w-10 h-10 rounded-xl bg-[#FCEFB4] text-[#2B261C] border border-[#3D382B]/40 flex items-center justify-center mb-3">
-                                        <i data-lucide="upload" class="w-5 h-5"></i>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-spreadsheet" class="lucide lucide-file-spreadsheet w-5 h-5">
+                                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                                            <path d="M8 13h2"></path><path d="M14 13h2"></path>
+                                            <path d="M8 17h2"></path><path d="M14 17h2"></path>
+                                        </svg>
+                                        <i data-lucide="upload-database" class="w-5 h-5"></i>
                                     </div>
                                     <h3 class="font-display font-bold text-sm text-[#2B261C]">Impor JSON ke Google Sheets</h3>
                                     <p class="text-xs text-[#6B624C] mt-1.5 leading-relaxed">
@@ -1797,6 +1803,7 @@
                 </section>
 
             </main>
+        </main>
         </div>
     </div>
 
@@ -2171,6 +2178,8 @@
         const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 menit idle timeout
         const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;    // 6 jam maks sesi
         const SYNC_POLL_INTERVAL_MS = 15 * 1000;          // 15 detik delta sync
+        const INITIAL_MEDICAL_USERS = [];
+        const INITIAL_SEED_DATA = [];
 
         const ALLOWED_FOLLOWUP_STATUS = [
             'Belum Dihubungi',
@@ -2206,6 +2215,7 @@
                 chartMode: 'parameter',
                 selectedDetailId: null,
                 paramChartInstance: null,
+                divChartInstance: null,
                 statsSummary: { normal: 0, waspada: 0, tinggi: 0 },
                 pendingConfirmCallback: null,
                 filterTimer: null,
@@ -2224,7 +2234,7 @@
                         });
                         Medika1App.state.users = [];
 
-                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION) || localStorage.getItem(STORAGE_KEYS.SESSION);
+                        const rawSess = sessionStorage.getItem(STORAGE_KEYS.SESSION);
                         if (rawSess) {
                             const sess = JSON.parse(rawSess);
                             const now = Date.now();
@@ -2251,12 +2261,12 @@
                                 };
                                 Medika1App.storage.persistSession();
                             } else {
-                                try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); localStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
+                                try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
                                                             }
                         }
                     } catch (err) {
                         console.error('Gagal memuat akun tim medis:', err);
-                        Medika1App.state.users = [];
+                        Medika1App.state.users = [...INITIAL_MEDICAL_USERS];
                     }
                     this.updateLoginVisibility();
                 },
@@ -2308,6 +2318,12 @@
                     e.preventDefault();
                     const uname = String(document.getElementById('loginUsername').value || '').trim().toLowerCase();
                     const pin = String(document.getElementById('loginPassword').value || '').trim();
+                    this.loginWithCredentials(uname, pin);
+                },
+
+                quickLogin(uname, pin) {
+                    document.getElementById('loginUsername').value = uname;
+                    document.getElementById('loginPassword').value = pin;
                     this.loginWithCredentials(uname, pin);
                 },
 
@@ -2400,13 +2416,7 @@
                 },
 
                 async hashPinV2(pin, salt = '') {
-                    const genSalt = () => {
-                        if (window.crypto && window.crypto.getRandomValues) {
-                            return Array.from(window.crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
-                        }
-                        return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-                    };
-                    const cleanSalt = salt || genSalt();
+                    const cleanSalt = salt || (Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10));
                     const iter = 1000;
                     let digest = 'WKDC_V2:' + cleanSalt + ':' + String(pin || '').trim();
                     for (let i = 0; i < iter; i++) {
@@ -2746,7 +2756,7 @@
                     };
                     Medika1App.state.records = [];
                     Medika1App.state.users = [];
-                    try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); localStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
+                    try { sessionStorage.removeItem(STORAGE_KEYS.SESSION); } catch (e) {}
                     (STORAGE_KEYS.LEGACY_KEYS || []).forEach(k => {
                         try { localStorage.removeItem(k); } catch (e) {}
                         try { sessionStorage.removeItem(k); } catch (e) {}
@@ -3177,7 +3187,10 @@
                     const jenisGula = item.jenisGula === 'Puasa (GDP)' ? 'Puasa (GDP)' : 'Sewaktu (GDS)';
                     let rawTanggal = String(item.tanggal || '').replace(/^'+/, '').trim();
                     if (/^\d{4}-\d{2}-\d{2}/.test(rawTanggal)) {
-                        rawTanggal = Medika1App.utils.isoToDDMMYYYY(rawTanggal.slice(0, 10));
+                        const dt = new Date(rawTanggal);
+                        if (!isNaN(dt.getTime())) {
+                            rawTanggal = `${String(dt.getDate()).padStart(2, '0')}-${String(dt.getMonth() + 1).padStart(2, '0')}-${dt.getFullYear()}`;
+                        }
                     }
                     const tanggal = Medika1App.utils.isValidDDMMYYYY(rawTanggal) ? rawTanggal : Medika1App.utils.getTodayDDMMYYYY();
                     const activeOfficer = Medika1App.state.session.officerName;
@@ -3222,16 +3235,9 @@
 
                 persistSession() {
                     try {
-                        const serialized = JSON.stringify(Medika1App.state.session);
-                        if (Medika1App.state.session.rememberDevice) {
-                            localStorage.setItem(STORAGE_KEYS.SESSION, serialized);
-                            sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-                        } else {
-                            sessionStorage.setItem(STORAGE_KEYS.SESSION, serialized);
-                            localStorage.removeItem(STORAGE_KEYS.SESSION);
-                        }
+                        sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(Medika1App.state.session));
                     } catch (err) {
-                        console.error('Gagal menyimpan sesi:', err);
+                        console.error('Gagal menyimpan sesi tab:', err);
                     }
                 },
 
@@ -3618,10 +3624,6 @@
                 },
 
                 async loadAuditLogs() {
-                    if (!Medika1App.auth.isAdmin()) {
-                        Medika1App.ui.showToast('Akses ditolak: Audit Log hanya dapat diakses oleh Admin.', 'warning');
-                        return;
-                    }
                     const tbody = document.getElementById('auditLogTableBody');
                     if (tbody) {
                         tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-[#6B624C]">Memuat log aktivitas dari Google Sheets...</td></tr>';
@@ -3689,9 +3691,9 @@
             export: {
                 toJSON() {
                     const backupPayload = {
-                        project: "WKDC",
-                        version: APP_VERSION,
-                        storageMode: "in-memory (Google Sheets)",
+                        project: "medika1",
+                        version: "1.3",
+                        storageMode: "localStorage",
                         exportedBy: Medika1App.state.session.officerName,
                         exportedAt: new Date().toISOString(),
                         totalRecords: Medika1App.state.records.length,
@@ -3960,7 +3962,7 @@
                 },
 
                 clearSensitiveDom() {
-                    ['employeeTableBody', 'activityFeedList', 'detailModalContent', 'detailModalBackContent', 'medicalTeamSummaryGrid', 'medicalUsersTableBody', 'voidRecordsContainer', 'auditLogTableBody'].forEach(id => {
+                    ['employeeTableBody', 'activityFeedList', 'detailModalContent', 'detailModalBackContent', 'medicalTeamSummaryGrid', 'medicalUsersTableBody'].forEach(id => {
                         const el = document.getElementById(id);
                         if (el) el.innerHTML = '';
                     });
@@ -3980,8 +3982,6 @@
                     if (tqs) tqs.value = '';
                     const si = document.getElementById('searchInput');
                     if (si) si.value = '';
-                    const navAudit = document.getElementById('nav-audit');
-                    if (navAudit) navAudit.classList.add('hidden');
                     Medika1App.state.selectedDetailId = null;
                     this.closeConfirmModal();
                     this.closeInputModal();
@@ -4023,8 +4023,6 @@
                     document.getElementById('officerInitials').textContent = Medika1App.utils.getInitials(officerName);
                     document.getElementById('officerNameDisplay').textContent = officerName;
                     document.getElementById('officerShiftDisplay').textContent = officerShift;
-                    const navAudit = document.getElementById('nav-audit');
-                    if (navAudit) navAudit.classList.toggle('hidden', !Medika1App.auth.isAdmin());
                 },
 
                 openConfirmModal({ title, message, confirmText = 'Ya, Lanjutkan', tone = 'danger', onConfirm }) {
@@ -4060,6 +4058,24 @@
                     const cb = Medika1App.state.pendingConfirmCallback;
                     this.closeConfirmModal();
                     if (cb) cb();
+                },
+
+                confirmClearLocalData() {
+                    if (!Medika1App.auth.isAdmin()) {
+                        this.showToast('Hanya Admin yang diizinkan menghapus semua data lokal.', 'warning');
+                        return;
+                    }
+                    if (Medika1App.state.records.length === 0) {
+                        this.showToast('Penyimpanan lokal sudah kosong.', 'info');
+                        return;
+                    }
+                    this.openConfirmModal({
+                        title: 'Hapus Semua Data Lokal?',
+                        message: 'Seluruh data pemeriksaan di penyimpanan lokal browser ini akan dihapus permanen. Pastikan Anda sudah membuat Backup JSON jika masih dibutuhkan.',
+                        confirmText: 'Hapus Semua',
+                        tone: 'danger',
+                        onConfirm: () => Medika1App.ui.showToast('Mode database aktif: penghapusan massal dinonaktifkan untuk keamanan data.', 'info')
+                    });
                 },
 
                 updateKPIs() {
@@ -4173,7 +4189,7 @@
                     const voidBadge = document.getElementById('badgeVoidNav');
                     if (voidBadge) {
                         voidBadge.textContent = voidCount;
-                        voidBadge.classList.toggle('hidden', !Medika1App.auth.isAdmin() || voidCount === 0);
+                        voidBadge.classList.toggle('hidden', voidCount === 0);
                     }
                     document.getElementById('sidebarHighRiskCount').textContent = `${tinggiCount} karyawan`;
                     document.getElementById('totalCountText').textContent = total;
@@ -4592,19 +4608,12 @@
                     const overallBadge = document.getElementById('liveOverallBadge');
 
                     let maxLvl = -1;
-                    let bpInvalid = false;
 
                     if (!isNaN(sys) && !isNaN(dia)) {
-                        if (sys <= dia) {
-                            bpInvalid = true;
-                            bpBadge.textContent = 'Tidak Valid';
-                            bpBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-rose-50 text-rose-700 border-rose-200';
-                        } else {
-                            const res = Medika1App.clinical.classifyBP(sys, dia);
-                            bpBadge.textContent = res.label;
-                            bpBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${res.badgeClass}`;
-                            maxLvl = Math.max(maxLvl, res.level);
-                        }
+                        const res = Medika1App.clinical.classifyBP(sys, dia);
+                        bpBadge.textContent = res.label;
+                        bpBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${res.badgeClass}`;
+                        maxLvl = Math.max(maxLvl, res.level);
                     } else {
                         bpBadge.textContent = '-';
                         bpBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-600';
@@ -4630,10 +4639,7 @@
                         cholBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200/70 text-slate-600';
                     }
 
-                    if (bpInvalid) {
-                        overallBadge.textContent = 'Input Tensi Tidak Valid';
-                        overallBadge.className = 'text-xs font-bold px-3 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200';
-                    } else if (maxLvl === 2) {
+                    if (maxLvl === 2) {
                         overallBadge.textContent = 'Status: Risiko Tinggi';
                         overallBadge.className = 'text-xs font-bold px-3 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200';
                     } else if (maxLvl === 1) {
@@ -4667,11 +4673,6 @@
 
                     if (!nik || !nama || usia === null || sistolik === null || diastolik === null || gula === null || kolesterol === null) {
                         this.showToast('Periksa kembali kelengkapan dan rentang nilai parameter medis.', 'warning');
-                        return;
-                    }
-
-                    if (sistolik <= diastolik) {
-                        this.showToast('Nilai Sistolik (atas) harus lebih besar dari Diastolik (bawah).', 'warning');
                         return;
                     }
 
@@ -4795,7 +4796,7 @@
                                     <h4 class="font-display font-bold text-base text-[#2B261C]">Analisis Ambang Batas Klinis</h4>
                                     <p class="text-[11px] text-[#6B624C]">${esc(emp.nama)} (${esc(emp.nik)})</p>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAD2C8] text-[#2B261C] border border-[#3D382B]">Sisi Belakang</span>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAD2C8] text-[#2B261C] border border-[#3D382B]"></span>
                             </div>
 
                             <div class="space-y-4">
@@ -4828,6 +4829,8 @@
                                 </div>
                             </div>
 
+                            <div class="p-4 rounded-2xl bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] text-xs space-y-1.5">
+                                
                             <div class="p-4 rounded-2xl bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] text-xs space-y-2">
                                 <p class="font-bold text-[#2B261C] flex items-center justify-between">
                                     <span>Riwayat Pemeriksaan (NIK: ${esc(emp.nik)})</span>
@@ -4839,7 +4842,7 @@
                                         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
                                         .slice(0, 5);
                                     if (hist.length <= 1) return '<p class="text-[11px] text-[#6B624C]">Belum ada riwayat pemeriksaan sebelumnya untuk NIK ini.</p>';
-                                    return '<div class="space-y-1.5">' + hist.map((h) => {
+                                    return '<div class="space-y-1.5">' + hist.map((h, i) => {
                                         const isCur = h.id === emp.id;
                                         return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${isCur ? 'bg-[#FCEFB4]/60 border-[#3D382B]' : 'bg-[#FFFDF2] border-[#3D382B]/20'} text-[11px]">
                                             <span class="font-semibold text-[#2B261C]">${esc(h.tanggal)}${isCur ? ' (Ini)' : ''}</span>
@@ -4848,9 +4851,7 @@
                                     }).join('') + '</div>';
                                 })()}
                             </div>
-
-                            <div class="p-4 rounded-2xl bg-[#FFFDF7] border-[1.5px] border-[#3D382B] shadow-[0_2px_0_#3D382B] text-xs space-y-1.5">
-                                <p class="font-bold text-[#2B261C]">Jejak Audit Rekam Medis</p>
+<p class="font-bold text-[#2B261C]">Jejak Audit Rekam Medis</p>
                                 <p class="text-[#6B624C]">Dibuat oleh: <strong class="text-[#2B261C]">${esc(emp.createdBy || emp.pemeriksa)}</strong></p>
                                 <p class="text-[#6B624C]">Diperbarui oleh: <strong class="text-[#2B261C]">${esc(emp.updatedBy || emp.pemeriksa)}</strong></p>
                                 <p class="text-[#6B624C]">Tanggal Periksa: <strong class="text-[#2B261C]">${esc(emp.tanggal)}</strong></p>
@@ -4904,9 +4905,10 @@
                         message: `Data milik ${targetName} akan ditandai VOID (dibatalkan) agar jejak audit tetap tersimpan dan tidak tampil di rekap aktif.`,
                         confirmText: 'Batalkan (VOID)',
                         tone: 'danger',
-                        onConfirm: async () => {
+                        onConfirm: () => {
                             this.closeDetailModal();
-                            await Medika1App.storage.deleteRecord(targetId, 'Dibatalkan oleh petugas melalui kartu detail');
+                            Medika1App.storage.deleteRecord(targetId, 'Dibatalkan oleh petugas melalui kartu detail');
+                            this.showToast(`Data ${targetName} ditandai VOID dan tercatat di audit trail.`, 'info');
                         }
                     });
                 },
@@ -5006,10 +5008,6 @@
                 },
 
                 switchTab(tabName) {
-                    if (tabName === 'audit' && !Medika1App.auth.isAdmin()) {
-                        this.showToast('Menu Audit & VOID hanya dapat diakses oleh Admin.', 'warning');
-                        return;
-                    }
                     if (tabName === 'manajemen' && !Medika1App.auth.isAdmin() && !Medika1App.state.session.backupUnlocked) {
                         this.openAdminAccessModal();
                         return;
@@ -5292,18 +5290,11 @@
                             </div>
                             <input type="text" id="fuNote_${safeId}" value="${esc(emp.followUpNote || '')}" maxlength="300" placeholder="Catatan tindak lanjut (mis. sudah diedukasi diet / jadwal kontrol)..." class="w-full px-3 py-1.5 text-xs bg-[#FFFDF7] border-[1.5px] border-[#3D382B] rounded-xl">
                             <div class="flex items-center justify-end gap-2">
-                                <button type="button" data-fu-detail-id="${safeId}" class="btn-fu-detail btn-3d px-3 py-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C] text-[11px] font-bold">Kartu 3D</button>
-                                <button type="button" data-fu-save-id="${safeId}" class="btn-fu-save btn-3d px-3 py-1.5 rounded-xl bg-[#F4C44E] text-[#2B261C] text-[11px] font-bold">Simpan Progres</button>
+                                <button type="button" onclick="Medika1App.ui.openDetailModal('${safeId}')" class="btn-3d px-3 py-1.5 rounded-xl bg-[#FFFDF7] text-[#2B261C] text-[11px] font-bold">Kartu 3D</button>
+                                <button type="button" onclick="Medika1App.ui.submitFollowUp('${safeId}')" class="btn-3d px-3 py-1.5 rounded-xl bg-[#F4C44E] text-[#2B261C] text-[11px] font-bold">Simpan Progres</button>
                             </div>
                         </div>`;
                     }).join('');
-
-                    container.querySelectorAll('.btn-fu-detail').forEach(btn => {
-                        btn.addEventListener('click', () => Medika1App.ui.openDetailModal(btn.dataset.fuDetailId));
-                    });
-                    container.querySelectorAll('.btn-fu-save').forEach(btn => {
-                        btn.addEventListener('click', () => Medika1App.ui.submitFollowUp(btn.dataset.fuSaveId));
-                    });
                 },
 
                 submitFollowUp(id) {
@@ -5399,11 +5390,6 @@
                     const logTbody = document.getElementById('auditLogTableBody');
                     const esc = Medika1App.utils.escapeHTML;
                     const canRestore = Medika1App.auth.isAdmin();
-                    if (!canRestore) {
-                        if (voidBox) voidBox.innerHTML = '';
-                        if (logTbody) logTbody.innerHTML = '';
-                        return;
-                    }
 
                     if (voidBox) {
                         const voids = Medika1App.state.records.filter(r => r.status === 'VOID');
@@ -5425,10 +5411,8 @@
                         }
                     }
 
-                    if (logTbody && Array.isArray(Medika1App.state.auditLogs)) {
-                        if (Medika1App.state.auditLogs.length === 0) {
-                            logTbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#6B624C]">Belum ada riwayat aktivitas dari server.</td></tr>';
-                        } else logTbody.innerHTML = Medika1App.state.auditLogs.map(l => {
+                    if (logTbody && Array.isArray(Medika1App.state.auditLogs) && Medika1App.state.auditLogs.length > 0) {
+                        logTbody.innerHTML = Medika1App.state.auditLogs.map(l => {
                             const dt = l.timestamp ? new Date(l.timestamp).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' }) : '-';
                             return `<tr class="hover:bg-[#FEF9E1]/50">
                                 <td class="py-2 px-4 whitespace-nowrap text-[11px] text-[#6B624C]">${esc(dt)}</td>
